@@ -1,2 +1,2 @@
 ## Environment Setup
-To set up environment, run condo env create -f environment.yml
+To set up environment, run conda env create -f environment.yml
