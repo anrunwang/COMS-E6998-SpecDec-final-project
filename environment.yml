@@ -12,3 +12,5 @@ dependencies:
       - accelerate
       - huggingface_hub
       - safetensors
+      - datasets
+      - tqdm
