@@ -12,7 +12,10 @@
 set -euo pipefail
 
 # Move to the project repository
-cd "$(dirname "$0")"
+cd "/insomnia001/depts/pmg/users/pmt2117/pkgs/COMS-E6998-SpecDec-final-project"
+
+echo "Working directory: $(pwd)"
+test -f baseline.py || { echo "ERROR: baseline.py not found"; exit 1; }
 
 # Project Python environment
 PYTHON="/insomnia001/depts/pmg/users/pmt2117/miniforge3/envs/hpml-llm/bin/python"
