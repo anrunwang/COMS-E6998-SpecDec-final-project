@@ -27,14 +27,42 @@ mkdir -p "$HF_HUB_CACHE"
 # Avoid excessive CPU threading
 export OMP_NUM_THREADS=4
 
+# PT change 1: Allow the model and benchmark mode to be chosen when submitting the job
+MODEL="${1:-meta-llama/Llama-3.1-8B-Instruct}"
+MODE="${2:-smoke}"
+
+if [[ "$MODE" != "smoke" && "$MODE" != "full" ]]; then
+    echo "ERROR: Mode must be smoke or full"
+    exit 1
+fi
+
+# PT change 1: Use shorter benchmark settings for smoke tests
+if [[ "$MODE" == "smoke" ]]; then
+    MAX_NEW_TOKENS=16
+    WARMUP_RUNS=1
+    MEASURED_RUNS=1
+else
+    MAX_NEW_TOKENS=256
+    WARMUP_RUNS=5
+    MEASURED_RUNS=1
+fi
+
+# PT change 1: Give each model and job its own output file
+MODEL_NAME="${MODEL##*/}"
+OUTPUT="results/baseline/${MODEL_NAME}_${MODE}_${SLURM_JOB_ID}.json"
+
 # Print job information
 echo "========================================"
 echo "Speculative Decoding Baseline"
 echo "Job ID: $SLURM_JOB_ID"
 echo "Node: $(hostname)"
 echo "Start time: $(date)"
+echo "Model: $MODEL"
+echo "Mode: $MODE"
+echo "Maximum new tokens: $MAX_NEW_TOKENS"
+echo "Warmup runs: $WARMUP_RUNS"
+echo "Measured runs: $MEASURED_RUNS"
 echo "========================================"
-
 
 # Verify GPU allocation
 nvidia-smi
@@ -55,13 +83,18 @@ print('GPU memory (GiB):', round(gpu_memory, 2))
 assert 'A6000' in gpu_name.upper(), f'Expected A6000, received {gpu_name}'
 "
 
-# Run baseline
+# PT change 1: Run the benchmark with configurable settings and W&B logging
 "$PYTHON" baseline.py \
-    --model meta-llama/Llama-3.1-8B-Instruct \
-    --mode smoke \
-    --output "results/baseline/llama_baseline_${SLURM_JOB_ID}.json"
+    --model "$MODEL" \
+    --mode "$MODE" \
+    --max-new-tokens "$MAX_NEW_TOKENS" \
+    --warmup-runs "$WARMUP_RUNS" \
+    --measured-runs "$MEASURED_RUNS" \
+    --output "$OUTPUT" \
+    --wandb
 
 echo "========================================"
 echo "Baseline completed successfully"
 echo "End time: $(date)"
+echo "Results: $OUTPUT"
 echo "========================================"
