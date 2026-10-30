@@ -16,6 +16,7 @@ from tqdm import tqdm
 import numpy as np
 import transformers
 import subprocess
+import wandb
 
 DEFAULT_MODEL_ID = "meta-llama/Llama-3.1-8B-Instruct"
 
@@ -75,10 +76,36 @@ def main():
         type=int,
         help="Number of steps used for measurements of metrics.",
     )
+    
+    # PT change: Allow W&B logging to be enabled for benchmark runs
+    parser.add_argument(                                                                                                # should be true of False
+        "--wandb",
+        action="store_true",
+        help="Log benchmark results to Weights & Biases.",
+    )
 
     args = parser.parse_args()
     model_id = args.model
     mode = args.mode
+
+    # PT change 1: Initialize W&B with the benchmark configuration
+    run = None
+
+    if args.wandb:
+        run = wandb.init(
+            project="hpml-specdec",
+            group="R0-R1-baselines",
+            name=f"{model_id.split('/')[-1]}-{mode}",
+            config={
+                "model": model_id,
+                "mode": mode,
+                "max_new_tokens": args.max_new_tokens,
+                "warmup_runs": args.warmup_runs,
+                "measured_runs": args.measured_runs,
+                "precision": "float16",
+            },
+        )
+
     output_path = args.output or Path("results/baseline") / (f"speedbench_{args.mode}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
 
     if torch.cuda.is_available():                                                                                       # assign CUDA device when available
@@ -329,7 +356,7 @@ def main():
         'pytroch_ver': torch.__version__,
         'transformers_ver': transformers.__version__,
         'cuda_ver': torch.version.cuda,
-        'git_branch_ver': subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True)
+        'git_branch_ver': subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     }
     
     #PT change 1: added enviroments to output
@@ -337,13 +364,26 @@ def main():
         "summary": summary,
         "category_summary": category_summary,
         "runs": results,
-        "enviroment" enviroment,
+        "enviroment": enviroment,
     }
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(output, file, indent=2)
+
+    # PT change: Record aggregate benchmark results in W&B
+    if run is not None:
+        run.log({
+            "mean_latency_s": summary["mean_latency_s"],
+            "median_latency_s": summary["median_latency_s"],
+            "p95_latency_s": summary["95p_latency_s"],
+            "mean_tokens_per_sec": summary["mean_tokens_per_sec"],
+            "mean_peak_memory_gib": summary["mean_peak_memory_gib"],
+            "mean_generated_tokens": summary["mean_generated_tokens"],
+        })
+
+    run.finish()
 
     print("\n===== SPEED-Bench Baseline Summary =====")
     print(f"Model: {model_id}")
