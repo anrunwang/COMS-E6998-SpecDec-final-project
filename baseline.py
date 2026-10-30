@@ -383,7 +383,7 @@ def main():
             "mean_generated_tokens": summary["mean_generated_tokens"],
         })
 
-    run.finish()
+        run.finish()
 
     print("\n===== SPEED-Bench Baseline Summary =====")
     print(f"Model: {model_id}")
