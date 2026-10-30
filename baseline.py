@@ -16,7 +16,9 @@ DEFAULT_MODEL_ID = "meta-llama/Llama-3.1-8B-Instruct"
 
 NUM_TESTS_PER_CATEGORY = 5
 
-MAX_NEW_TOKENS = 128
+#PT change 1: swapped to 256 for max tokens given apparently thats what speed bench expects
+MAX_NEW_TOKENS = 256
+
 WARMUP_RUNS = 5
 MEASURED_RUNS = 5
 
@@ -125,7 +127,16 @@ def main():
         return prompts
 
     def generate_and_measure(model, tokenizer, prompt, assistant_model=None):
-        inputs = tokenizer(prompt, return_tensors="pt").to("cuda")
+        
+        #PT change 1: swapped to chat version of tokenizer to match speedbench formatting
+        prompt_chat = tokenizer.apply_chat_template(
+            prompt,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_tensors="pt",
+        )
+
+        inputs = tokenizer(prompt_chat, return_tensors="pt").to("cuda")
 
         synchronize()
         torch.cuda.reset_peak_memory_stats()
@@ -153,6 +164,9 @@ def main():
             skip_special_tokens=True,
         )
 
+        #PT change 1: token output as a list and then return it
+        token_list = output[0, prompt_tokens:].tolist()
+
         return {
             "latency_s": elapsed,
             "generated_tokens": generated_tokens,
@@ -160,6 +174,7 @@ def main():
             "prompt_tokens": prompt_tokens,
             "peak_memory_gib": peak_memory_gib,
             "output": text,
+            "token_list": token_list,
         }
 
     print(f"GPU: {torch.cuda.get_device_name(0)}", flush=True)
@@ -198,6 +213,7 @@ def main():
                 model, tokenizer, item["prompt"]
             )
 
+            #PT Change 1: added token list to row
             row = {
                 "question_id": item["question_id"],
                 "category": item["category"],
@@ -208,6 +224,7 @@ def main():
                 "tokens_per_sec": metrics["tokens_per_sec"],
                 "peak_memory_gib": metrics["peak_memory_gib"],
                 "output": metrics["output"],
+                "token_list": metrics['token_list'],
             }
             results.append(row)
 
@@ -222,6 +239,9 @@ def main():
     def mean(key):
         return sum(float(row[key]) for row in results) / len(results)
 
+    #PT change 1: get latencies so that we can get percentiles and medians
+    latencies = [row["latency_s"] for row in results]
+    
     summary = {
         "model": model_id,
         "dataset": "nvidia/SPEED-Bench qualitative",
@@ -236,6 +256,8 @@ def main():
         "mean_peak_memory_gib": mean("peak_memory_gib"),
         "mean_prompt_tokens": mean("prompt_tokens"),
         "mean_generated_tokens": mean("generated_tokens"),
+        "median_latency_s": np.median(latencies),
+        "95p_latency_s": np.percentile(latencies, 95)
     }
 
     # print("\nBaseline summary:")
