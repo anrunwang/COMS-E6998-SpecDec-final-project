@@ -1,0 +1,3 @@
+[submodule "magicdec"]
+	path = magicdec
+	url = https://github.com/Infini-AI-Lab/MagicDec.git
