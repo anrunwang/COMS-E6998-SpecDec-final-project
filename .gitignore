@@ -1,0 +1,16 @@
+# W&B local run files
+wandb/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets / local env
+.env
+.netrc
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

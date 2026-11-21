@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH --job-name=specdec_baseline
-#SBATCH --account=pmg
 #SBATCH --time=0-4:00
 #SBATCH --mem=64G
 #SBATCH --cpus-per-gpu=4
@@ -11,18 +10,27 @@
 
 set -euo pipefail
 
-# Move to the project repository
-cd "/insomnia001/depts/pmg/users/pmt2117/pkgs/COMS-E6998-SpecDec-final-project"
+# Account and partition are not hard-coded so anyone on the team can submit.
+# Pass them on the command line from the repo root, e.g.:
+#   sbatch -A edu -p short run_baseline.sh [MODEL] [smoke|full]
+#   sbatch -A pmg run_baseline.sh [MODEL] [smoke|full]
+
+# Run from the directory the job was submitted from (the repo root)
+cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
 
 echo "Working directory: $(pwd)"
-test -f baseline.py || { echo "ERROR: baseline.py not found"; exit 1; }
+test -f baseline.py || { echo "ERROR: baseline.py not found; submit from the repo root"; exit 1; }
+mkdir -p logs results/baseline
 
-# Project Python environment
-PYTHON="/insomnia001/depts/pmg/users/pmt2117/miniforge3/envs/hpml-llm/bin/python"
+# Project Python environment: override with PYTHON=/path/to/python, otherwise
+# use the python on PATH (activate the hpml-llm conda env before sbatch).
+PYTHON="${PYTHON:-python}"
+echo "Python: $(command -v "$PYTHON")"
 
-# Hugging Face model cache
-export HF_HUB_CACHE="/insomnia001/depts/pmg/users/pmt2117/huggingface_cache/hub"
-mkdir -p "$HF_HUB_CACHE"
+# Hugging Face model cache: honor an existing HF_HUB_CACHE/HF_HOME, else HF default
+if [[ -n "${HF_HUB_CACHE:-}" ]]; then
+    mkdir -p "$HF_HUB_CACHE"
+fi
 
 # Avoid excessive CPU threading
 export OMP_NUM_THREADS=4
