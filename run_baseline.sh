@@ -1,10 +1,10 @@
 #!/bin/bash
 #SBATCH --job-name=specdec_baseline
-#SBATCH --time=0-12:00
-#SBATCH --mem=64G
+#SBATCH --time=0-04:00
+#SBATCH --mem=32G
 #SBATCH --cpus-per-gpu=4
 #SBATCH --gres=gpu:A6000:1
-#SBATCH --exclude=ins046,ins047,ins058,ins082,ins085
+#SBATCH --exclude=ins046,ins047,ins058,ins082,ins085,ins089
 #SBATCH --output=logs/baseline_%j.out
 #SBATCH --error=logs/baseline_%j.err
 
