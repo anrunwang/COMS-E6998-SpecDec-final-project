@@ -19,6 +19,7 @@ set -euo pipefail
 #   DRAFT    draft model for speculative decoding (R2); unset = model alone (R0/R1)
 #   GAMMA    speculation length with DRAFT (default 4)
 #   SUBSET   keep only the first N prompts (e.g. 100 for variance repeats)
+#   RUNS     measured runs per prompt (default: 5 in full, 1 in smoke)
 #   PROFILE  none | torch | nsys  (profiling pass on a few prompts before the measured runs)
 #   WANDB    1 (default) logs to W&B; 0 skips it
 #   WORK, ENV_DIR, HF_HUB_CACHE, PYTHON: see setup_env.sh
@@ -56,6 +57,10 @@ else
     WARMUP_RUNS=5
     MEASURED_RUNS=5
 fi
+RUNS="${RUNS:-}"
+if [[ -n "$RUNS" ]]; then
+    MEASURED_RUNS="$RUNS"
+fi
 
 DRAFT="${DRAFT:-}"
 GAMMA="${GAMMA:-4}"
@@ -88,6 +93,9 @@ fi
 if [[ -n "$SUBSET" ]]; then
     RUN_NAME="${RUN_NAME}-sub${SUBSET}"
     EXTRA_ARGS+=(--subset "$SUBSET")
+fi
+if [[ -n "$RUNS" ]]; then
+    RUN_NAME="${RUN_NAME}-r${RUNS}"
 fi
 if [[ "$PROFILE" != "none" ]]; then
     RUN_NAME="${RUN_NAME}-prof-${PROFILE}"

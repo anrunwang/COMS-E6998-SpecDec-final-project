@@ -98,6 +98,7 @@ Arguments: `run_baseline.sh [MODEL] [smoke|full]`. `smoke`: 5 prompts per catego
 | `DRAFT` | Draft model; enables speculative decoding |
 | `GAMMA` | Draft tokens per round (default 4) |
 | `SUBSET` | First N prompts only |
+| `RUNS` | Measured runs per prompt (default 5 in `full`, 1 in `smoke`) |
 | `PROFILE` | `none` (default), `torch` or `nsys` |
 | `WANDB` | `1` (default) logs to W&B, `0` disables |
 | `SHARED_DIR` | A teammate's clone whose environment and models to reuse |
