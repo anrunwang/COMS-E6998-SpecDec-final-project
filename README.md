@@ -60,15 +60,26 @@ pip install -r requirements.txt
 ```
 or `conda env create -f environment.yml`.
 
-Insomnia, once on the login node (request access to the Llama models on Hugging Face first):
+### Insomnia: one-time, per person
+1. On Hugging Face, request access to [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct), [Llama-3.2-3B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) and [Llama-3.2-1B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct). Each is approved separately; jobs fail with a 403 until it is.
+2. Join the `specdec-columbia` W&B team. All runs log to `specdec-columbia/hpml-specdec`.
+3. On the login node:
 ```
 cd /insomnia001/depts/edu/COMSE6998_006_2026_3/$USER
 git clone -b anthony <repo-url> && cd COMS-E6998-SpecDec-final-project
-module load anaconda && pip install --user -q huggingface_hub wandb   # if hf/wandb are missing
+module load anaconda   # provides hf and wandb
 hf auth login
 wandb login
 ```
-`run_baseline.sh` builds the environment (`.conda-env/`) and downloads models (`.hf_cache/`) on first use.
+Keep the token in the default location (`~/.cache/huggingface/token`). A job only sees the environment of the shell `sbatch` ran in, so a custom `HF_HOME` set in `~/.bashrc` is missed by jobs submitted from a shell that predates it.
+
+### Insomnia: environment and models
+The first job builds the environment (`.conda-env/`, ~8 GB) and downloads the models (`.hf_cache/`, ~24 GB). The shared filesystem is nearly full, so reuse a teammate's copy instead of building your own. Read access is enough:
+```
+SHARED_DIR=/insomnia001/depts/edu/COMSE6998_006_2026_3/aw3813/COMS-E6998-SpecDec-final-project \
+  sbatch -A edu -p short run_baseline.sh meta-llama/Llama-3.2-1B-Instruct smoke
+```
+The job fails at setup with an explanation if that copy is missing a model or is out of date with `requirements.txt`; its owner fixes it by submitting one job. Your results and logs stay in your own clone. You still need your own Hugging Face token and model access.
 
 ## Baseline runs (E0)
 ```
@@ -89,6 +100,7 @@ Arguments: `run_baseline.sh [MODEL] [smoke|full]`. `smoke`: 5 prompts per catego
 | `SUBSET` | First N prompts only |
 | `PROFILE` | `none` (default), `torch` or `nsys` |
 | `WANDB` | `1` (default) logs to W&B, `0` disables |
+| `SHARED_DIR` | A teammate's clone whose environment and models to reuse |
 | `WORK`, `ENV_DIR`, `HF_HUB_CACHE`, `PYTHON` | Locations of the environment, model cache, or an existing interpreter |
 
 ### Outputs

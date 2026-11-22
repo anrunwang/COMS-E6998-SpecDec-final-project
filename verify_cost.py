@@ -145,6 +145,7 @@ def main():
         import wandb
 
         run = wandb.init(
+            entity="specdec-columbia",
             project="hpml-specdec",
             group="verify-cost",
             name=f"verify-cost-{model_name}",

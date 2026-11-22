@@ -125,7 +125,7 @@ def main():
     if args.wandb:
         import wandb
 
-        run = wandb.init(project="hpml-specdec", group="gsm8k", name=f"gsm8k-{model_name}", config=summary)
+        run = wandb.init(entity="specdec-columbia", project="hpml-specdec", group="gsm8k", name=f"gsm8k-{model_name}", config=summary)
         run.log({"gsm8k_accuracy_strict": accuracy["strict-match"], "gsm8k_accuracy_flexible": accuracy["flexible-extract"]})
         run.finish()
 

@@ -204,6 +204,7 @@ def main():
         import wandb
 
         run = wandb.init(
+            entity="specdec-columbia",
             project="hpml-specdec",
             group="R0-R1-R2-baselines",
             name=f"{run_name}-{mode}",
