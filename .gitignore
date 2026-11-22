@@ -14,3 +14,18 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# Virtual environments
+.venv/
+venv/
+
+# Profiler traces (torch Chrome traces, Nsight reports): too large for git
+results/profiles/*
+!results/profiles/.gitkeep
+
+# Job-built environment, model cache and temp files (setup_env.sh)
+.conda-env/
+.conda-env.lock
+.conda_pkgs/
+.hf_cache/
+.tmp/

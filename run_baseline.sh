@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=specdec_baseline
-#SBATCH --time=0-4:00
+#SBATCH --time=0-12:00
 #SBATCH --mem=64G
 #SBATCH --cpus-per-gpu=4
 #SBATCH --gres=gpu:A6000:1
@@ -14,6 +14,18 @@ set -euo pipefail
 # Pass them on the command line from the repo root, e.g.:
 #   sbatch -A edu -p short run_baseline.sh [MODEL] [smoke|full]
 #   sbatch -A pmg run_baseline.sh [MODEL] [smoke|full]
+#
+# Optional environment variables (pass them before sbatch, e.g. DRAFT=... sbatch ...):
+#   DRAFT    draft model for speculative decoding (R2); unset = model alone (R0/R1)
+#   GAMMA    speculation length with DRAFT (default 4)
+#   SUBSET   keep only the first N prompts (e.g. 100 for variance repeats)
+#   PROFILE  none | torch | nsys  (profiling pass on a few prompts before the measured runs)
+#   WANDB    1 (default) logs to W&B; 0 skips it
+#   WORK, ENV_DIR, HF_HUB_CACHE, PYTHON: see setup_env.sh
+#
+# The job builds the environment and downloads the models itself on first use
+# (setup_env.sh), so no interactive node is needed. One-time, on the login node:
+# `hf auth login` and `wandb login`.
 
 # Run from the directory the job was submitted from (the repo root)
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
@@ -21,16 +33,6 @@ cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
 echo "Working directory: $(pwd)"
 test -f baseline.py || { echo "ERROR: baseline.py not found; submit from the repo root"; exit 1; }
 mkdir -p logs results/baseline
-
-# Project Python environment: override with PYTHON=/path/to/python, otherwise
-# use the python on PATH (activate the hpml-llm conda env before sbatch).
-PYTHON="${PYTHON:-python}"
-echo "Python: $(command -v "$PYTHON")"
-
-# Hugging Face model cache: honor an existing HF_HUB_CACHE/HF_HOME, else HF default
-if [[ -n "${HF_HUB_CACHE:-}" ]]; then
-    mkdir -p "$HF_HUB_CACHE"
-fi
 
 # Avoid excessive CPU threading
 export OMP_NUM_THREADS=4
@@ -52,20 +54,73 @@ if [[ "$MODE" == "smoke" ]]; then
 else
     MAX_NEW_TOKENS=256
     WARMUP_RUNS=5
-    MEASURED_RUNS=1
+    MEASURED_RUNS=5
 fi
+
+DRAFT="${DRAFT:-}"
+GAMMA="${GAMMA:-4}"
+SUBSET="${SUBSET:-}"
+PROFILE="${PROFILE:-none}"
+WANDB="${WANDB:-1}"
+JOB_ID="${SLURM_JOB_ID:-local}"
+
+# Fail fast, before any setup, if W&B logging is on but this account never logged in
+if [[ "$WANDB" == "1" && -z "${WANDB_API_KEY:-}" ]] && ! grep -qs "api.wandb.ai" ~/.netrc; then
+    echo "ERROR: W&B is not logged in. Run 'wandb login' once on the login node, or submit with WANDB=0."
+    exit 1
+fi
+
+# Environment and models (skipped when already done)
+MODELS=("$MODEL")
+[[ -n "$DRAFT" ]] && MODELS+=("$DRAFT")
+source ./setup_env.sh
+echo "Python: $PYTHON"
+echo "Model cache: $HF_HUB_CACHE"
 
 # PT change 1: Give each model and job its own output file
 MODEL_NAME="${MODEL##*/}"
-OUTPUT="results/baseline/${MODEL_NAME}_${MODE}_${SLURM_JOB_ID}.json"
+RUN_NAME="$MODEL_NAME"
+EXTRA_ARGS=()
+if [[ -n "$DRAFT" ]]; then
+    RUN_NAME="${DRAFT##*/}-to-${MODEL_NAME}-g${GAMMA}"
+    EXTRA_ARGS+=(--draft "$DRAFT" --gamma "$GAMMA")
+fi
+if [[ -n "$SUBSET" ]]; then
+    RUN_NAME="${RUN_NAME}-sub${SUBSET}"
+    EXTRA_ARGS+=(--subset "$SUBSET")
+fi
+if [[ "$PROFILE" != "none" ]]; then
+    RUN_NAME="${RUN_NAME}-prof-${PROFILE}"
+fi
+EXTRA_ARGS+=(--profile "$PROFILE")
+[[ "$WANDB" == "1" ]] && EXTRA_ARGS+=(--wandb)
+OUTPUT="results/baseline/${RUN_NAME}_${MODE}_${JOB_ID}.json"
+
+# Nsight Systems: capture only the profiling pass (cudaProfilerApi range in baseline.py)
+LAUNCH=("$PYTHON")
+if [[ "$PROFILE" == "nsys" ]]; then
+    if ! command -v nsys >/dev/null; then
+        # module scripts can read unset variables, which `set -u` would turn into a job exit
+        set +u
+        module load cuda 2>/dev/null || true
+        set -u
+    fi
+    command -v nsys >/dev/null || { echo "ERROR: nsys not found (try: module load cuda)"; exit 1; }
+    mkdir -p results/profiles
+    LAUNCH=(nsys profile -t cuda,nvtx,osrt --capture-range=cudaProfilerApi --capture-range-end=stop
+            -o "results/profiles/${RUN_NAME}_${MODE}_${JOB_ID}" "$PYTHON")
+fi
 
 # Print job information
 echo "========================================"
 echo "Speculative Decoding Baseline"
-echo "Job ID: $SLURM_JOB_ID"
+echo "Job ID: $JOB_ID"
 echo "Node: $(hostname)"
 echo "Start time: $(date)"
 echo "Model: $MODEL"
+echo "Draft: ${DRAFT:-none} (gamma=$GAMMA)"
+echo "Subset: ${SUBSET:-all}"
+echo "Profile: $PROFILE"
 echo "Mode: $MODE"
 echo "Maximum new tokens: $MAX_NEW_TOKENS"
 echo "Warmup runs: $WARMUP_RUNS"
@@ -92,14 +147,14 @@ assert 'A6000' in gpu_name.upper(), f'Expected A6000, received {gpu_name}'
 "
 
 # PT change 1: Run the benchmark with configurable settings and W&B logging
-"$PYTHON" baseline.py \
+"${LAUNCH[@]}" baseline.py \
     --model "$MODEL" \
     --mode "$MODE" \
     --max-new-tokens "$MAX_NEW_TOKENS" \
     --warmup-runs "$WARMUP_RUNS" \
     --measured-runs "$MEASURED_RUNS" \
     --output "$OUTPUT" \
-    --wandb
+    "${EXTRA_ARGS[@]}"
 
 echo "========================================"
 echo "Baseline completed successfully"
