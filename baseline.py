@@ -11,6 +11,8 @@ All runs use BF16, batch size 1, greedy decoding and the chat template.
 import argparse
 import contextlib
 import json
+import os
+import re
 import subprocess
 import time
 from collections import Counter
@@ -95,7 +97,28 @@ def parse_args():
     )
     parser.add_argument("--profile-prompts", default=3, type=int, help="Number of prompts in the profiling pass.")
     parser.add_argument("--wandb", action="store_true", help="Log benchmark results to Weights & Biases.")
+    parser.add_argument(
+        "--wandb-project",
+        default=None,
+        help="W&B project (default: hpml-specdec for full runs, hpml-specdec-dev for smoke runs).",
+    )
+    parser.add_argument("--wandb-group", default="baselines", help="W&B group, a descriptive study name (e.g. gamma-sweep).")
+    parser.add_argument("--wandb-tags", default="", help="Comma-separated W&B tags (e.g. variance-check,rerun).")
     return parser.parse_args()
+
+
+def model_size(model_id):
+    """Short label for a model ID, e.g. meta-llama/Llama-3.2-1B-Instruct -> 1B."""
+    name = model_id.rstrip("/").split("/")[-1]
+    match = re.search(r"(\d+(?:\.\d+)?)b\b", name, re.IGNORECASE)
+    return f"{match.group(1)}B" if match else name
+
+
+def run_type(model_id, speculative):
+    """W&B job_type: speculative, target-alone (the 8B target) or draft-alone (a smaller model)."""
+    if speculative:
+        return "speculative"
+    return "target-alone" if model_size(model_id) == model_size(DEFAULT_MODEL_ID) else "draft-alone"
 
 
 def load_prompts(mode, subset=None):
@@ -203,15 +226,35 @@ def main():
     if args.wandb:
         import wandb
 
+        # Short descriptive name (e.g. 1B-to-8B-bf16-g6); the config carries the details
+        quant = {torch.bfloat16: "bf16", torch.float16: "fp16"}.get(DTYPE, str(DTYPE))
+        if speculative:
+            wandb_name = f"{model_size(args.draft)}-to-{model_size(model_id)}-{quant}-g{args.gamma}"
+        else:
+            wandb_name = f"{model_size(model_id)}-{quant}"
+        if args.subset is not None:
+            wandb_name += f"-sub{args.subset}"
+        tags = [t.strip() for t in args.wandb_tags.split(",") if t.strip()]
+        if args.profile != "none" and "profiled" not in tags:
+            tags.append("profiled")
+        job_type = run_type(model_id, speculative)
+
         run = wandb.init(
             entity="specdec-columbia",
-            project="hpml-specdec",
-            group="R0-R1-R2-baselines",
-            name=f"{run_name}-{mode}",
+            project=args.wandb_project or ("hpml-specdec" if mode == "full" else "hpml-specdec-dev"),
+            group=args.wandb_group,
+            job_type=job_type,
+            name=wandb_name,
+            tags=tags,
             config={
+                "run_type": job_type,
                 "model": model_id,
                 "draft": args.draft,
                 "gamma": args.gamma if speculative else None,
+                "target_quant": quant,
+                "draft_quant": quant if speculative else None,
+                "temperature": 0.0,  # 0 = greedy decoding
+                "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
                 "mode": mode,
                 "subset": args.subset,
                 "max_new_tokens": args.max_new_tokens,

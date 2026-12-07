@@ -101,6 +101,9 @@ Arguments: `run_baseline.sh [MODEL] [smoke|full]`. `smoke`: 5 prompts per catego
 | `RUNS` | Measured runs per prompt (default 5 in `full`, 1 in `smoke`) |
 | `PROFILE` | `none` (default), `torch` or `nsys` |
 | `WANDB` | `1` (default) logs to W&B, `0` disables |
+| `WANDB_GROUP` | W&B group (default `baselines`; e.g. `gamma-sweep`) |
+| `WANDB_PROJECT` | W&B project (default `hpml-specdec` for `full`, `hpml-specdec-dev` for `smoke`) |
+| `WANDB_TAGS` | Comma-separated W&B tags |
 | `SHARED_DIR` | A teammate's clone whose environment and models to reuse |
 | `WORK`, `ENV_DIR`, `HF_HUB_CACHE`, `PYTHON` | Locations of the environment, model cache, or an existing interpreter |
 

@@ -22,6 +22,9 @@ set -euo pipefail
 #   RUNS     measured runs per prompt (default: 5 in full, 1 in smoke)
 #   PROFILE  none | torch | nsys  (profiling pass on a few prompts before the measured runs)
 #   WANDB    1 (default) logs to W&B; 0 skips it
+#   WANDB_GROUP    W&B group, a descriptive study name (default baselines; e.g. gamma-sweep)
+#   WANDB_PROJECT  W&B project (default hpml-specdec for full, hpml-specdec-dev for smoke)
+#   WANDB_TAGS     comma-separated W&B tags (e.g. variance-check,rerun)
 #   WORK, ENV_DIR, HF_HUB_CACHE, PYTHON: see setup_env.sh
 #
 # The job builds the environment and downloads the models itself on first use
@@ -101,7 +104,12 @@ if [[ "$PROFILE" != "none" ]]; then
     RUN_NAME="${RUN_NAME}-prof-${PROFILE}"
 fi
 EXTRA_ARGS+=(--profile "$PROFILE")
-[[ "$WANDB" == "1" ]] && EXTRA_ARGS+=(--wandb)
+if [[ "$WANDB" == "1" ]]; then
+    EXTRA_ARGS+=(--wandb --wandb-group "${WANDB_GROUP:-baselines}" --wandb-tags "${WANDB_TAGS:-}")
+    if [[ -n "${WANDB_PROJECT:-}" ]]; then
+        EXTRA_ARGS+=(--wandb-project "$WANDB_PROJECT")
+    fi
+fi
 OUTPUT="results/baseline/${RUN_NAME}_${MODE}_${JOB_ID}.json"
 
 # Nsight Systems: capture only the profiling pass (cudaProfilerApi range in baseline.py)
