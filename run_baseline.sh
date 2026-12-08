@@ -10,6 +10,10 @@
 
 set -euo pipefail
 
+# Use locally installed Nsight Systems
+NSYS_BIN="/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/tools/nsight-systems/extracted/opt/nvidia/nsight-systems-cli/2026.6.1/target-linux-x64"
+export PATH="$NSYS_BIN:$PATH"
+
 # Account and partition are not hard-coded so anyone on the team can submit.
 # Pass them on the command line from the repo root, e.g.:
 #   sbatch -A edu -p short run_baseline.sh [MODEL] [smoke|full]
