@@ -1,0 +1,91 @@
+Working directory: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/COMS-E6998-SpecDec-final-project
+[setup] Using PYTHON=/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-profiling/bin/python (environment build skipped)
+[setup] Model meta-llama/Llama-3.1-8B-Instruct: cached
+Python: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-profiling/bin/python
+Model cache: /insomnia001/depts/pmg/users/pmt2117/huggingface_cache/hub
+========================================
+Speculative Decoding Baseline
+Job ID: 14287606
+Node: ins083
+Start time: Tue Dec  8 07:58:06 AM EST 2026
+Model: meta-llama/Llama-3.1-8B-Instruct
+Draft: none (gamma=4)
+Subset: 2
+Profile: nsys
+Mode: full
+Maximum new tokens: 256
+Warmup runs: 5
+Measured runs: 1
+========================================
+Tue Dec  8 07:58:06 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:E1:00.0 Off |                  Off |
+| 30%   47C    P8             29W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PyTorch: 2.11.0+cu128
+GPU: NVIDIA RTX A6000
+GPU memory (GiB): 47.4
+GPU: NVIDIA RTX A6000
+Loading SPEED-Bench qualitative split...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+Dataset columns: ['question_id', 'category', 'sub_category', 'turns', 'source', 'src_id', 'difficulty', 'multiturn']
+
+Selected 2 prompts
+  coding: 2
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+Loading meta-llama/Llama-3.1-8B-Instruct in torch.bfloat16...
+
+Running warm-up...
+
+Profiling 2 prompts (nsys)...
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/COMS-E6998-SpecDec-final-project/.tmp/nsys-pmt2117/nsys-report-5a3a.qdstrm'
+Processing events...
+[1/1] [0%                          ] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [0%                          ] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [1%                          ] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [2%                          ] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [======35%                   ] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [=======36%                  ] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [====================85%     ] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [========================98% ] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [========================99% ] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [========================100%] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep[1/1] [========================100%] Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep
+
+Running 2 measured generations (2 prompts x 1 trials)...
+
+===== SPEED-Bench Baseline Summary =====
+Model: meta-llama/Llama-3.1-8B-Instruct
+Mode: full
+Prompts: 2
+Measured generations: 2
+Latency median / p95: 7.131 / 7.140 s
+TTFT median / p95: 0.0589 / 0.0698 s
+TPOT median / p95: 0.0277 / 0.0277 s
+Mean throughput: 35.90 tokens/sec
+Mean peak memory: 15.03 GiB
+Mean achieved bandwidth: 542.7 GB/s (71% of A6000 peak)
+
+Detailed results saved to: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/COMS-E6998-SpecDec-final-project/results/baseline/Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.json
+Generated:
+	/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/COMS-E6998-SpecDec-final-project/results/profiles/Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.nsys-rep
+========================================
+Baseline completed successfully
+End time: Tue Dec  8 08:01:19 AM EST 2026
+Results: results/baseline/Llama-3.1-8B-Instruct-sub2-r1-prof-nsys_full_14287606.json
+========================================
