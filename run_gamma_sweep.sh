@@ -7,7 +7,7 @@
 #
 # Optional environment variables:
 #   GAMMAS_1B  gammas for the 1B draft (default "1 2 3 5 6 7 8"; gamma 4 is already done)
-#   GAMMAS_3B  gammas for the 3B draft (default "2 4 6 8")
+#   GAMMAS_3B  gammas for the 3B draft (default "1 2 3 4 5 6 7 8")
 #   RUNS       measured runs per prompt (default 1, to match the existing results)
 #   DRY_RUN    1 prints the sbatch commands without submitting
 #   SHARED_DIR and the other run_baseline.sh settings are passed through to every job.
@@ -26,7 +26,7 @@ mkdir -p logs
 
 TARGET=meta-llama/Llama-3.1-8B-Instruct
 GAMMAS_1B="${GAMMAS_1B-1 2 3 5 6 7 8}"
-GAMMAS_3B="${GAMMAS_3B-2 4 6 8}"
+GAMMAS_3B="${GAMMAS_3B-1 2 3 4 5 6 7 8}"
 export RUNS="${RUNS:-1}"
 export WANDB_GROUP=gamma-sweep
 
