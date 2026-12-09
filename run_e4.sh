@@ -9,6 +9,8 @@
 #SBATCH --error=logs/baseline_%j.err
 
 set -euo pipefail
+#change in how peter accesses W&B
+export WANDB_BASE_URL="https://api.forge.coreweave.com"
 
 # Use locally installed Nsight Systems
 NSYS_BIN="/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/tools/nsight-systems/extracted/opt/nvidia/nsight-systems-cli/2026.6.1/target-linux-x64"
@@ -82,7 +84,9 @@ JOB_ID="${SLURM_JOB_ID:-local}"
 E4_OPT="${E4_OPT:-eager}"
 
 # Fail fast, before any setup, if W&B logging is on but this account never logged in
-if [[ "$WANDB" == "1" && -z "${WANDB_API_KEY:-}" ]] && ! grep -qs "api.wandb.ai" ~/.netrc; then
+#change in how peter accesses W&B
+if [[ "$WANDB" == "1" && -z "${WANDB_API_KEY:-}" ]] && \
+   ! grep -Eq 'api\.wandb\.ai|api\.forge\.coreweave\.com' ~/.netrc; then    
     echo "ERROR: W&B is not logged in. Run 'wandb login' once on the login node, or submit with WANDB=0."
     exit 1
 fi
