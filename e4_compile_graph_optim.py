@@ -22,6 +22,7 @@ import transformers
 from datasets import load_dataset
 from tqdm import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import CompileConfig # new import for e4
 
 import specdec_metrics as sm
 
@@ -97,9 +98,10 @@ def parse_args():
     parser.add_argument("--wandb", action="store_true", help="Log benchmark results to Weights & Biases.")
 
     #change for e4 to give a parameter to change accordingly
+    #second e4 change to include dynamic sizes in graphs
     parser.add_argument(
         "--draft-optimization",
-        choices=("eager", "static", "compile"),
+        choices=("eager", "static", "compile", "compile-dynamic"),
         default="eager",
         help="E4 optimization mode for standalone model generation.",
     )
@@ -301,6 +303,12 @@ def main():
         elif args.draft_optimization == "compile":
             generation_kwargs["cache_implementation"] = "static"
             generation_kwargs["disable_compile"] = False
+
+        #second e4 change to include dynamic compile
+        elif args.draft_optimization == "compile-dynamic":
+            generation_kwargs["cache_implementation"] = "static"
+            generation_kwargs["disable_compile"] = False
+            generation_kwargs["compile_config"] = CompileConfig(dynamic=True)
         
         with torch.inference_mode(), recorder:
             output = model.generate(
@@ -391,6 +399,22 @@ def main():
                 **metrics,
             })
 
+    
+    # a few new metrics to help with e4 analysis - trying to understand the impact of outlier prompts which maybe cause a new graph
+    total_generated_tokens = sum(
+        row["generated_tokens"] for row in results
+    )
+
+    total_generation_latency_s = sum(
+        row["latency_s"] for row in results
+    )
+
+    aggregate_tokens_per_sec = (
+        total_generated_tokens / total_generation_latency_s
+        if total_generation_latency_s > 0
+        else 0.0
+    )
+
     summary = {
         "model": model_id,
         "draft": args.draft,
@@ -406,6 +430,11 @@ def main():
         "weight_bytes_per_step": weight_bytes,
         "kv_bytes_per_token": kv_per_token,
         "draft_optimization": args.draft_optimization,  # add e4 info the summary dictionary
+        
+        #new e4 metrics defined above to help understand the impact of outlier prompts
+        "total_generated_tokens": total_generated_tokens,
+        "total_generation_latency_s": total_generation_latency_s,
+        "aggregate_tokens_per_sec": aggregate_tokens_per_sec,
         **sm.aggregate(results),
     }
     category_summary = sm.aggregate_by_category(results)
@@ -459,6 +488,12 @@ def main():
     print(f"TTFT median / p95: {fmt(summary['median_ttft_s'], '.4f')} / {fmt(summary['p95_ttft_s'], '.4f')} s")
     print(f"TPOT median / p95: {fmt(summary['median_tpot_s'], '.4f')} / {fmt(summary['p95_tpot_s'], '.4f')} s")
     print(f"Mean throughput: {fmt(summary['mean_tokens_per_sec'], '.2f')} tokens/sec")
+
+    #new addition for e4 to track impact of outliter prompts
+    print(
+        f"Aggregate throughput: "
+        f"{summary['aggregate_tokens_per_sec']:.2f} tokens/sec"
+    )
     print(f"Mean peak memory: {fmt(summary['mean_peak_memory_gib'], '.2f')} GiB")
     if speculative:
         print(f"Acceptance rate alpha: {fmt(summary['alpha'], '.3f')}")
