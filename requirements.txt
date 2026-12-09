@@ -14,3 +14,5 @@ datasets
 numpy
 tqdm
 wandb
+optimum==1.24.0
+gptqmodel==1.4.3
