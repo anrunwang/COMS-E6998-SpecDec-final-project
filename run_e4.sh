@@ -83,6 +83,14 @@ JOB_ID="${SLURM_JOB_ID:-local}"
 # argument for e4
 E4_OPT="${E4_OPT:-eager}"
 
+# new add for e4 so that we get detailed logs with graph breaks
+if [[ "$E4_OPT" == "compile" || "$E4_OPT" == "compile-dynamic" ]]; then
+    export TORCH_LOGS="recompiles,graph_breaks"
+    echo "PyTorch compilation diagnostics enabled: $TORCH_LOGS"
+else
+    unset TORCH_LOGS
+fi
+
 # Fail fast, before any setup, if W&B logging is on but this account never logged in
 #change in how peter accesses W&B
 if [[ "$WANDB" == "1" && -z "${WANDB_API_KEY:-}" ]] && \
@@ -148,6 +156,9 @@ echo "Job ID: $JOB_ID"
 echo "Node: $(hostname)"
 echo "Start time: $(date)"
 echo "Model: $MODEL"
+#new adds to print the e4 specific info
+echo "E4 optimization: $E4_OPT"
+echo "TORCH_LOGS: ${TORCH_LOGS:-disabled}"
 echo "Draft: ${DRAFT:-none} (gamma=$GAMMA)"
 echo "Subset: ${SUBSET:-all}"
 echo "Profile: $PROFILE"
