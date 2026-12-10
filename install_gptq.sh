@@ -30,14 +30,21 @@ assert torch.cuda.is_available()
 # GPTQ CHANGE: Install once into the persistent environment.
 "$GPTQ_PYTHON" -m pip install \
     --no-build-isolation \
-    "gptqmodel==1.4.4"
+    "gptqmodel==1.6.0"
 
 echo "Verifying GPTQModel installation..."
 "$GPTQ_PYTHON" -m pip show gptqmodel
 
 "$GPTQ_PYTHON" -c "
+import torch
+import transformers
 import gptqmodel
-print('GPTQModel imported successfully')
+from optimum.gptq import GPTQQuantizer
+
+print('PyTorch:', torch.__version__)
+print('Transformers:', transformers.__version__)
+print('GPTQModel:', gptqmodel.__version__ if hasattr(gptqmodel, '__version__') else 'imported')
+print('Optimum GPTQ integration imported successfully')
 "
 
 echo "GPTQModel installation completed successfully."
