@@ -1,0 +1,69 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:09<00:28,  9.50s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:17<00:17,  8.82s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:26<00:08,  8.52s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  5.97s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  7.02s/it]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 9178 examples [00:00, 62293.09 examples/s]Generating train split: 18137 examples [00:00, 64600.52 examples/s]Generating train split: 27276 examples [00:00, 65686.18 examples/s]Generating train split: 36862 examples [00:00, 67440.73 examples/s]Generating train split: 45854 examples [00:00, 66695.50 examples/s]Generating train split: 55073 examples [00:00, 66800.37 examples/s]Generating train split: 64140 examples [00:00, 67254.84 examples/s]Generating train split: 73387 examples [00:01, 66486.00 examples/s]Generating train split: 82339 examples [00:01, 66310.40 examples/s]Generating train split: 91398 examples [00:01, 67124.15 examples/s]Generating train split: 100344 examples [00:01, 65647.04 examples/s]Generating train split: 109336 examples [00:01, 66105.05 examples/s]Generating train split: 118215 examples [00:01, 66303.91 examples/s]Generating train split: 127363 examples [00:01, 66453.53 examples/s]Generating train split: 136630 examples [00:02, 66443.26 examples/s]Generating train split: 145869 examples [00:02, 67051.47 examples/s]Generating train split: 154999 examples [00:02, 65777.67 examples/s]Generating train split: 164342 examples [00:02, 66210.49 examples/s]Generating train split: 173282 examples [00:02, 65734.39 examples/s]Generating train split: 182003 examples [00:02, 64285.23 examples/s]Generating train split: 191256 examples [00:02, 63229.86 examples/s]Generating train split: 200508 examples [00:03, 62365.72 examples/s]Generating train split: 209378 examples [00:03, 61358.22 examples/s]Generating train split: 218473 examples [00:03, 62650.20 examples/s]Generating train split: 227618 examples [00:03, 62208.22 examples/s]Generating train split: 236617 examples [00:03, 62162.29 examples/s]Generating train split: 245816 examples [00:03, 61909.52 examples/s]Generating train split: 254993 examples [00:03, 61936.09 examples/s]Generating train split: 263922 examples [00:04, 62115.09 examples/s]Generating train split: 273202 examples [00:04, 62270.79 examples/s]Generating train split: 282396 examples [00:04, 62165.66 examples/s]Generating train split: 291456 examples [00:04, 62779.96 examples/s]Generating train split: 300440 examples [00:04, 61713.55 examples/s]Generating train split: 309452 examples [00:04, 60814.43 examples/s]Generating train split: 318529 examples [00:04, 62021.99 examples/s]Generating train split: 327690 examples [00:05, 61656.03 examples/s]Generating train split: 336793 examples [00:05, 62514.00 examples/s]Generating train split: 345705 examples [00:05, 62115.98 examples/s]Generating train split: 354936 examples [00:05, 61952.67 examples/s]Generating train split: 356317 examples [00:05, 63811.69 examples/s]
+Quantizing model.layers blocks :   0%|          | 0/32 [00:00<?, ?it/s]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:35,  5.92s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:10<00:25,  5.11s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:15<00:19,  4.85s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.74s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:24<00:09,  4.71s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.70s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.43s/it][A
+                                                                                 [AQuantizing model.layers blocks :   3%|▎         | 1/32 [00:47<24:37, 47.68s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+                                                                         [AQuantizing model.layers blocks :   3%|▎         | 1/32 [00:47<24:45, 47.93s/it]
+Traceback (most recent call last):
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/quantize_gptq.py", line 103, in <module>
+    main()
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/quantize_gptq.py", line 61, in main
+    model = AutoModelForCausalLM.from_pretrained(                                                                                       # Documentation: https://huggingface.co/docs/transformers/main/quantization/gptq
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/modeling_utils.py", line 5144, in from_pretrained
+    hf_quantizer.postprocess_model(model, config=config)
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/quantizers/base.py", line 238, in postprocess_model
+    return self._process_model_after_weight_loading(model, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/quantizers/quantizer_gptq.py", line 116, in _process_model_after_weight_loading
+    self.optimum_quantizer.quantize_model(model, self.quantization_config.tokenizer)
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/optimum/gptq/quantizer.py", line 634, in quantize_model
+    block(*layer_inputs[j], **layer_input_kwargs[j])
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 294, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 241, in forward
+    query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 138, in apply_rotary_pos_emb
+    q_embed = (q * cos) + (rotate_half(q) * sin)
+               ~~^~~~~
+RuntimeError: The size of tensor a (32) must match the size of tensor b (128) at non-singleton dimension 3
