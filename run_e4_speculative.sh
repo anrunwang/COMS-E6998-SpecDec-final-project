@@ -114,7 +114,7 @@ RUN_NAME="${MODEL_NAME}-e4spec-${E4_OPT}"
 EXTRA_ARGS=()
 if [[ -n "$DRAFT" ]]; then
 #update to have run name have e4 argument added 
-    RUN_NAME="${DRAFT##*/}-to-${MODEL_NAME}-g${GAMMA}-e4-${E4_OPT}"
+    RUN_NAME="${DRAFT##*/}-to-${MODEL_NAME}-g${GAMMA}-e4spec-${E4_OPT}"
     EXTRA_ARGS+=(--draft "$DRAFT" --gamma "$GAMMA")
 fi
 if [[ -n "$SUBSET" ]]; then
@@ -188,7 +188,7 @@ assert 'A6000' in gpu_name.upper(), f'Expected A6000, received {gpu_name}'
 
 # PT change 1: Run the benchmark with configurable settings and W&B logging
 #e4 change the py file name
-"${LAUNCH[@]}" e4_compile_graph_optim.py \
+"${LAUNCH[@]}" e4_speculative_compile.py \
     --model "$MODEL" \
     --mode "$MODE" \
     --max-new-tokens "$MAX_NEW_TOKENS" \
