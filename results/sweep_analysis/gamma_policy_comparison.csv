@@ -1,0 +1,18 @@
+policy,aggregate_speedup,selection
+Best configuration per category,1.1975117668503987,retrospective oracle
+"Llama-3.2-1B-Instruct, gamma=3",1.191396127771667,fixed
+"Llama-3.2-1B-Instruct, gamma=2",1.1583725595626393,fixed
+"Llama-3.2-1B-Instruct, gamma=4",1.1341063126251874,fixed
+"Llama-3.2-1B-Instruct, gamma=1",1.0951251068956074,fixed
+"Llama-3.2-1B-Instruct, gamma=5",1.0528364699440593,fixed
+"Llama-3.2-1B-Instruct, gamma=6",0.9915058493002528,fixed
+"Llama-3.2-3B-Instruct, gamma=1",0.9476035359510798,fixed
+"Llama-3.2-3B-Instruct, gamma=2",0.9416314535721185,fixed
+"Llama-3.2-3B-Instruct, gamma=3",0.9061440393839253,fixed
+"Llama-3.2-3B-Instruct, gamma=4",0.889453890601231,fixed
+"Llama-3.2-1B-Instruct, gamma=7",0.8768329928077332,fixed
+"Llama-3.2-1B-Instruct, gamma=8",0.8527621934296297,fixed
+"Llama-3.2-3B-Instruct, gamma=5",0.8423746730702696,fixed
+"Llama-3.2-3B-Instruct, gamma=6",0.8171490517549074,fixed
+"Llama-3.2-3B-Instruct, gamma=7",0.7317533039911758,fixed
+"Llama-3.2-3B-Instruct, gamma=8",0.6879373196588978,fixed
