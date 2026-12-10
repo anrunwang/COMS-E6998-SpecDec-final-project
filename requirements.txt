@@ -4,15 +4,21 @@
 --extra-index-url https://download.pytorch.org/whl/cu128
 torch==2.11.0+cu128
 # Pinned: specdec_metrics.py hooks transformers' assisted-generation internals.
-transformers==5.13.0
+#changed version to work with gptq
+transformers==4.57.6
 # GSM8K (eval_gsm8k.py): gsm8k_cot_llama task; pinned so the prompt and scoring stay fixed.
 lm-eval==0.4.13
 accelerate
 huggingface_hub
 safetensors
-datasets
+#changed version to work with gptq
+datasets==5.0.1
 numpy
 tqdm
 wandb
 optimum==1.24.0
-gptqmodel==1.4.3
+#changed version to work with gptq
+gptqmodel==1.4.4
+
+#new addition to work with GPTQ
+kernels==0.10.0
