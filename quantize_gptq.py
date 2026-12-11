@@ -56,6 +56,7 @@ def main():
         damp_percent=0.1,
         desc_act=False,
         sym=True,
+        cache_block_outputs=False,
     )
     
     model = AutoModelForCausalLM.from_pretrained(                                                                                       # Documentation: https://huggingface.co/docs/transformers/main/quantization/gptq
@@ -85,6 +86,7 @@ def main():
         "damp_percent": 0.1,
         "desc_act": False,
         "sym": True,
+        "cache_block_outputs": False,
         "activation_dtype": str(QUANT_DTYPE),
         "pytorch_version": torch.__version__,
         "transformers_version": transformers.__version__,
