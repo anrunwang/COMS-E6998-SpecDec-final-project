@@ -22,7 +22,7 @@ SHARED_PYTHON="$SHARED_DIR/.conda-env/bin/python"
 # Reuse Anthony's cached model weights.
 export HF_HUB_CACHE="$SHARED_DIR/.hf_cache/hub"
 export HF_HOME="$PWD/.hf_cache"
-export HF_HUB_OFFLINE=1
+export HF_HUB_OFFLINE=0
 
 test -d "$HF_HUB_CACHE" || {
     echo "ERROR: Shared model cache not found"
