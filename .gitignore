@@ -29,3 +29,6 @@ results/profiles/*
 .conda_pkgs/
 .hf_cache/
 .tmp/
+
+.vllm-env/
+.hf_cache/
