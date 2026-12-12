@@ -16,7 +16,7 @@ mkdir -p logs results/batch_sweep
 
 SHARED_DIR="/insomnia001/depts/edu/COMSE6998_006_2026_3/aw3813/COMS-E6998-SpecDec-final-project"
 
-ENV_DIR="$PWD/.vllm-env"
+ENV_DIR="$PWD/.vllm-env-cu129"
 SHARED_PYTHON="$SHARED_DIR/.conda-env/bin/python"
 
 # Reuse Anthony's cached model weights.
@@ -48,8 +48,14 @@ PYTHON="$ENV_DIR/bin/python"
 
 # Install dependencies without retaining pip's download cache.
 if ! "$PYTHON" -c "import vllm, datasets, tqdm" 2>/dev/null; then
-    "$PYTHON" -m pip install --no-cache-dir \
-        vllm datasets tqdm
+    "$PYTHON" -m pip install --no-cache-dir uv
+
+    "$PYTHON" -m uv pip install \
+        --python "$PYTHON" \
+        --no-cache \
+        "vllm==0.32.0" datasets tqdm \
+        --extra-index-url https://wheels.vllm.ai/0.32.0/cu129 \
+        --torch-backend=cu129
 fi
 
 "$PYTHON" -m pip check

@@ -32,3 +32,4 @@ results/profiles/*
 
 .vllm-env/
 .hf_cache/
+.vllm-env-cu129/
