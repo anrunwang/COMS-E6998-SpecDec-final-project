@@ -25,6 +25,7 @@ def parse_args():
     parser.add_argument("--gamma", type=int, default=3)
     parser.add_argument("--max-new-tokens", type=int, default=256)
     parser.add_argument("--subset", type=int, default=None)
+    parser.add_argument("--mode", choices=["smoke", "full"], default="full")
     parser.add_argument("--max-model-len", type=int, default=4096)
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.85)
     parser.add_argument("--output-dir", default="results/batch_sweep")
@@ -33,7 +34,7 @@ def parse_args():
 
 
 def prepare_prompts(args):
-    prompts = load_prompts("smoke", subset=args.subset)
+    prompts = load_prompts(args.mode, subset=args.subset)
 
     tokenizer = AutoTokenizer.from_pretrained(TARGET_MODEL)
 
