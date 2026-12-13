@@ -5,7 +5,7 @@ R1: draft alone             python baseline.py --model meta-llama/Llama-3.2-1B-I
 R2: draft -> target (HF)    python baseline.py --model meta-llama/Llama-3.1-8B-Instruct \
                                 --draft meta-llama/Llama-3.2-1B-Instruct --gamma 4
 
-All runs use BF16, batch size 1, greedy decoding and the chat template.
+Unquantized models use FP16; GPTQ target uses saved INT4 weights. Batch size 1, greedy decoding and chat template.
 """
 
 import argparse
@@ -39,9 +39,8 @@ MEASURED_RUNS = 5
 
 RANDOM_SEED = 42
 
-# BF16 throughout: Llama 3.x ships in BF16, the W4A16 (tinygemm) target needs BF16
-# activations, and R0-R2 must match R3-R4's precision.
-DTYPE = torch.bfloat16
+# GPTQ BENCHMARK CHANGE: keep the original HF baseline/draft at FP16.
+DTYPE = torch.float16
 
 # Llama 3.2 chat templates insert today's date (3.1 hard-codes this one); fix it so
 # prompts do not change from day to day.
@@ -172,11 +171,19 @@ def load_prompts(mode, subset=None):
     return prompts
 
 
+def is_gptq_checkpoint(model_id):
+    # GPTQ BENCHMARK CHANGE: only local saved GPTQ checkpoints use quantized loading.
+    path = Path(model_id)
+    return path.is_dir() and (path / "gptq_manifest.json").is_file()
+
+
 def load_model(model_id, device):
-    model = AutoModelForCausalLM.from_pretrained(
-        model_id,
-        dtype=DTYPE,
-    ).to(device)
+    if is_gptq_checkpoint(model_id):
+        # GPTQ BENCHMARK CHANGE: model is already quantized and dispatched to GPU.
+        model = AutoModelForCausalLM.from_pretrained(model_id, device_map={"": 0})
+    else:
+        model = AutoModelForCausalLM.from_pretrained(model_id, dtype=DTYPE).to(device)
+    model.eval()
     return model
 
 
@@ -275,7 +282,7 @@ def main():
     if not prompts:
         raise RuntimeError("No eligible prompts found.")
 
-    print(f"Loading {model_id} in {DTYPE}...", flush=True)
+    print(f"Loading {model_id} ({'GPTQ INT4' if is_gptq_checkpoint(model_id) else DTYPE})...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     model = load_model(model_id, device)
 
@@ -285,9 +292,10 @@ def main():
         draft_model = load_model(args.draft, device)
         configure_draft(draft_model, args.gamma)
 
-    # Bytes read per decode step, for achieved bandwidth (model-alone runs only;
-    # a speculative step reads both models in an uneven mix).
-    weight_bytes = sm.weight_bytes_per_step(model)
+    # GPTQ BENCHMARK CHANGE: parameter-count based bandwidth is not valid for
+    # packed GPTQ weights, so omit that estimate for quantized targets.
+    quantized_target = is_gptq_checkpoint(model_id)
+    weight_bytes = None if quantized_target else sm.weight_bytes_per_step(model)
     kv_per_token = sm.kv_bytes_per_token(model)
 
     streamer = sm.TokenTimingStreamer()
@@ -343,8 +351,10 @@ def main():
         if speculative:
             metrics.update(recorder.summarize(generated_tokens))
         else:
-            metrics["achieved_bw_gbps"] = sm.achieved_bandwidth_gbps(
-                weight_bytes, kv_per_token, prompt_tokens, generated_tokens, tpot
+            metrics["achieved_bw_gbps"] = (
+                None if quantized_target else sm.achieved_bandwidth_gbps(
+                    weight_bytes, kv_per_token, prompt_tokens, generated_tokens, tpot
+                )
             )
         return metrics
 
@@ -400,6 +410,8 @@ def main():
 
     summary = {
         "model": model_id,
+        "target_quantization": "GPTQ-INT4" if quantized_target else "FP16",
+        "draft_precision": "FP16" if speculative else None,
         "draft": args.draft,
         "gamma": args.gamma if speculative else None,
         "dataset": "nvidia/SPEED-Bench qualitative",
@@ -422,6 +434,7 @@ def main():
         "total_gpu_memory_gb": torch.cuda.get_device_properties(0).total_memory / 1024**3,
         **gpu_clocks(),
         "model_precision": str(model.dtype),
+        "target_quantization": "GPTQ-INT4" if quantized_target else "FP16",
         "pytorch_ver": torch.__version__,
         "transformers_ver": transformers.__version__,
         "cuda_ver": torch.version.cuda,
