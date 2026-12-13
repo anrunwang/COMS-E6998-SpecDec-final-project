@@ -1,0 +1,50 @@
+Working directory: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization
+Python: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/bin/python
+Model cache: /insomnia001/depts/pmg/users/pmt2117/huggingface_cache/hub
+========================================
+GPTQ quantization
+Job ID: 14375834
+Node: ins090
+Start time: Sat Dec 12 09:14:47 AM EST 2026
+Model: meta-llama/Llama-3.1-8B-Instruct
+Dataset: c4
+Bits: 4
+Group size: 128
+Output: models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834
+========================================
+Sat Dec 12 09:14:47 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:C1:00.0 Off |                  Off |
+| 30%   48C    P8             28W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PyTorch: 2.11.0+cu128
+Transformers: 4.57.6
+GPU: NVIDIA RTX A6000
+GPU: NVIDIA RTX A6000
+Loading meta-llama/Llama-3.1-8B-Instruct in torch.float16 for GPTQ calibration...
+Saved GPTQ checkpoint to /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834
+
+Quantization completed successfully.
+Checkpoint: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834
+Manifest: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834/gptq_manifest.json
+Saved quantization config: {'backend': 'auto', 'batch_size': 1, 'bits': 4, 'block_name_to_quantize': None, 'cache_block_outputs': True, 'checkpoint_format': 'gptq_v2', 'damp_percent': 0.1, 'dataset': 'c4', 'desc_act': False, 'exllama_config': {'version': 1}, 'group_size': 128, 'max_input_length': None, 'meta': {'quantizer': ['optimum:1.24.0', 'gptqmodel:1.6.0']}, 'model_seqlen': None, 'module_name_preceding_first_block': None, 'modules_in_block_to_quantize': None, 'pad_token_id': None, 'quant_method': 'gptq', 'sym': True, 'tokenizer': None, 'true_sequential': True, 'use_cuda_fp16': False, 'use_exllama': True}
+========================================
+GPTQ quantization completed successfully
+End time: Sat Dec 12 10:06:12 AM EST 2026
+Checkpoint: models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834
+========================================

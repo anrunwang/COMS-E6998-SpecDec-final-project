@@ -1,0 +1,292 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:08<00:26,  8.72s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:17<00:17,  8.72s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:25<00:08,  8.53s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  6.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  7.03s/it]
+Quantizing model.layers blocks :   0%|          | 0/32 [00:00<?, ?it/s]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:34,  5.80s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:10<00:25,  5.08s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.85s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.73s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:24<00:09,  4.73s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.72s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.46s/it][A
+                                                                                 [AQuantizing model.layers blocks :   3%|▎         | 1/32 [00:45<23:42, 45.88s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:27,  4.62s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.60s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:13<00:18,  4.61s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:13,  4.62s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.65s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:27<00:04,  4.67s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.49s/it][A
+                                                                                 [AQuantizing model.layers blocks :   6%|▋         | 2/32 [01:32<23:14, 46.48s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:28,  4.72s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.66s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:13<00:18,  4.66s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:13,  4.65s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.68s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.71s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.48s/it][A
+                                                                                 [AQuantizing model.layers blocks :   9%|▉         | 3/32 [02:22<23:11, 47.97s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:28,  4.71s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.69s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.68s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:13,  4.66s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.69s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.70s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.48s/it][A
+                                                                                 [AQuantizing model.layers blocks :  12%|█▎        | 4/32 [03:15<23:13, 49.78s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:28,  4.75s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.71s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.69s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.68s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.70s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.71s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.50s/it][A
+                                                                                 [AQuantizing model.layers blocks :  16%|█▌        | 5/32 [04:10<23:17, 51.77s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:28,  4.81s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.71s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.68s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:13,  4.67s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.69s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.72s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.50s/it][A
+                                                                                 [AQuantizing model.layers blocks :  19%|█▉        | 6/32 [05:08<23:20, 53.88s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:29,  5.00s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.86s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.83s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.81s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:24<00:09,  4.80s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.80s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.57s/it][A
+                                                                                 [AQuantizing model.layers blocks :  22%|██▏       | 7/32 [06:09<23:28, 56.33s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:29,  4.84s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.72s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.70s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.69s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.72s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.73s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.51s/it][A
+                                                                                 [AQuantizing model.layers blocks :  25%|██▌       | 8/32 [07:13<23:26, 58.60s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:29,  4.87s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.73s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.69s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.68s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.71s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.51s/it][A
+                                                                                 [AQuantizing model.layers blocks :  28%|██▊       | 9/32 [08:19<23:22, 60.97s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:29,  4.89s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.74s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.69s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.68s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.70s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.71s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.51s/it][A
+                                                                                 [AQuantizing model.layers blocks :  31%|███▏      | 10/32 [09:28<23:14, 63.40s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:29,  4.91s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.75s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.71s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.70s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.72s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.73s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.55s/it][A
+                                                                                 [AQuantizing model.layers blocks :  34%|███▍      | 11/32 [10:39<23:04, 65.94s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:29,  4.89s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.74s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.71s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.69s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.72s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.73s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.51s/it][A
+                                                                                 [AQuantizing model.layers blocks :  38%|███▊      | 12/32 [11:54<22:49, 68.47s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:29,  4.97s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.77s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.71s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.69s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.71s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.73s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.52s/it][A
+                                                                                 [AQuantizing model.layers blocks :  41%|████      | 13/32 [13:11<22:30, 71.06s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:04<00:29,  4.95s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.77s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.71s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.71s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.73s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.52s/it][A
+                                                                                 [AQuantizing model.layers blocks :  44%|████▍     | 14/32 [14:30<22:06, 73.68s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:30,  5.00s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.79s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.72s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.70s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.72s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.73s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.53s/it][A
+                                                                                 [AQuantizing model.layers blocks :  47%|████▋     | 15/32 [15:53<21:37, 76.32s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:30,  5.00s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:23,  4.79s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.73s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:18<00:14,  4.71s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.73s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.51s/it][A
+                                                                                 [AQuantizing model.layers blocks :  50%|█████     | 16/32 [17:18<21:03, 78.97s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:30,  5.05s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.81s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.73s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.71s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.73s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.55s/it][A
+                                                                                 [AQuantizing model.layers blocks :  53%|█████▎    | 17/32 [18:46<20:25, 81.67s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:30,  5.08s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.83s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.74s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.71s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.73s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.52s/it][A
+                                                                                 [AQuantizing model.layers blocks :  56%|█████▋    | 18/32 [20:17<19:40, 84.35s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:30,  5.10s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.83s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:18,  4.74s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.73s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.73s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.75s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.54s/it][A
+                                                                                 [AQuantizing model.layers blocks :  59%|█████▉    | 19/32 [21:50<18:51, 87.05s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:30,  5.11s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.84s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.75s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.72s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.73s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.55s/it][A
+                                                                                 [AQuantizing model.layers blocks :  62%|██████▎   | 20/32 [23:26<17:57, 89.76s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.20s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.87s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.77s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.73s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.73s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.55s/it][A
+                                                                                 [AQuantizing model.layers blocks :  66%|██████▌   | 21/32 [25:05<16:57, 92.49s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:30,  5.15s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.85s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.76s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.72s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.73s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.53s/it][A
+                                                                                 [AQuantizing model.layers blocks :  69%|██████▉   | 22/32 [26:46<15:51, 95.18s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.19s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.88s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.77s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.73s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.74s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:44<00:00,  8.53s/it][A
+                                                                                 [AQuantizing model.layers blocks :  72%|███████▏  | 23/32 [28:30<14:40, 97.87s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.20s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.88s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.77s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.73s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.74s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.74s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.54s/it][A
+                                                                                 [AQuantizing model.layers blocks :  75%|███████▌  | 24/32 [30:17<13:24, 100.57s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.22s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.89s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.77s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.73s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.74s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.75s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.55s/it][A
+                                                                                 [AQuantizing model.layers blocks :  78%|███████▊  | 25/32 [32:07<12:03, 103.29s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.29s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.91s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.79s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.74s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.74s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.75s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.54s/it][A
+                                                                                 [AQuantizing model.layers blocks :  81%|████████▏ | 26/32 [33:59<10:36, 106.01s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.27s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.90s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.78s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.74s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.74s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.75s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.56s/it][A
+                                                                                 [AQuantizing model.layers blocks :  84%|████████▍ | 27/32 [35:54<09:03, 108.73s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.28s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.91s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.79s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.74s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:23<00:09,  4.75s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.75s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.56s/it][A
+                                                                                 [AQuantizing model.layers blocks :  88%|████████▊ | 28/32 [37:52<07:25, 111.46s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.28s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.90s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.78s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.74s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:24<00:09,  4.75s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.77s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.55s/it][A
+                                                                                 [AQuantizing model.layers blocks :  91%|█████████ | 29/32 [39:53<05:42, 114.18s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.28s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.90s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.79s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.76s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:24<00:09,  4.76s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.76s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.59s/it][A
+                                                                                 [AQuantizing model.layers blocks :  94%|█████████▍| 30/32 [41:56<03:53, 116.93s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.28s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.91s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.79s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.75s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:24<00:09,  4.75s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.75s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.56s/it][A
+                                                                                 [AQuantizing model.layers blocks :  97%|█████████▋| 31/32 [44:02<01:59, 119.64s/it]
+Quantizing layers inside the block:   0%|          | 0/7 [00:00<?, ?it/s][A
+Quantizing layers inside the block:  14%|█▍        | 1/7 [00:05<00:31,  5.28s/it][A
+Quantizing layers inside the block:  29%|██▊       | 2/7 [00:09<00:24,  4.93s/it][A
+Quantizing layers inside the block:  43%|████▎     | 3/7 [00:14<00:19,  4.80s/it][A
+Quantizing layers inside the block:  57%|█████▋    | 4/7 [00:19<00:14,  4.75s/it][A
+Quantizing layers inside the block:  71%|███████▏  | 5/7 [00:24<00:09,  4.75s/it][A
+Quantizing layers inside the block:  86%|████████▌ | 6/7 [00:28<00:04,  4.76s/it][A
+Quantizing layers inside the block: 100%|██████████| 7/7 [00:45<00:00,  8.57s/it][A
+                                                                                 [AQuantizing model.layers blocks : 100%|██████████| 32/32 [46:11<00:00, 122.36s/it]Quantizing model.layers blocks : 100%|██████████| 32/32 [46:11<00:00, 86.60s/it] 
+INFO - Auto pick kernel based on compatibility: <class 'gptqmodel.nn_modules.qlinear.exllama.ExllamaQuantLinear'>
+`loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
