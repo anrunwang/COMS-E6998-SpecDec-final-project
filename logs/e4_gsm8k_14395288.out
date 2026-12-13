@@ -1,0 +1,25 @@
+lm-eval: 0.4.13
+Compiling draft backbone with dynamic=True...
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "draft": "meta-llama/Llama-3.2-1B-Instruct",
+  "gamma": 3,
+  "draft_optimization": "draft-compile",
+  "precision": "torch.bfloat16",
+  "task": "gsm8k_cot_llama",
+  "num_problems": 1319,
+  "accuracy_strict": 0.8438210765731615,
+  "accuracy_strict_stderr": 0.009999509369757457,
+  "accuracy_flexible": 0.8605003790750568,
+  "accuracy_flexible_stderr": 0.009543426687191263,
+  "num_fewshot": 8,
+  "prompting": "8-shot CoT, chat template, few-shot as multi-turn",
+  "max_gen_toks": 1024,
+  "batch_size": 1,
+  "limit": null,
+  "pytorch_ver": "2.11.0+cu128",
+  "transformers_ver": "5.13.0",
+  "lm_eval_ver": "0.4.13",
+  "git_commit": "f7ca26fd0772263d11411f9bc3e0c013cf405e81"
+}
+Saved: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/COMS-E6998-SpecDec-final-project/results/gsm8k/E4_1B_g3_draft-compile_14395288.json
