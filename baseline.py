@@ -23,7 +23,7 @@ import torch
 import transformers
 from datasets import load_dataset
 from tqdm import tqdm
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, GPTQConfig
 
 import specdec_metrics as sm
 
@@ -179,8 +179,17 @@ def is_gptq_checkpoint(model_id):
 
 def load_model(model_id, device):
     if is_gptq_checkpoint(model_id):
-        # GPTQ BENCHMARK CHANGE: model is already quantized and dispatched to GPU.
-        model = AutoModelForCausalLM.from_pretrained(model_id, device_map={"": 0})
+        # MARLIN BENCHMARK CHANGE: request the Marlin GPTQ inference kernel.
+        # Weights remain INT4; FP16 applies to unquantized parameters/compute.
+        model = AutoModelForCausalLM.from_pretrained(
+            model_id,
+            device_map={"": 0},
+            dtype=torch.float16,
+            quantization_config=GPTQConfig(bits=4, backend="marlin", use_exllama=False),
+        )
+        kernel = type(model.model.layers[0].self_attn.q_proj).__name__
+        print(f"GPTQ kernel: {kernel}", flush=True)
+        assert "Marlin" in kernel, f"Expected a Marlin kernel, got {kernel}"
     else:
         model = AutoModelForCausalLM.from_pretrained(model_id, dtype=DTYPE).to(device)
     model.eval()
