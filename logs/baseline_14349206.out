@@ -1,0 +1,104 @@
+Working directory: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/COMS-E6998-SpecDec-final-project
+[setup] Using PYTHON=/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-profiling/bin/python (environment build skipped)
+[setup] Model meta-llama/Llama-3.1-8B-Instruct: cached
+[setup] Model meta-llama/Llama-3.2-3B-Instruct: cached
+Python: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-profiling/bin/python
+Model cache: /insomnia001/depts/pmg/users/pmt2117/huggingface_cache/hub
+========================================
+Speculative Decoding Baseline
+Job ID: 14349206
+Node: ins090
+Start time: Thu Dec 10 01:57:42 PM EST 2026
+Model: meta-llama/Llama-3.1-8B-Instruct
+E4 optimization: draft-compile
+TORCH_LOGS: recompiles,graph_breaks
+Draft: meta-llama/Llama-3.2-3B-Instruct (gamma=1)
+Subset: all
+Profile: none
+Mode: full
+Maximum new tokens: 256
+Warmup runs: 5
+Measured runs: 1
+========================================
+Thu Dec 10 13:57:42 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:81:00.0 Off |                  Off |
+| 42%   59C    P8             30W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PyTorch: 2.11.0+cu128
+GPU: NVIDIA RTX A6000
+GPU memory (GiB): 47.4
+GPU: NVIDIA RTX A6000
+Loading SPEED-Bench qualitative split...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+Dataset columns: ['question_id', 'category', 'sub_category', 'turns', 'source', 'src_id', 'difficulty', 'multiturn']
+
+Selected 880 prompts
+  coding: 80
+  humanities: 80
+  math: 80
+  multilingual: 80
+  qa: 80
+  rag: 80
+  reasoning: 80
+  roleplay: 80
+  stem: 80
+  summarization: 80
+  writing: 80
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+
+[coding] 37f349607a3d46b8bc5aafcefb5fd518
+/*You are given a word. Your task is to find the closest vowel that stands between    two consonants from the right side of the word (case sensitive).      Vowels in the beginning and ending doesn't c
+Loading meta-llama/Llama-3.1-8B-Instruct in torch.bfloat16...
+Loading draft meta-llama/Llama-3.2-3B-Instruct in torch.bfloat16 (gamma=1)...
+Compiling draft model's transformer backbone...
+
+Running warm-up...
+
+Running 880 measured generations (880 prompts x 1 trials)...
+
+===== SPEED-Bench Baseline Summary =====
+Model: meta-llama/Llama-3.1-8B-Instruct
+Draft: meta-llama/Llama-3.2-3B-Instruct (gamma=1)
+Mode: full
+Prompts: 880
+Measured generations: 880
+Latency median / p95: 5.930 / 6.326 s
+TTFT median / p95: 0.0490 / 0.1831 s
+TPOT median / p95: 0.0232 / 0.0267 s
+Mean throughput: 41.65 tokens/sec
+Aggregate throughput: 41.78 tokens/sec
+Mean peak memory: 21.08 GiB
+Acceptance rate alpha: 0.854
+Mean accepted length tau: 1.85
+Per round (ms): draft 14.79, verify 28.26, overhead 0.81
+
+Detailed results saved to: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/COMS-E6998-SpecDec-final-project/results/baseline/Llama-3.2-3B-Instruct-to-Llama-3.1-8B-Instruct-g1-e4spec-draft-compile-r1_full_14349206.json
+========================================
+Baseline completed successfully
+End time: Thu Dec 10 03:12:49 PM EST 2026
+Results: results/baseline/Llama-3.2-3B-Instruct-to-Llama-3.1-8B-Instruct-g1-e4spec-draft-compile-r1_full_14349206.json
+========================================
