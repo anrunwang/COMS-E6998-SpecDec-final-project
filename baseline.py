@@ -41,7 +41,7 @@ RANDOM_SEED = 42
 
 # BF16 throughout: Llama 3.x ships in BF16, the W4A16 (tinygemm) target needs BF16
 # activations, and R0-R2 must match R3-R4's precision.
-DTYPE = torch.bfloat16
+DTYPE = torch.float16
 
 # Llama 3.2 chat templates insert today's date (3.1 hard-codes this one); fix it so
 # prompts do not change from day to day.
