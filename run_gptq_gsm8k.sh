@@ -31,5 +31,5 @@ if [[ "$MODE" == spec ]]; then
 fi
 
 echo "Starting full GSM8K evaluation: mode=$MODE target=$TARGET"
-"$PYTHON" eval_gsm8k.py "${ARGS[@]}"
+"$PYTHON" eval_gsm8k_pt_quant.py "${ARGS[@]}"
 echo "Completed GSM8K: mode=$MODE"
