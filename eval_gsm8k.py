@@ -6,9 +6,12 @@ exact match for `strict-match` (number after "The final answer is", the task's
 primary metric) and `flexible-extract` (last number in the response).
 
 The model is loaded with baseline.load_model and passed to lm-eval as an object,
-so the W4A16 target can be evaluated the same way once load_model handles it.
+so a GPTQ checkpoint (a quantize_gptq.py directory) is evaluated the same way. With
+--draft, generation goes through HF assisted generation (batch size 1); greedy
+speculative decoding should match the target alone, so this checks that it does.
 
     python eval_gsm8k.py --model meta-llama/Llama-3.1-8B-Instruct
+    python eval_gsm8k.py --model models/<gptq-dir> --draft meta-llama/Llama-3.2-1B-Instruct --gamma 3
 """
 
 import argparse
@@ -25,15 +28,31 @@ from lm_eval.utils import handle_non_serializable
 from transformers import AutoTokenizer
 
 import specdec_metrics as sm
-from baseline import CHAT_TEMPLATE_DATE, DEFAULT_MODEL_ID, DTYPE, load_model
+from baseline import CHAT_TEMPLATE_DATE, DEFAULT_MODEL_ID, configure_draft, load_model, precision_label
 
 TASK = "gsm8k_cot_llama"
 FILTERS = ("strict-match", "flexible-extract")
 
 
+class AssistedHFLM(HFLM):
+    """lm-eval's HF model, generating with a draft model (HF assisted generation)."""
+
+    def __init__(self, *args, assistant_model=None, **kwargs):
+        self.assistant_model = assistant_model
+        super().__init__(*args, **kwargs)
+
+    def _model_generate(self, context, max_length, stop, **generation_kwargs):
+        if self.assistant_model is not None:
+            generation_kwargs["assistant_model"] = self.assistant_model
+            generation_kwargs["disable_compile"] = True
+        return super()._model_generate(context, max_length, stop, **generation_kwargs)
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description=f"GSM8K accuracy via lm-eval-harness ({TASK}).")
     parser.add_argument("--model", default=DEFAULT_MODEL_ID)
+    parser.add_argument("--draft", default=None, help="Draft model for speculative decoding (forces batch size 1).")
+    parser.add_argument("--gamma", type=int, default=3, help="Draft tokens per round with --draft.")
     parser.add_argument("--limit", type=int, default=None, help="Evaluate only the first N test problems.")
     parser.add_argument(
         "--max-gen-toks",
@@ -55,8 +74,14 @@ def main():
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     model = load_model(args.model, device)
-    lm = HFLM(
+    assistant = None
+    if args.draft:
+        assistant = load_model(args.draft, device)
+        configure_draft(assistant, args.gamma)
+        args.batch_size = 1  # HF assisted generation supports batch size 1 only
+    lm = AssistedHFLM(
         pretrained=model,
+        assistant_model=assistant,
         tokenizer=tokenizer,
         batch_size=args.batch_size,
         # Same fixed date as baseline.py so the Llama 3.2 template does not change daily.
@@ -81,7 +106,9 @@ def main():
     git_commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     summary = {
         "model": args.model,
-        "precision": str(DTYPE),
+        "precision": precision_label(args.model),
+        "draft": args.draft,
+        "gamma": args.gamma if args.draft else None,
         "task": TASK,
         "num_problems": len({s["doc_id"] for s in samples}),
         "accuracy_strict": accuracy["strict-match"],
@@ -115,7 +142,9 @@ def main():
         for s in samples
     ]
 
-    model_name = args.model.split("/")[-1]
+    model_name = args.model.rstrip("/").split("/")[-1]
+    if args.draft:
+        model_name = f"{args.draft.split('/')[-1]}-to-{model_name}-g{args.gamma}"
     output_path = args.output or Path("results/gsm8k") / f"gsm8k_{model_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output = sm.json_safe({"summary": summary, "lm_eval_results": results["results"], "records": records})

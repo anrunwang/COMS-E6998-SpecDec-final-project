@@ -48,7 +48,9 @@ Terms:
 | `specdec_metrics.py` | Timing, acceptance, bandwidth and aggregation helpers |
 | `verify_cost.py` | Verify-cost curve: target forward time on M = 1..16 tokens at context L |
 | `compare_outputs.py` | Lossless check: R2 tokens vs. R0 tokens |
-| `eval_gsm8k.py` | GSM8K accuracy of a target model (lm-eval-harness `gsm8k_cot_llama`) |
+| `eval_gsm8k.py` | GSM8K accuracy of a target model (lm-eval-harness `gsm8k_cot_llama`); `--draft` for speculative |
+| `quantize_gptq.py` | GPTQ W4A16 checkpoint of the target (gptqmodel) |
+| `run_quantize.sh`, `run_gsm8k.sh` | Slurm jobs for `quantize_gptq.py` and `eval_gsm8k.py` |
 | `run_baseline.sh` | Slurm job: environment setup, model download, `baseline.py` |
 | `setup_env.sh` | Builds the environment from `requirements.txt` and downloads models (skips what exists) |
 | `prepare_speedbench.sh` | Slurm job: builds SPEED-Bench with the full prompts (`speed_bench_prepare.py`) |
@@ -131,6 +133,20 @@ Per generation; mean, median and p95 overall and per category:
 - Throughput (tokens/s), peak memory
 - Achieved bandwidth (model-alone runs): (weight bytes + KV bytes at mean context) ÷ TPOT, and its fraction of 768 GB/s
 - Speculative runs: acceptance rate α (accepted ÷ proposed draft tokens), mean accepted length τ (generated tokens ÷ rounds), and per-round draft, verify and overhead time; round 1 (both prefills) is reported separately
+
+## GPTQ W4A16 target
+```
+# Quantize the 8B (4-bit, group size 128, FP16; calibrated on 256 SPEED-Bench throughput_1k prompts)
+sbatch -A edu -p short run_quantize.sh
+# Benchmark it alone and as the target of the 1B draft
+sbatch -A edu -p short run_baseline.sh models/Llama-3.1-8B-Instruct-GPTQ-4bit-<job> full
+DRAFT=meta-llama/Llama-3.2-1B-Instruct GAMMA=3 sbatch -A edu -p short run_baseline.sh models/Llama-3.1-8B-Instruct-GPTQ-4bit-<job> full
+# GSM8K, alone and with the draft
+sbatch -A edu -p short run_gsm8k.sh models/Llama-3.1-8B-Instruct-GPTQ-4bit-<job>
+DRAFT=meta-llama/Llama-3.2-1B-Instruct GAMMA=3 sbatch -A edu -p short run_gsm8k.sh models/Llama-3.1-8B-Instruct-GPTQ-4bit-<job>
+```
+- `quantize_gptq.py` → `models/<model>-GPTQ-4bit-<job>/`, with `gptq_manifest.json` (settings, calibration set, versions).
+- A directory with `gptq_manifest.json` loads through gptqmodel's Marlin kernel; the job fails if another kernel is picked. Results record `target_precision` and `target_linear_kernel`; achieved bandwidth is omitted.
 
 ## Other measurements
 Run on a GPU node:

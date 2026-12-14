@@ -5,7 +5,10 @@ R1: draft alone             python baseline.py --model meta-llama/Llama-3.2-1B-I
 R2: draft -> target (HF)    python baseline.py --model meta-llama/Llama-3.1-8B-Instruct \
                                 --draft meta-llama/Llama-3.2-1B-Instruct --gamma 4
 
-All runs use FP16, batch size 1, greedy decoding and the chat template.
+GPTQ target: pass the checkpoint directory from quantize_gptq.py as --model.
+
+All runs use FP16 (GPTQ: INT4 weights, FP16 compute), batch size 1, greedy decoding
+and the chat template.
 """
 
 import argparse
@@ -41,7 +44,8 @@ MEASURED_RUNS = 5
 
 RANDOM_SEED = 42
 
-# FP16 throughout: every run (and the quantized target) must share one precision.
+# FP16 throughout: GPTQ checkpoints are calibrated and run in FP16, and the unquantized
+# runs must match their precision.
 DTYPE = torch.float16
 
 # Llama 3.2 chat templates insert today's date (3.1 hard-codes this one); fix it so
@@ -183,7 +187,31 @@ def load_prompts(mode, subset=None):
     return prompts
 
 
+def is_gptq_checkpoint(model_id):
+    """A local checkpoint written by quantize_gptq.py."""
+    return (Path(model_id) / "gptq_manifest.json").is_file()
+
+
+def precision_label(model_id):
+    """Short precision tag for names and configs: gptq-w4a16, fp16 or bf16."""
+    if is_gptq_checkpoint(model_id):
+        return "gptq-w4a16"
+    return {torch.bfloat16: "bf16", torch.float16: "fp16"}.get(DTYPE, str(DTYPE))
+
+
 def load_model(model_id, device):
+    if is_gptq_checkpoint(model_id):
+        # gptqmodel's own loader: transformers' GPTQ path would need optimum. Marlin is
+        # requested explicitly; any other kernel makes the timings meaningless, so fail.
+        from gptqmodel import BACKEND, GPTQModel
+
+        model = GPTQModel.load(model_id, device=f"cuda:{device.index or 0}", backend=BACKEND.MARLIN, dtype=DTYPE).model
+        kernel = type(model.model.layers[0].self_attn.q_proj).__name__
+        print(f"GPTQ kernel: {kernel}", flush=True)
+        if "Marlin" not in kernel:
+            raise RuntimeError(f"Expected a Marlin kernel, got {kernel}")
+        return model.eval()
+
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
         dtype=DTYPE,
@@ -238,7 +266,7 @@ def main():
         import wandb
 
         # Short descriptive name (e.g. 1B-to-8B-bf16-g6); the config carries the details
-        quant = {torch.bfloat16: "bf16", torch.float16: "fp16"}.get(DTYPE, str(DTYPE))
+        quant = precision_label(model_id)
         if speculative:
             wandb_name = f"{model_size(args.draft)}-to-{model_size(model_id)}-{quant}-g{args.gamma}"
         else:
@@ -263,7 +291,7 @@ def main():
                 "draft": args.draft,
                 "gamma": args.gamma if speculative else None,
                 "target_quant": quant,
-                "draft_quant": quant if speculative else None,
+                "draft_quant": precision_label(args.draft) if speculative else None,
                 "temperature": 0.0,  # 0 = greedy decoding
                 "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
                 "mode": mode,
@@ -286,7 +314,7 @@ def main():
     if not prompts:
         raise RuntimeError("No eligible prompts found.")
 
-    print(f"Loading {model_id} in {DTYPE}...", flush=True)
+    print(f"Loading {model_id} ({precision_label(model_id)})...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     model = load_model(model_id, device)
 
@@ -297,8 +325,9 @@ def main():
         configure_draft(draft_model, args.gamma)
 
     # Bytes read per decode step, for achieved bandwidth (model-alone runs only;
-    # a speculative step reads both models in an uneven mix).
-    weight_bytes = sm.weight_bytes_per_step(model)
+    # a speculative step reads both models in an uneven mix). Not for GPTQ: packed
+    # INT4 weights are not counted by numel() * element_size().
+    weight_bytes = None if is_gptq_checkpoint(model_id) else sm.weight_bytes_per_step(model)
     kv_per_token = sm.kv_bytes_per_token(model)
 
     streamer = sm.TokenTimingStreamer()
@@ -353,7 +382,7 @@ def main():
         }
         if speculative:
             metrics.update(recorder.summarize(generated_tokens))
-        else:
+        elif weight_bytes is not None:
             metrics["achieved_bw_gbps"] = sm.achieved_bandwidth_gbps(
                 weight_bytes, kv_per_token, prompt_tokens, generated_tokens, tpot
             )
@@ -421,6 +450,8 @@ def main():
         "max_new_tokens": args.max_new_tokens,
         "seed": args.seed,
         "profile": args.profile,
+        "target_precision": precision_label(model_id),
+        "draft_precision": precision_label(args.draft) if speculative else None,
         "weight_bytes_per_step": weight_bytes,
         "kv_bytes_per_token": kv_per_token,
         **sm.aggregate(results),
@@ -436,6 +467,7 @@ def main():
         "pytorch_ver": torch.__version__,
         "transformers_ver": transformers.__version__,
         "cuda_ver": torch.version.cuda,
+        "target_linear_kernel": type(model.model.layers[0].self_attn.q_proj).__name__,
         "git_commit": git_commit,
     }
 
