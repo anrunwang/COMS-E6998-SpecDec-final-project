@@ -1,0 +1,99 @@
+Working directory: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns
+[setup] Environment up to date (/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env)
+[setup] Model meta-llama/Llama-3.1-8B-Instruct: cached
+[setup] Model meta-llama/Llama-3.2-1B-Instruct: cached
+Python: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/bin/python
+Model cache: /insomnia001/depts/pmg/users/pmt2117/huggingface_cache/hub
+========================================
+Speculative Decoding Baseline
+Job ID: 14407969
+Node: ins081
+Start time: Mon Dec 14 12:14:35 PM EST 2026
+Model: meta-llama/Llama-3.1-8B-Instruct
+Draft: meta-llama/Llama-3.2-1B-Instruct (gamma=5)
+Subset: all
+Profile: none
+Mode: full
+Maximum new tokens: 256
+Warmup runs: 5
+Measured runs: 1
+========================================
+Mon Dec 14 12:14:35 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:01:00.0 Off |                  Off |
+| 30%   34C    P8             23W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PyTorch: 2.11.0+cu128
+GPU: NVIDIA RTX A6000
+GPU memory (GiB): 47.4
+GPU: NVIDIA RTX A6000
+Loading SPEED-Bench qualitative (v1.1, full prompts)...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+
+Selected 880 prompts
+  coding: 80
+  humanities: 80
+  math: 80
+  multilingual: 80
+  qa: 80
+  rag: 80
+  reasoning: 80
+  roleplay: 80
+  stem: 80
+  summarization: 80
+  writing: 80
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+
+[coding] 37f349607a3d46b8bc5aafcefb5fd518
+/*You are given a word. Your task is to find the closest vowel that stands between    two consonants from the right side of the word (case sensitive).      Vowels in the beginning and ending doesn't c
+Loading meta-llama/Llama-3.1-8B-Instruct (bf16)...
+Loading draft meta-llama/Llama-3.2-1B-Instruct in torch.bfloat16 (gamma=5)...
+
+Running warm-up...
+
+Running 880 measured generations (880 prompts x 1 trials)...
+
+===== SPEED-Bench Baseline Summary =====
+Model: meta-llama/Llama-3.1-8B-Instruct
+Draft: meta-llama/Llama-3.2-1B-Instruct (gamma=5)
+Mode: full
+Prompts: 880
+Measured generations: 880
+Latency median / p95: 5.072 / 7.420 s
+TTFT median / p95: 0.1009 / 0.2727 s
+TPOT median / p95: 0.0231 / 0.0333 s
+Mean throughput: 42.51 tokens/sec
+Mean peak memory: 17.38 GiB
+Acceptance rate alpha: 0.571
+Mean accepted length tau: 3.82
+Per round (ms): draft 59.80, verify 29.01, overhead 0.90
+
+Detailed results saved to: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/results/baseline/Llama-3.2-1B-Instruct-to-Llama-3.1-8B-Instruct-g5-r1_full_14407969.json
+========================================
+Baseline completed successfully
+End time: Mon Dec 14 01:23:29 PM EST 2026
+Results: results/baseline/Llama-3.2-1B-Instruct-to-Llama-3.1-8B-Instruct-g5-r1_full_14407969.json
+========================================
