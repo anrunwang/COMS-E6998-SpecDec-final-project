@@ -1,0 +1,139 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/291 [00:00<00:34,  8.36it/s]Loading weights:   5%|▌         | 16/291 [00:00<00:09, 29.85it/s]Loading weights:   7%|▋         | 21/291 [00:01<00:17, 15.10it/s]Loading weights:   8%|▊         | 24/291 [00:01<00:23, 11.41it/s]Loading weights:   9%|▉         | 27/291 [00:02<00:28,  9.34it/s]Loading weights:  10%|▉         | 29/291 [00:02<00:28,  9.33it/s]Loading weights:  11%|█▏        | 33/291 [00:03<00:39,  6.50it/s]Loading weights:  15%|█▌        | 44/291 [00:03<00:21, 11.48it/s]Loading weights:  17%|█▋        | 50/291 [00:05<00:29,  8.28it/s]Loading weights:  18%|█▊        | 52/291 [00:05<00:29,  8.23it/s]Loading weights:  19%|█▊        | 54/291 [00:06<00:37,  6.27it/s]Loading weights:  22%|██▏       | 63/291 [00:06<00:28,  7.96it/s]Loading weights:  26%|██▋       | 77/291 [00:07<00:17, 12.03it/s]Loading weights:  29%|██▉       | 84/291 [00:07<00:14, 14.28it/s]Loading weights:  31%|███       | 89/291 [00:07<00:12, 15.92it/s]Loading weights:  32%|███▏      | 92/291 [00:08<00:16, 12.23it/s]Loading weights:  35%|███▍      | 101/291 [00:08<00:11, 17.20it/s]Loading weights:  36%|███▌      | 104/291 [00:08<00:10, 17.89it/s]Loading weights:  37%|███▋      | 107/291 [00:09<00:11, 16.61it/s]Loading weights:  38%|███▊      | 110/291 [00:09<00:11, 15.42it/s]Loading weights:  39%|███▉      | 113/291 [00:09<00:12, 14.56it/s]Loading weights:  41%|████      | 120/291 [00:09<00:08, 19.82it/s]Loading weights:  43%|████▎     | 125/291 [00:10<00:09, 17.01it/s]Loading weights:  44%|████▎     | 127/291 [00:10<00:12, 12.67it/s]Loading weights:  46%|████▌     | 134/291 [00:10<00:10, 14.36it/s]Loading weights:  47%|████▋     | 138/291 [00:11<00:14, 10.57it/s]Loading weights:  49%|████▉     | 142/291 [00:11<00:12, 11.97it/s]Loading weights:  49%|████▉     | 144/291 [00:12<00:13, 10.57it/s]Loading weights:  53%|█████▎    | 153/291 [00:12<00:08, 16.24it/s]Loading weights:  54%|█████▎    | 156/291 [00:12<00:09, 14.27it/s]Loading weights:  54%|█████▍    | 158/291 [00:12<00:09, 14.08it/s]Loading weights:  55%|█████▍    | 160/291 [00:12<00:09, 14.12it/s]Loading weights:  56%|█████▌    | 163/291 [00:13<00:11, 11.28it/s]Loading weights:  57%|█████▋    | 167/291 [00:13<00:09, 13.66it/s]Loading weights:  60%|█████▉    | 174/291 [00:14<00:09, 12.27it/s]Loading weights:  63%|██████▎   | 182/291 [00:14<00:07, 15.36it/s]Loading weights:  63%|██████▎   | 184/291 [00:14<00:06, 15.54it/s]Loading weights:  64%|██████▍   | 186/291 [00:14<00:06, 15.34it/s]Loading weights:  65%|██████▍   | 188/291 [00:14<00:07, 14.47it/s]Loading weights:  66%|██████▌   | 191/291 [00:15<00:06, 14.74it/s]Loading weights:  68%|██████▊   | 198/291 [00:15<00:04, 20.97it/s]Loading weights:  69%|██████▉   | 201/291 [00:15<00:07, 12.71it/s]Loading weights:  70%|██████▉   | 203/291 [00:16<00:07, 12.32it/s]Loading weights:  70%|███████   | 205/291 [00:16<00:09,  9.11it/s]Loading weights:  73%|███████▎  | 213/291 [00:17<00:07, 10.40it/s]Loading weights:  75%|███████▍  | 218/291 [00:17<00:05, 13.67it/s]Loading weights:  76%|███████▋  | 222/291 [00:17<00:04, 13.96it/s]Loading weights:  77%|███████▋  | 224/291 [00:18<00:06, 10.94it/s]Loading weights:  80%|███████▉  | 232/291 [00:18<00:03, 14.79it/s]Loading weights:  82%|████████▏ | 238/291 [00:18<00:03, 16.07it/s]Loading weights:  84%|████████▍ | 245/291 [00:18<00:02, 20.91it/s]Loading weights:  85%|████████▌ | 248/291 [00:19<00:02, 18.42it/s]Loading weights:  86%|████████▋ | 251/291 [00:19<00:03, 11.55it/s]Loading weights:  87%|████████▋ | 253/291 [00:19<00:03, 11.53it/s]Loading weights:  89%|████████▉ | 259/291 [00:20<00:02, 14.85it/s]Loading weights:  91%|█████████ | 265/291 [00:20<00:01, 18.34it/s]Loading weights:  92%|█████████▏| 268/291 [00:20<00:01, 17.47it/s]Loading weights:  93%|█████████▎| 271/291 [00:20<00:01, 12.21it/s]Loading weights:  95%|█████████▌| 277/291 [00:21<00:00, 17.69it/s]Loading weights:  96%|█████████▌| 280/291 [00:21<00:00, 11.80it/s]Loading weights:  97%|█████████▋| 283/291 [00:21<00:00, 11.68it/s]Loading weights:  98%|█████████▊| 285/291 [00:22<00:00,  6.55it/s]Loading weights: 100%|██████████| 291/291 [00:22<00:00, 12.75it/s]
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   3%|▎         | 5/146 [00:00<00:03, 43.04it/s]Loading weights:   7%|▋         | 10/146 [00:00<00:05, 26.03it/s]Loading weights:   9%|▉         | 13/146 [00:01<00:20,  6.64it/s]Loading weights:  14%|█▍        | 21/146 [00:01<00:10, 11.86it/s]Loading weights:  18%|█▊        | 27/146 [00:02<00:08, 14.18it/s]Loading weights:  24%|██▍       | 35/146 [00:02<00:05, 20.58it/s]Loading weights:  27%|██▋       | 39/146 [00:02<00:07, 15.23it/s]Loading weights:  29%|██▉       | 42/146 [00:03<00:09, 10.86it/s]Loading weights:  35%|███▍      | 51/146 [00:03<00:05, 17.72it/s]Loading weights:  41%|████      | 60/146 [00:03<00:03, 21.89it/s]Loading weights:  44%|████▍     | 64/146 [00:03<00:03, 21.94it/s]Loading weights:  48%|████▊     | 70/146 [00:04<00:03, 21.28it/s]Loading weights:  50%|█████     | 73/146 [00:04<00:04, 17.59it/s]Loading weights:  52%|█████▏    | 76/146 [00:04<00:04, 14.56it/s]Loading weights:  53%|█████▎    | 78/146 [00:05<00:07,  9.70it/s]Loading weights:  66%|██████▋   | 97/146 [00:06<00:03, 15.18it/s]Loading weights:  68%|██████▊   | 100/146 [00:06<00:02, 15.66it/s]Loading weights:  73%|███████▎  | 107/146 [00:06<00:01, 19.63it/s]Loading weights:  75%|███████▌  | 110/146 [00:06<00:02, 16.21it/s]Loading weights:  82%|████████▏ | 119/146 [00:07<00:01, 21.70it/s]Loading weights:  84%|████████▎ | 122/146 [00:08<00:02, 11.47it/s]Loading weights:  88%|████████▊ | 129/146 [00:08<00:01, 10.12it/s]Loading weights: 100%|██████████| 146/146 [00:08<00:00, 16.41it/s]
+[transformers] An assistant model is provided, using a dynamic cache instead of a cache of type='dynamic'.
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[transformers] Passing `generation_config` together with generation-related arguments=({'use_cache', 'max_new_tokens', 'min_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/compile_fx.py:322: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+V1214 12:17:47.337000 1518221 site-packages/torch/_dynamo/guards.py:4760] [0/1] [__recompiles] Recompiling function wrapper in /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/utils/generic.py:978
+V1214 12:17:47.337000 1518221 site-packages/torch/_dynamo/guards.py:4760] [0/1] [__recompiles]     triggered by the following guard failure(s):
+V1214 12:17:47.337000 1518221 site-packages/torch/_dynamo/guards.py:4760] [0/1] [__recompiles]     - 0/0: tensor 'kwargs['attention_mask']' dispatch key set mismatch. expected DispatchKeySet(CUDA, BackendSelect, ADInplaceOrView), actual DispatchKeySet(CUDA, BackendSelect)
+Traceback (most recent call last):
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-e4-reruns/e4_speculative_variants.py", line 525, in <module>
+    main()
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-e4-reruns/e4_speculative_variants.py", line 366, in main
+    generate_and_measure(prompts[0]["prompt"])
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-e4-reruns/e4_speculative_variants.py", line 326, in generate_and_measure
+    output = model.generate(
+             ^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/generation/utils.py", line 2645, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/generation/utils.py", line 3660, in _assisted_decoding
+    candidate_input_ids, candidate_logits = candidate_generator.get_candidates(input_ids)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-e4-reruns/specdec_metrics.py", line 118, in get_candidates
+    out = rec._orig_get(gen, input_ids, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/generation/candidate_generator.py", line 224, in get_candidates
+    candidate_ids, candidate_logits = self._generate_candidates(generation_args)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/generation/candidate_generator.py", line 326, in _generate_candidates
+    assistant_output = self.assistant_model.generate(**generation_args, **self.assistant_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/generation/utils.py", line 2645, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/generation/utils.py", line 2859, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/utils/generic.py", line 911, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 474, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1024, in compile_wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/utils/generic.py", line 978, in wrapper
+    @wraps(func)
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_functorch/aot_autograd.py", line 1200, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 580, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/utils.py", line 138, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2298, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 783, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1011, in inner_fn
+    outs = compiled_fn(args)
+           ^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/output_code.py", line 656, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/slurm-job-14407987/torchinductor_pmt2117/dr/cdrakynwhtu32oje744csggcxwhutvx4y6kpraldfoulmuwijecl.py", line 6494, in call
+    (buf41, buf43, buf64, buf66, buf88, buf90, buf111, buf113, buf135, buf137, buf158, buf160, buf182, buf184, buf205, buf207, buf229, buf231, buf252, buf254, buf276, buf278, buf299, buf301, buf323, buf325, buf346, buf348, buf370, buf372, buf393, buf395, buf414) = self.partitions[0](partition0_args)
+                                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1875, in run
+    return compiled_fn(new_inputs)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/cudagraph_trees.py", line 436, in deferred_cudagraphify
+    fn, out = cudagraphify(model, inputs, new_static_input_idxs, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/cudagraph_trees.py", line 496, in cudagraphify
+    return manager.add_function(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/cudagraph_trees.py", line 2448, in add_function
+    return fn, fn(inputs)
+               ^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/cudagraph_trees.py", line 2113, in run
+    out = self._run(new_inputs, function_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/cudagraph_trees.py", line 2217, in _run
+    return self.run_eager(new_inputs, function_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/cudagraph_trees.py", line 2406, in run_eager
+    return node.run(new_inputs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/cudagraph_trees.py", line 709, in run
+    non_cudagraph_inps_storages = get_non_cudagraph_inps()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/cudagraph_trees.py", line 701, in get_non_cudagraph_inps
+    non_cudagraph_inps = [
+                         ^
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/torch/_inductor/cudagraph_trees.py", line 705, in <listcomp>
+    and t.untyped_storage().data_ptr() not in existing_path_data_ptrs
+        ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: accessing tensor output of CUDAGraphs that has been overwritten by a subsequent run. Stack trace: File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/utils/generic.py", line 1040, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 252, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 411, in forward
+    hidden_states = decoder_layer(
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 316, in forward
+    hidden_states, _ = self.self_attn(
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 267, in forward
+    query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)
+  File "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 167, in apply_rotary_pos_emb
+    k_embed = (k * cos) + (rotate_half(k) * sin). To prevent overwriting, clone the tensor outside of torch.compile() or call torch.compiler.cudagraph_mark_step_begin() before each model invocation.
