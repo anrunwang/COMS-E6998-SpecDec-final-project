@@ -46,7 +46,7 @@ RANDOM_SEED = 42
 
 # FP16 throughout: GPTQ checkpoints are calibrated and run in FP16, and the unquantized
 # runs must match their precision.
-DTYPE = torch.float16
+DTYPE = torch.bfloat16
 
 # Llama 3.2 chat templates insert today's date (3.1 hard-codes this one); fix it so
 # prompts do not change from day to day.

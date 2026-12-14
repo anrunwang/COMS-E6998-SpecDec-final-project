@@ -26,3 +26,5 @@ tiktoken==0.14.0
 # Analysis and plots
 matplotlib==3.11.2
 pandas==3.1.2
+tokenicer==0.0.14
+torchvision==0.26.0+cu128
