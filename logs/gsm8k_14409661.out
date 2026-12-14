@@ -1,0 +1,48 @@
+[setup] Environment up to date (/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env)
+[setup] Model models/Llama-3.1-8B-Instruct-GPTQ-4bit-14408045: local directory
+Job 14409661 on ins090, Mon Dec 14 02:35:44 PM EST 2026: GSM8K Llama-3.1-8B-Instruct-GPTQ-4bit-14408045
+
+WARN  Python GIL is enabled: Multi-gpu quant acceleration for MoE models is sub-optimal and multi-core accelerated cpu packing is also disabled. We recommend Python >= 3.13.3t with Pytorch > 2.8 for mult-gpu quantization and multi-cpu packing with env `PYTHON_GIL=0`.
+INFO  ENV: Auto setting PYTORCH_ALLOC_CONF='expandable_segments:True,max_split_size_mb:256,garbage_collection_threshold:0.7' for memory saving.
+INFO  ENV: Auto setting CUDA_DEVICE_ORDER=PCI_BUS_ID for correctness.           
+INFO    ┌─────────────┐    ┌────────────────────────┐    ┌────────────┐    ┌─────────┐ │ GPT-QModel  │ -> │ ▓▓▓▓▓▓▓▓▓▓▓▓ 16bit     │ -> │ ▒▒▒▒ 8bit  │ -> │ ░░ 4bit │ └─────────────┘    └────────────────────────┘    └────────────┘    └─────────┘ GPT-QModel   : 7.3.4+5a324cf Transformers : 5.13.0 Torch        : 2.11.0+cu128 Triton       : 3.6.0
+from_quantized: adapter: None
+INFO  Estimated Quantization BPW (bits per weight): 4.2875 bpw, based on [bits: 4, group_size: 128]
+INFO  The layer model.embed_tokens is not quantized.                            
+INFO  Kernel: selected: `MarlinLinear`                                          
+INFO  Kernel: candidates -> `[MarlinLinear]`                                    
+INFO  Kernel: per-module selections -> `[MarlinLinear=224]`                     
+INFO  Kernel: selected -> `MarlinLinear`.                                       
+INFO  Loader: device = DEVICE.CUDA                                              
+INFO  Loader: honoring explicit device_map request: {'': 'cuda:0'}              
+INFO  Loader: device_map = {'': 'cuda:0'}                                       
+INFO  Kernel: selected: `MarlinLinear`                                          
+INFO  gc.collect() reclaimed 0 objects in 0.224s                                
+INFO  Model: Loaded `generation_config`: GenerationConfig {   "bos_token_id": 128000,   "eos_token_id": [     128001,     128008,     128009   ],   "output_attentions": false,   "output_hidden_states": false,   "pad_token_id": 128004,   "use_cache": true } 
+INFO  Model: Auto-fixed `generation_config` mismatch between model and `generation_config.json`.
+INFO  Model: Updated `generation_config`: GenerationConfig {   "bos_token_id": 128000,   "do_sample": true,   "eos_token_id": [     128001,     128008,     128009   ],   "pad_token_id": 128004,   "temperature": 0.6,   "top_p": 0.9 } 
+INFO  Kernel: loaded -> `[MarlinLinear]`                                        
+GPTQ kernel: MarlinLinear
+{
+  "model": "models/Llama-3.1-8B-Instruct-GPTQ-4bit-14408045",
+  "precision": "gptq-w4a16",
+  "draft": null,
+  "gamma": null,
+  "task": "gsm8k_cot_llama",
+  "num_problems": 1319,
+  "accuracy_strict": 0.8301743745261562,
+  "accuracy_strict_stderr": 0.010342572360861212,
+  "accuracy_flexible": 0.8332069749810462,
+  "accuracy_flexible_stderr": 0.010268516042629511,
+  "num_fewshot": 8,
+  "prompting": "8-shot CoT, chat template, few-shot as multi-turn",
+  "max_gen_toks": 1024,
+  "batch_size": 16,
+  "limit": null,
+  "pytorch_ver": "2.11.0+cu128",
+  "transformers_ver": "5.13.0",
+  "lm_eval_ver": "0.4.13",
+  "git_commit": "5a324cf1389a91b1cce47ff907847deccc48d635"
+}
+Saved: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/results/gsm8k/gsm8k_Llama-3.1-8B-Instruct-GPTQ-4bit-14408045_14409661.json
+Done (Mon Dec 14 03:06:08 PM EST 2026)
