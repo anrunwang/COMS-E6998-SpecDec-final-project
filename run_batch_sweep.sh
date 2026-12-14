@@ -1,4 +1,3 @@
-
 #!/bin/bash
 #SBATCH --job-name=e3_batch_sweep
 #SBATCH --time=0-04:00
@@ -17,7 +16,7 @@ mkdir -p logs results/batch_sweep
 
 SHARED_DIR="/insomnia001/depts/edu/COMSE6998_006_2026_3/aw3813/COMS-E6998-SpecDec-final-project"
 
-ENV_DIR="$PWD/.vllm-env-cu129"
+ENV_DIR="/insomnia001/depts/edu/COMSE6998_006_2026_3/rs3166/COMS-E6998-SpecDec-final-project/.vllm-env-cu129"
 SHARED_PYTHON="$SHARED_DIR/.conda-env/bin/python"
 
 export HF_HUB_CACHE="$SHARED_DIR/.hf_cache/hub"

@@ -1,0 +1,660 @@
+Node: ins090
+Started: Mon Dec 14 01:09:39 PM EST 2026
+Shared model cache: /insomnia001/depts/edu/COMSE6998_006_2026_3/aw3813/COMS-E6998-SpecDec-final-project/.hf_cache/hub
+Mon Dec 14 13:09:39 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:81:00.0 Off |                  Off |
+| 41%   64C    P0            100W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Filesystem      Size  Used Avail Use% Mounted on
+insomnia         15T   15T   32G 100% /insomnia001
+No broken requirements found.
+PyTorch: 2.13.0+cu129
+Transformers: 5.19.0
+vLLM: 0.32.0
+CUDA available: True
+========================================
+Full SPEED-Bench sweep: batch size 4
+Output directory: results/batch_sweep/full/b4
+Started: Mon Dec 14 01:09:51 PM EST 2026
+========================================
+Running baseline B=4
+Mode: baseline
+Batch size: 4
+Loading SPEED-Bench qualitative split...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+Dataset columns: ['question_id', 'category', 'sub_category', 'turns', 'source', 'src_id', 'difficulty', 'multiturn']
+
+Selected 880 prompts
+  coding: 80
+  humanities: 80
+  math: 80
+  multilingual: 80
+  qa: 80
+  rag: 80
+  reasoning: 80
+  roleplay: 80
+  stem: 80
+  summarization: 80
+  writing: 80
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+
+[coding] 37f349607a3d46b8bc5aafcefb5fd518
+/*You are given a word. Your task is to find the closest vowel that stands between    two consonants from the right side of the word (case sensitive).      Vowels in the beginning and ending doesn't c
+Eligible prompts: 880
+(MainProcess pid=459027) INFO 12-14 13:10:03 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'seed': 42, 'max_model_len': 4096, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'max_num_seqs': 4, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'meta-llama/Llama-3.1-8B-Instruct'}
+(MainProcess pid=459027) INFO 12-14 13:10:03 [model.py:733] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=459027) INFO 12-14 13:10:03 [model.py:2152] Using max model len 4096
+(MainProcess pid=459027) INFO 12-14 13:10:03 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=459027) WARNING 12-14 13:10:03 [vllm.py:1703] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=459027) WARNING 12-14 13:10:03 [vllm.py:1727] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=459027) INFO 12-14 13:10:03 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=459027) WARNING 12-14 13:10:03 [flashinfer.py:99] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=459027) INFO 12-14 13:10:03 [vllm.py:1929] Cudagraph is disabled under eager mode
+(MainProcess pid=459027) INFO 12-14 13:10:03 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(EngineCore pid=459183) INFO 12-14 13:10:06 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='meta-llama/Llama-3.1-8B-Instruct', speculative_config=None, tokenizer='meta-llama/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=meta-llama/Llama-3.1-8B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=459183) INFO 12-14 13:10:08 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///local/slurm-job-14408534/vllm_dist_1a69ab3d30484af8ab6fde91b2ac1669 backend=nccl
+(EngineCore pid=459183) INFO 12-14 13:10:08 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=459183) INFO 12-14 13:10:08 [gpu_worker.py:518] Using V2 Model Runner
+(EngineCore pid=459183) INFO 12-14 13:10:09 [model_runner.py:392] Loading model from scratch...
+(EngineCore pid=459183) INFO 12-14 13:10:11 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=459183) INFO 12-14 13:10:11 [flash_attn.py:1117] Using FlashAttention version 2
+(EngineCore pid=459183) INFO 12-14 13:10:11 [base_loader.py:82] Initializing model took 1.859420 seconds
+(EngineCore pid=459183) INFO 12-14 13:10:11 [weight_utils.py:1108] Filesystem type for checkpoints: GPFS. Checkpoint size: 14.96 GiB. Available RAM: 798.00 GiB.
+(EngineCore pid=459183) INFO 12-14 13:10:11 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (GPFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=459183) INFO 12-14 13:10:20 [default_loader.py:501] Loading weights took 8.73 seconds
+(EngineCore pid=459183) INFO 12-14 13:10:21 [model_runner.py:424] Model loading took 15.0 GiB memory and 12.848340 seconds
+(EngineCore pid=459183) INFO 12-14 13:10:21 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=459183) WARNING 12-14 13:10:21 [torch_utils.py:283] OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=459183) INFO 12-14 13:10:21 [utils.py:347] Using LBNHC KV cache layout.
+(EngineCore pid=459183) INFO 12-14 13:10:24 [gpu_worker.py:759] Available KV cache memory: 24.34 GiB
+(EngineCore pid=459183) INFO 12-14 13:10:24 [kv_cache_utils.py:2327] GPU KV cache size: 199,424 tokens, Maximum concurrency for 4,096 tokens per request: 48.69x
+(EngineCore pid=459183) INFO 12-14 13:10:24 [gpu_worker.py:1034] Free memory on device (47.14/47.4 GiB) on startup. Desired GPU memory utilization is (0.85, 40.29 GiB). Actual usage is 15.1 GiB for consumed memory (weights + non-torch), 0.84 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=25982161306` (24.2 GiB) to fit into requested memory, or `--kv-cache-memory=33333966848` (31.04 GiB) to fully utilize gpu memory. Current kv cache memory in use is 24.34 GiB.
+(EngineCore pid=459183) INFO 12-14 13:10:25 [core.py:402] init engine (profile, create kv cache, warmup model) took 3.44 s
+(EngineCore pid=459183) INFO 12-14 13:10:25 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=459027) INFO 12-14 13:10:26 [hf.py:648] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+Running warmup...
+Batch 1: 4 requests, 6.297s, 162.61 tok/s
+Batch 2: 4 requests, 6.296s, 162.65 tok/s
+Batch 3: 4 requests, 6.319s, 162.05 tok/s
+Batch 4: 4 requests, 6.375s, 160.62 tok/s
+Batch 5: 4 requests, 6.333s, 161.69 tok/s
+Batch 6: 4 requests, 6.272s, 124.52 tok/s
+Batch 7: 4 requests, 6.362s, 160.95 tok/s
+Batch 8: 4 requests, 6.300s, 145.08 tok/s
+Batch 9: 4 requests, 6.323s, 161.94 tok/s
+Batch 10: 4 requests, 6.265s, 128.33 tok/s
+Batch 11: 4 requests, 6.333s, 161.69 tok/s
+Batch 12: 4 requests, 6.320s, 162.01 tok/s
+Batch 13: 4 requests, 6.370s, 160.76 tok/s
+Batch 14: 4 requests, 6.331s, 123.35 tok/s
+Batch 15: 4 requests, 6.329s, 161.79 tok/s
+Batch 16: 4 requests, 6.320s, 162.03 tok/s
+Batch 17: 4 requests, 6.303s, 162.47 tok/s
+Batch 18: 4 requests, 6.322s, 123.53 tok/s
+Batch 19: 4 requests, 6.318s, 162.09 tok/s
+Batch 20: 4 requests, 6.370s, 160.74 tok/s
+Batch 21: 4 requests, 6.209s, 164.91 tok/s
+Batch 22: 4 requests, 6.223s, 164.55 tok/s
+Batch 23: 4 requests, 6.223s, 164.56 tok/s
+Batch 24: 4 requests, 6.217s, 164.71 tok/s
+Batch 25: 4 requests, 6.218s, 164.68 tok/s
+Batch 26: 4 requests, 6.224s, 164.54 tok/s
+Batch 27: 4 requests, 6.224s, 164.53 tok/s
+Batch 28: 4 requests, 6.233s, 164.29 tok/s
+Batch 29: 4 requests, 6.224s, 164.53 tok/s
+Batch 30: 4 requests, 6.218s, 164.68 tok/s
+Batch 31: 4 requests, 6.225s, 164.49 tok/s
+Batch 32: 4 requests, 6.227s, 164.45 tok/s
+Batch 33: 4 requests, 6.224s, 164.52 tok/s
+Batch 34: 4 requests, 6.225s, 164.51 tok/s
+Batch 35: 4 requests, 6.217s, 164.70 tok/s
+Batch 36: 4 requests, 6.221s, 164.59 tok/s
+Batch 37: 4 requests, 6.219s, 164.67 tok/s
+Batch 38: 4 requests, 6.224s, 164.52 tok/s
+Batch 39: 4 requests, 6.219s, 164.67 tok/s
+Batch 40: 4 requests, 6.218s, 164.68 tok/s
+Batch 41: 4 requests, 6.223s, 164.55 tok/s
+Batch 42: 4 requests, 6.221s, 148.53 tok/s
+Batch 43: 4 requests, 6.218s, 143.45 tok/s
+Batch 44: 4 requests, 6.226s, 164.48 tok/s
+Batch 45: 4 requests, 6.205s, 142.14 tok/s
+Batch 46: 4 requests, 6.210s, 149.93 tok/s
+Batch 47: 4 requests, 6.203s, 140.24 tok/s
+Batch 48: 4 requests, 6.213s, 134.87 tok/s
+Batch 49: 4 requests, 6.236s, 156.20 tok/s
+Batch 50: 4 requests, 6.236s, 164.21 tok/s
+Batch 51: 4 requests, 6.235s, 164.23 tok/s
+Batch 52: 4 requests, 6.208s, 144.49 tok/s
+Batch 53: 4 requests, 6.212s, 141.18 tok/s
+Batch 54: 4 requests, 6.214s, 137.58 tok/s
+Batch 55: 4 requests, 6.216s, 164.73 tok/s
+Batch 56: 4 requests, 6.226s, 146.15 tok/s
+Batch 57: 4 requests, 6.225s, 164.51 tok/s
+Batch 58: 4 requests, 6.238s, 164.17 tok/s
+Batch 59: 4 requests, 6.205s, 140.86 tok/s
+Batch 60: 4 requests, 6.222s, 152.04 tok/s
+Batch 61: 4 requests, 6.023s, 53.46 tok/s
+Batch 62: 4 requests, 6.031s, 61.51 tok/s
+Batch 63: 4 requests, 6.193s, 112.39 tok/s
+Batch 64: 4 requests, 5.997s, 53.03 tok/s
+Batch 65: 4 requests, 6.184s, 88.45 tok/s
+Batch 66: 4 requests, 6.049s, 69.10 tok/s
+Batch 67: 4 requests, 5.457s, 80.82 tok/s
+Batch 68: 4 requests, 6.135s, 79.38 tok/s
+Batch 69: 4 requests, 6.124s, 98.30 tok/s
+Batch 70: 4 requests, 5.554s, 91.47 tok/s
+Batch 71: 4 requests, 1.079s, 88.97 tok/s
+Batch 72: 4 requests, 6.206s, 145.83 tok/s
+Batch 73: 4 requests, 6.151s, 89.59 tok/s
+Batch 74: 4 requests, 6.195s, 134.31 tok/s
+Batch 75: 4 requests, 6.205s, 127.65 tok/s
+Batch 76: 4 requests, 6.011s, 53.73 tok/s
+Batch 77: 4 requests, 4.373s, 94.67 tok/s
+Batch 78: 4 requests, 4.379s, 79.01 tok/s
+Batch 79: 4 requests, 6.192s, 116.77 tok/s
+Batch 80: 4 requests, 6.206s, 127.95 tok/s
+Batch 81: 4 requests, 5.585s, 64.28 tok/s
+Batch 82: 4 requests, 6.365s, 63.15 tok/s
+Batch 83: 4 requests, 6.344s, 69.68 tok/s
+Batch 84: 4 requests, 6.436s, 72.25 tok/s
+Batch 85: 4 requests, 6.480s, 118.83 tok/s
+Batch 86: 4 requests, 2.481s, 71.75 tok/s
+Batch 87: 4 requests, 6.309s, 67.36 tok/s
+Batch 88: 4 requests, 6.455s, 58.10 tok/s
+Batch 89: 4 requests, 6.435s, 119.19 tok/s
+Batch 90: 4 requests, 6.500s, 110.47 tok/s
+Batch 91: 4 requests, 3.110s, 81.99 tok/s
+Batch 92: 4 requests, 6.452s, 75.64 tok/s
+Batch 93: 4 requests, 6.501s, 59.99 tok/s
+Batch 94: 4 requests, 6.350s, 85.83 tok/s
+Batch 95: 4 requests, 6.362s, 67.75 tok/s
+Batch 96: 4 requests, 5.845s, 66.72 tok/s
+Batch 97: 4 requests, 6.386s, 63.42 tok/s
+Batch 98: 4 requests, 6.426s, 149.85 tok/s
+Batch 99: 4 requests, 6.506s, 99.14 tok/s
+Batch 100: 4 requests, 6.352s, 161.20 tok/s
+Batch 101: 4 requests, 6.208s, 164.96 tok/s
+Batch 102: 4 requests, 6.225s, 164.49 tok/s
+Batch 103: 4 requests, 6.225s, 164.51 tok/s
+Batch 104: 4 requests, 6.223s, 164.54 tok/s
+Batch 105: 4 requests, 6.226s, 164.48 tok/s
+Batch 106: 4 requests, 6.228s, 164.42 tok/s
+Batch 107: 4 requests, 6.219s, 164.66 tok/s
+Batch 108: 4 requests, 6.218s, 164.69 tok/s
+Batch 109: 4 requests, 6.205s, 128.12 tok/s
+Batch 110: 4 requests, 6.219s, 164.66 tok/s
+Batch 111: 4 requests, 6.222s, 164.58 tok/s
+Batch 112: 4 requests, 6.224s, 164.53 tok/s
+Batch 113: 4 requests, 6.218s, 164.69 tok/s
+Batch 114: 4 requests, 6.219s, 164.65 tok/s
+Batch 115: 4 requests, 6.205s, 137.14 tok/s
+Batch 116: 4 requests, 6.224s, 164.52 tok/s
+Batch 117: 4 requests, 6.186s, 129.01 tok/s
+Batch 118: 4 requests, 6.219s, 164.64 tok/s
+Batch 119: 4 requests, 6.223s, 153.62 tok/s
+Batch 120: 4 requests, 6.207s, 164.97 tok/s
+Batch 121: 4 requests, 6.225s, 164.51 tok/s
+Batch 122: 4 requests, 6.226s, 164.47 tok/s
+Batch 123: 4 requests, 6.224s, 164.52 tok/s
+Batch 124: 4 requests, 6.232s, 164.30 tok/s
+Batch 125: 4 requests, 6.249s, 163.88 tok/s
+Batch 126: 4 requests, 6.234s, 164.27 tok/s
+Batch 127: 4 requests, 6.230s, 164.37 tok/s
+Batch 128: 4 requests, 6.227s, 164.45 tok/s
+Batch 129: 4 requests, 6.229s, 164.40 tok/s
+Batch 130: 4 requests, 6.230s, 164.37 tok/s
+Batch 131: 4 requests, 6.230s, 164.37 tok/s
+Batch 132: 4 requests, 6.224s, 164.54 tok/s
+Batch 133: 4 requests, 6.225s, 164.49 tok/s
+Batch 134: 4 requests, 6.237s, 164.19 tok/s
+Batch 135: 4 requests, 6.211s, 164.86 tok/s
+Batch 136: 4 requests, 6.224s, 164.53 tok/s
+Batch 137: 4 requests, 6.221s, 164.59 tok/s
+Batch 138: 4 requests, 6.228s, 164.41 tok/s
+Batch 139: 4 requests, 6.225s, 164.49 tok/s
+Batch 140: 4 requests, 6.229s, 164.39 tok/s
+Batch 141: 4 requests, 6.591s, 155.37 tok/s
+Batch 142: 4 requests, 6.714s, 152.51 tok/s
+Batch 143: 4 requests, 6.847s, 117.28 tok/s
+Batch 144: 4 requests, 6.600s, 155.14 tok/s
+Batch 145: 4 requests, 6.603s, 155.09 tok/s
+Batch 146: 4 requests, 6.737s, 115.03 tok/s
+Batch 147: 4 requests, 6.840s, 149.72 tok/s
+Batch 148: 4 requests, 6.600s, 155.16 tok/s
+Batch 149: 4 requests, 7.025s, 145.76 tok/s
+Batch 150: 4 requests, 6.502s, 157.48 tok/s
+Batch 151: 4 requests, 6.964s, 147.04 tok/s
+Batch 152: 4 requests, 6.588s, 155.43 tok/s
+Batch 153: 4 requests, 6.856s, 149.35 tok/s
+Batch 154: 4 requests, 6.702s, 152.78 tok/s
+Batch 155: 4 requests, 6.642s, 154.17 tok/s
+Batch 156: 4 requests, 6.826s, 150.02 tok/s
+Batch 157: 4 requests, 6.509s, 157.32 tok/s
+Batch 158: 4 requests, 6.822s, 150.10 tok/s
+Batch 159: 4 requests, 6.583s, 138.69 tok/s
+Batch 160: 4 requests, 6.546s, 145.43 tok/s
+Batch 161: 4 requests, 6.209s, 124.00 tok/s
+Batch 162: 4 requests, 6.281s, 153.63 tok/s
+Batch 163: 4 requests, 6.164s, 84.20 tok/s
+Batch 164: 4 requests, 6.227s, 135.38 tok/s
+Batch 165: 4 requests, 6.222s, 130.99 tok/s
+Batch 166: 4 requests, 6.235s, 115.81 tok/s
+Batch 167: 4 requests, 6.251s, 143.82 tok/s
+Batch 168: 4 requests, 5.119s, 92.99 tok/s
+Batch 169: 4 requests, 6.238s, 133.69 tok/s
+Batch 170: 4 requests, 6.396s, 117.42 tok/s
+Batch 171: 4 requests, 6.250s, 129.92 tok/s
+Batch 172: 4 requests, 6.143s, 86.76 tok/s
+Batch 173: 4 requests, 6.221s, 123.44 tok/s
+Batch 174: 4 requests, 6.224s, 99.62 tok/s
+Batch 175: 4 requests, 6.203s, 118.97 tok/s
+Batch 176: 4 requests, 6.224s, 101.06 tok/s
+Batch 177: 4 requests, 6.218s, 81.54 tok/s
+Batch 178: 4 requests, 6.393s, 96.05 tok/s
+Batch 179: 4 requests, 6.208s, 96.17 tok/s
+Batch 180: 4 requests, 6.245s, 135.96 tok/s
+Batch 181: 4 requests, 1.358s, 139.12 tok/s
+Batch 182: 4 requests, 6.057s, 64.89 tok/s
+Batch 183: 4 requests, 1.342s, 128.13 tok/s
+Batch 184: 4 requests, 1.029s, 159.44 tok/s
+Batch 185: 4 requests, 1.356s, 131.24 tok/s
+Batch 186: 4 requests, 6.057s, 64.88 tok/s
+Batch 187: 4 requests, 1.357s, 134.81 tok/s
+Batch 188: 4 requests, 6.047s, 62.67 tok/s
+Batch 189: 4 requests, 1.359s, 136.90 tok/s
+Batch 190: 4 requests, 1.364s, 140.80 tok/s
+Batch 191: 4 requests, 1.369s, 123.47 tok/s
+Batch 192: 4 requests, 1.030s, 159.27 tok/s
+Batch 193: 4 requests, 1.030s, 159.17 tok/s
+Batch 194: 4 requests, 1.046s, 148.21 tok/s
+Batch 195: 4 requests, 1.368s, 150.56 tok/s
+Batch 196: 4 requests, 6.059s, 67.18 tok/s
+Batch 197: 4 requests, 6.026s, 60.40 tok/s
+Batch 198: 4 requests, 1.325s, 123.05 tok/s
+Batch 199: 4 requests, 1.368s, 123.58 tok/s
+Batch 200: 4 requests, 1.045s, 148.39 tok/s
+Batch 201: 4 requests, 6.175s, 97.97 tok/s
+Batch 202: 4 requests, 6.248s, 126.13 tok/s
+Batch 203: 4 requests, 6.265s, 151.15 tok/s
+Batch 204: 4 requests, 6.232s, 144.43 tok/s
+Batch 205: 4 requests, 3.442s, 108.93 tok/s
+Batch 206: 4 requests, 6.189s, 126.52 tok/s
+Batch 207: 4 requests, 5.535s, 99.38 tok/s
+Batch 208: 4 requests, 6.210s, 96.62 tok/s
+Batch 209: 4 requests, 5.418s, 120.88 tok/s
+Batch 210: 4 requests, 6.171s, 111.33 tok/s
+Batch 211: 4 requests, 3.437s, 97.47 tok/s
+Batch 212: 4 requests, 6.240s, 140.07 tok/s
+Batch 213: 4 requests, 6.116s, 85.18 tok/s
+Batch 214: 4 requests, 6.139s, 95.61 tok/s
+Batch 215: 4 requests, 6.234s, 125.60 tok/s
+Batch 216: 4 requests, 5.100s, 104.70 tok/s
+Batch 217: 4 requests, 6.229s, 125.21 tok/s
+Batch 218: 4 requests, 6.177s, 116.08 tok/s
+Batch 219: 4 requests, 6.192s, 101.74 tok/s
+Batch 220: 4 requests, 6.153s, 97.35 tok/s
+{
+  "mode": "baseline",
+  "batch_size": 4,
+  "gamma": null,
+  "num_prompts": 880,
+  "num_batches": 220,
+  "num_full_batches": 220,
+  "total_generated_tokens": 171809,
+  "total_elapsed_seconds": 1279.270360507071,
+  "throughput_tok_s": 134.30233772624825,
+  "requests_per_second": 0.6878921197323683,
+  "mean_batch_latency_seconds": 5.814865275032141,
+  "full_batch_throughput_tok_s": 134.30233772624825
+}
+Saved: results/batch_sweep/full/b4/baseline_b4.json
+(MainProcess pid=459027) INFO 12-14 13:31:52 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=459183) INFO 12-14 13:31:52 [core.py:1454] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=459183) INFO 12-14 13:31:52 [core.py:1635] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=459183) INFO 12-14 13:31:52 [core.py:1666] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=459183) INFO 12-14 13:31:52 [core.py:1499] [shutdown] EngineCore: exiting busy loop
+Running speculative B=4
+Mode: speculative
+Batch size: 4
+Loading SPEED-Bench qualitative split...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+Dataset columns: ['question_id', 'category', 'sub_category', 'turns', 'source', 'src_id', 'difficulty', 'multiturn']
+
+Selected 880 prompts
+  coding: 80
+  humanities: 80
+  math: 80
+  multilingual: 80
+  qa: 80
+  rag: 80
+  reasoning: 80
+  roleplay: 80
+  stem: 80
+  summarization: 80
+  writing: 80
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+
+[coding] 37f349607a3d46b8bc5aafcefb5fd518
+/*You are given a word. Your task is to find the closest vowel that stands between    two consonants from the right side of the word (case sensitive).      Vowels in the beginning and ending doesn't c
+Eligible prompts: 880
+(MainProcess pid=482931) INFO 12-14 13:32:13 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'seed': 42, 'max_model_len': 4096, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'max_num_seqs': 4, 'disable_log_stats': True, 'enforce_eager': True, 'speculative_config': {'model': 'meta-llama/Llama-3.2-1B-Instruct', 'num_speculative_tokens': 3}, 'model': 'meta-llama/Llama-3.1-8B-Instruct'}
+(MainProcess pid=482931) INFO 12-14 13:32:13 [model.py:733] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=482931) INFO 12-14 13:32:13 [model.py:2152] Using max model len 4096
+(MainProcess pid=482931) INFO 12-14 13:32:13 [model.py:733] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=482931) INFO 12-14 13:32:13 [model.py:2152] Using max model len 131072
+(MainProcess pid=482931) INFO 12-14 13:32:13 [speculative.py:1669] Overriding draft model max model len from 131072 to 4096
+(MainProcess pid=482931) INFO 12-14 13:32:13 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=482931) WARNING 12-14 13:32:13 [vllm.py:1703] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=482931) WARNING 12-14 13:32:13 [vllm.py:1727] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=482931) INFO 12-14 13:32:13 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=482931) WARNING 12-14 13:32:13 [flashinfer.py:99] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=482931) INFO 12-14 13:32:13 [vllm.py:1929] Cudagraph is disabled under eager mode
+(MainProcess pid=482931) INFO 12-14 13:32:13 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(EngineCore pid=482978) INFO 12-14 13:32:17 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='meta-llama/Llama-3.1-8B-Instruct', speculative_config=SpeculativeConfig(method='draft_model', model='meta-llama/Llama-3.2-1B-Instruct', num_spec_tokens=3), tokenizer='meta-llama/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=meta-llama/Llama-3.1-8B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=482978) INFO 12-14 13:32:19 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///local/slurm-job-14408534/vllm_dist_48b53a46adfd4a30bae5651953890f84 backend=nccl
+(EngineCore pid=482978) INFO 12-14 13:32:19 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=482978) INFO 12-14 13:32:19 [gpu_worker.py:518] Using V2 Model Runner
+(EngineCore pid=482978) INFO 12-14 13:32:22 [model_runner.py:392] Loading model from scratch...
+(EngineCore pid=482978) INFO 12-14 13:32:22 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=482978) INFO 12-14 13:32:22 [flash_attn.py:1117] Using FlashAttention version 2
+(EngineCore pid=482978) INFO 12-14 13:32:22 [base_loader.py:82] Initializing model took 0.374671 seconds
+(EngineCore pid=482978) INFO 12-14 13:32:22 [weight_utils.py:1108] Filesystem type for checkpoints: GPFS. Checkpoint size: 14.96 GiB. Available RAM: 771.62 GiB.
+(EngineCore pid=482978) INFO 12-14 13:32:22 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (GPFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=482978) INFO 12-14 13:32:34 [default_loader.py:501] Loading weights took 12.03 seconds
+(EngineCore pid=482978) ERROR 12-14 13:32:35 [repo_utils.py:126] Error retrieving safetensors: 401 Client Error. (Request ID: Root=1-6b203643-406eb9527c13e8d97ccc44a6;2ee67f47-e246-46a1-b77b-5d8b8e8f8a03)
+(EngineCore pid=482978) ERROR 12-14 13:32:35 [repo_utils.py:126] 
+(EngineCore pid=482978) ERROR 12-14 13:32:35 [repo_utils.py:126] Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/model.safetensors.
+(EngineCore pid=482978) ERROR 12-14 13:32:35 [repo_utils.py:126] Access to model meta-llama/Llama-3.2-1B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in., retrying 1 of 2
+(EngineCore pid=482978) ERROR 12-14 13:32:37 [repo_utils.py:124] Error retrieving safetensors: 401 Client Error. (Request ID: Root=1-6b203645-03c0330c64a40bfe3cbed5b3;dcd0379d-9297-4538-ada6-c6b931d1ea9b)
+(EngineCore pid=482978) ERROR 12-14 13:32:37 [repo_utils.py:124] 
+(EngineCore pid=482978) ERROR 12-14 13:32:37 [repo_utils.py:124] Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/model.safetensors.
+(EngineCore pid=482978) ERROR 12-14 13:32:37 [repo_utils.py:124] Access to model meta-llama/Llama-3.2-1B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in.
+(EngineCore pid=482978) INFO 12-14 13:32:38 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=482978) INFO 12-14 13:32:38 [base_loader.py:82] Initializing model took 0.041023 seconds
+(EngineCore pid=482978) INFO 12-14 13:32:38 [weight_utils.py:1108] Filesystem type for checkpoints: GPFS. Checkpoint size: 2.30 GiB. Available RAM: 769.36 GiB.
+(EngineCore pid=482978) INFO 12-14 13:32:41 [default_loader.py:501] Loading weights took 3.72 seconds
+(EngineCore pid=482978) INFO 12-14 13:32:43 [model_runner.py:424] Model loading took 17.32 GiB memory and 21.667788 seconds
+(EngineCore pid=482978) INFO 12-14 13:32:43 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=482978) WARNING 12-14 13:32:43 [torch_utils.py:283] OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=482978) INFO 12-14 13:32:43 [utils.py:347] Using LBNHC KV cache layout.
+(EngineCore pid=482978) INFO 12-14 13:32:46 [gpu_worker.py:759] Available KV cache memory: 22.03 GiB
+(EngineCore pid=482978) INFO 12-14 13:32:46 [kv_cache_utils.py:2327] GPU KV cache size: 144,368 tokens, Maximum concurrency for 4,096 tokens per request: 35.25x
+(EngineCore pid=482978) INFO 12-14 13:32:46 [gpu_worker.py:1034] Free memory on device (47.14/47.4 GiB) on startup. Desired GPU memory utilization is (0.85, 40.29 GiB). Actual usage is 17.42 GiB for consumed memory (weights + non-torch), 0.84 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=23497036186` (21.88 GiB) to fit into requested memory, or `--kv-cache-memory=30848841728` (28.73 GiB) to fully utilize gpu memory. Current kv cache memory in use is 22.03 GiB.
+(EngineCore pid=482978) INFO 12-14 13:32:47 [core.py:402] init engine (profile, create kv cache, warmup model) took 3.56 s
+(EngineCore pid=482978) INFO 12-14 13:32:47 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=482931) INFO 12-14 13:32:48 [hf.py:648] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+Running warmup...
+Batch 1: 4 requests, 3.198s, 320.21 tok/s
+Batch 2: 4 requests, 3.231s, 316.90 tok/s
+Batch 3: 4 requests, 3.288s, 311.41 tok/s
+Batch 4: 4 requests, 3.137s, 326.45 tok/s
+Batch 5: 4 requests, 3.277s, 312.44 tok/s
+Batch 6: 4 requests, 3.255s, 239.93 tok/s
+Batch 7: 4 requests, 3.407s, 300.55 tok/s
+Batch 8: 4 requests, 3.341s, 273.57 tok/s
+Batch 9: 4 requests, 3.542s, 289.10 tok/s
+Batch 10: 4 requests, 3.697s, 217.47 tok/s
+Batch 11: 4 requests, 3.720s, 275.30 tok/s
+Batch 12: 4 requests, 3.465s, 295.49 tok/s
+Batch 13: 4 requests, 3.195s, 320.50 tok/s
+Batch 14: 4 requests, 3.347s, 239.91 tok/s
+Batch 15: 4 requests, 3.205s, 319.52 tok/s
+Batch 16: 4 requests, 3.394s, 292.58 tok/s
+Batch 17: 4 requests, 3.467s, 295.37 tok/s
+Batch 18: 4 requests, 3.306s, 236.24 tok/s
+Batch 19: 4 requests, 3.319s, 308.56 tok/s
+Batch 20: 4 requests, 3.694s, 277.22 tok/s
+Batch 21: 4 requests, 3.913s, 261.72 tok/s
+Batch 22: 4 requests, 3.962s, 258.43 tok/s
+Batch 23: 4 requests, 4.047s, 253.03 tok/s
+Batch 24: 4 requests, 4.046s, 253.06 tok/s
+Batch 25: 4 requests, 4.215s, 242.95 tok/s
+Batch 26: 4 requests, 4.005s, 255.71 tok/s
+Batch 27: 4 requests, 4.016s, 254.95 tok/s
+Batch 28: 4 requests, 4.046s, 253.07 tok/s
+Batch 29: 4 requests, 4.048s, 252.95 tok/s
+Batch 30: 4 requests, 4.045s, 253.12 tok/s
+Batch 31: 4 requests, 4.036s, 253.72 tok/s
+Batch 32: 4 requests, 3.969s, 257.99 tok/s
+Batch 33: 4 requests, 4.032s, 253.97 tok/s
+Batch 34: 4 requests, 4.024s, 254.49 tok/s
+Batch 35: 4 requests, 4.021s, 254.65 tok/s
+Batch 36: 4 requests, 3.940s, 259.89 tok/s
+Batch 37: 4 requests, 4.023s, 254.55 tok/s
+Batch 38: 4 requests, 4.037s, 253.68 tok/s
+Batch 39: 4 requests, 3.971s, 257.86 tok/s
+Batch 40: 4 requests, 3.842s, 266.51 tok/s
+Batch 41: 4 requests, 3.970s, 257.96 tok/s
+Batch 42: 4 requests, 3.870s, 236.96 tok/s
+Batch 43: 4 requests, 4.003s, 222.84 tok/s
+Batch 44: 4 requests, 4.022s, 254.62 tok/s
+Batch 45: 4 requests, 3.991s, 221.01 tok/s
+Batch 46: 4 requests, 4.031s, 230.97 tok/s
+Batch 47: 4 requests, 4.030s, 215.86 tok/s
+Batch 48: 4 requests, 3.966s, 211.30 tok/s
+Batch 49: 4 requests, 3.881s, 248.13 tok/s
+Batch 50: 4 requests, 3.993s, 256.48 tok/s
+Batch 51: 4 requests, 3.929s, 260.64 tok/s
+Batch 52: 4 requests, 4.041s, 221.01 tok/s
+Batch 53: 4 requests, 3.770s, 232.65 tok/s
+Batch 54: 4 requests, 3.986s, 218.26 tok/s
+Batch 55: 4 requests, 3.971s, 257.86 tok/s
+Batch 56: 4 requests, 4.025s, 231.28 tok/s
+Batch 57: 4 requests, 3.866s, 264.89 tok/s
+Batch 58: 4 requests, 4.019s, 254.76 tok/s
+Batch 59: 4 requests, 3.908s, 223.65 tok/s
+Batch 60: 4 requests, 4.036s, 234.40 tok/s
+Batch 61: 4 requests, 3.170s, 101.57 tok/s
+Batch 62: 4 requests, 3.468s, 104.10 tok/s
+Batch 63: 4 requests, 3.768s, 153.92 tok/s
+Batch 64: 4 requests, 3.162s, 94.56 tok/s
+Batch 65: 4 requests, 3.340s, 163.77 tok/s
+Batch 66: 4 requests, 1.906s, 155.29 tok/s
+Batch 67: 4 requests, 3.762s, 127.08 tok/s
+Batch 68: 4 requests, 3.707s, 110.08 tok/s
+Batch 69: 4 requests, 3.509s, 172.41 tok/s
+Batch 70: 4 requests, 3.249s, 132.65 tok/s
+Batch 71: 4 requests, 0.729s, 160.53 tok/s
+Batch 72: 4 requests, 3.467s, 268.26 tok/s
+Batch 73: 4 requests, 3.836s, 153.82 tok/s
+Batch 74: 4 requests, 4.006s, 207.71 tok/s
+Batch 75: 4 requests, 3.746s, 211.45 tok/s
+Batch 76: 4 requests, 3.693s, 87.46 tok/s
+Batch 77: 4 requests, 3.700s, 131.89 tok/s
+Batch 78: 4 requests, 2.898s, 109.06 tok/s
+Batch 79: 4 requests, 3.654s, 198.98 tok/s
+Batch 80: 4 requests, 3.704s, 214.35 tok/s
+Batch 81: 4 requests, 3.832s, 93.68 tok/s
+Batch 82: 4 requests, 4.047s, 99.09 tok/s
+Batch 83: 4 requests, 4.177s, 89.29 tok/s
+Batch 84: 4 requests, 3.571s, 130.20 tok/s
+Batch 85: 4 requests, 4.207s, 183.01 tok/s
+Batch 86: 4 requests, 1.542s, 115.43 tok/s
+Batch 87: 4 requests, 4.172s, 101.87 tok/s
+Batch 88: 4 requests, 3.855s, 97.28 tok/s
+Batch 89: 4 requests, 4.129s, 188.19 tok/s
+Batch 90: 4 requests, 4.271s, 165.31 tok/s
+Batch 91: 4 requests, 2.135s, 119.43 tok/s
+Batch 92: 4 requests, 3.713s, 131.44 tok/s
+Batch 93: 4 requests, 3.976s, 93.31 tok/s
+Batch 94: 4 requests, 4.131s, 131.93 tok/s
+Batch 95: 4 requests, 4.260s, 99.54 tok/s
+Batch 96: 4 requests, 3.015s, 129.37 tok/s
+Batch 97: 4 requests, 4.291s, 92.52 tok/s
+Batch 98: 4 requests, 4.079s, 236.08 tok/s
+Batch 99: 4 requests, 4.337s, 143.40 tok/s
+Batch 100: 4 requests, 4.120s, 248.56 tok/s
+Batch 101: 4 requests, 4.041s, 253.37 tok/s
+Batch 102: 4 requests, 4.047s, 253.03 tok/s
+Batch 103: 4 requests, 4.045s, 253.14 tok/s
+Batch 104: 4 requests, 3.998s, 256.14 tok/s
+Batch 105: 4 requests, 3.959s, 258.67 tok/s
+Batch 106: 4 requests, 4.007s, 255.58 tok/s
+Batch 107: 4 requests, 4.018s, 254.83 tok/s
+Batch 108: 4 requests, 3.806s, 269.04 tok/s
+Batch 109: 4 requests, 3.960s, 200.76 tok/s
+Batch 110: 4 requests, 3.979s, 257.33 tok/s
+Batch 111: 4 requests, 3.774s, 271.36 tok/s
+Batch 112: 4 requests, 3.839s, 266.76 tok/s
+Batch 113: 4 requests, 3.880s, 263.89 tok/s
+Batch 114: 4 requests, 3.794s, 269.90 tok/s
+Batch 115: 4 requests, 3.921s, 261.19 tok/s
+Batch 116: 4 requests, 3.935s, 260.22 tok/s
+Batch 117: 4 requests, 3.887s, 205.31 tok/s
+Batch 118: 4 requests, 3.848s, 266.10 tok/s
+Batch 119: 4 requests, 3.848s, 251.59 tok/s
+Batch 120: 4 requests, 3.873s, 264.39 tok/s
+Batch 121: 4 requests, 4.013s, 255.17 tok/s
+Batch 122: 4 requests, 3.919s, 261.29 tok/s
+Batch 123: 4 requests, 4.010s, 255.35 tok/s
+Batch 124: 4 requests, 3.878s, 264.08 tok/s
+Batch 125: 4 requests, 3.797s, 269.68 tok/s
+Batch 126: 4 requests, 3.914s, 261.65 tok/s
+Batch 127: 4 requests, 3.861s, 265.24 tok/s
+Batch 128: 4 requests, 3.946s, 259.49 tok/s
+Batch 129: 4 requests, 4.029s, 254.19 tok/s
+Batch 130: 4 requests, 3.985s, 256.96 tok/s
+Batch 131: 4 requests, 3.964s, 258.30 tok/s
+Batch 132: 4 requests, 3.974s, 257.68 tok/s
+Batch 133: 4 requests, 4.009s, 255.45 tok/s
+Batch 134: 4 requests, 3.908s, 262.04 tok/s
+Batch 135: 4 requests, 4.013s, 255.20 tok/s
+Batch 136: 4 requests, 3.967s, 258.15 tok/s
+Batch 137: 4 requests, 4.018s, 254.86 tok/s
+Batch 138: 4 requests, 4.011s, 255.32 tok/s
+Batch 139: 4 requests, 4.016s, 254.98 tok/s
+Batch 140: 4 requests, 4.037s, 253.66 tok/s
+Batch 141: 4 requests, 4.368s, 234.45 tok/s
+Batch 142: 4 requests, 4.262s, 240.26 tok/s
+Batch 143: 4 requests, 4.322s, 186.01 tok/s
+Batch 144: 4 requests, 3.996s, 256.23 tok/s
+Batch 145: 4 requests, 4.406s, 232.41 tok/s
+Batch 146: 4 requests, 4.407s, 175.84 tok/s
+Batch 147: 4 requests, 4.122s, 248.41 tok/s
+Batch 148: 4 requests, 4.391s, 233.20 tok/s
+Batch 149: 4 requests, 4.640s, 220.70 tok/s
+Batch 150: 4 requests, 4.127s, 248.11 tok/s
+Batch 151: 4 requests, 4.590s, 223.11 tok/s
+Batch 152: 4 requests, 4.240s, 241.50 tok/s
+Batch 153: 4 requests, 4.781s, 214.18 tok/s
+Batch 154: 4 requests, 4.324s, 236.82 tok/s
+Batch 155: 4 requests, 4.380s, 233.77 tok/s
+Batch 156: 4 requests, 4.659s, 219.81 tok/s
+Batch 157: 4 requests, 4.236s, 241.75 tok/s
+Batch 158: 4 requests, 4.639s, 220.75 tok/s
+Batch 159: 4 requests, 4.720s, 193.45 tok/s
+Batch 160: 4 requests, 4.119s, 231.11 tok/s
+Batch 161: 4 requests, 3.433s, 206.79 tok/s
+Batch 162: 4 requests, 3.312s, 292.27 tok/s
+Batch 163: 4 requests, 3.969s, 132.78 tok/s
+Batch 164: 4 requests, 3.009s, 199.06 tok/s
+Batch 165: 4 requests, 4.018s, 202.86 tok/s
+Batch 166: 4 requests, 3.702s, 199.89 tok/s
+Batch 167: 4 requests, 3.701s, 234.52 tok/s
+Batch 168: 4 requests, 2.639s, 174.68 tok/s
+Batch 169: 4 requests, 4.223s, 197.47 tok/s
+Batch 170: 4 requests, 4.166s, 177.85 tok/s
+Batch 171: 4 requests, 4.363s, 186.10 tok/s
+Batch 172: 4 requests, 4.290s, 125.16 tok/s
+Batch 173: 4 requests, 4.223s, 179.72 tok/s
+Batch 174: 4 requests, 3.557s, 174.04 tok/s
+Batch 175: 4 requests, 3.185s, 222.61 tok/s
+Batch 176: 4 requests, 3.506s, 159.75 tok/s
+Batch 177: 4 requests, 3.700s, 194.34 tok/s
+Batch 178: 4 requests, 3.967s, 153.77 tok/s
+Batch 179: 4 requests, 3.476s, 167.45 tok/s
+Batch 180: 4 requests, 3.475s, 243.18 tok/s
+Batch 181: 4 requests, 0.924s, 201.37 tok/s
+Batch 182: 4 requests, 3.375s, 114.67 tok/s
+Batch 183: 4 requests, 0.927s, 182.29 tok/s
+Batch 184: 4 requests, 0.801s, 189.77 tok/s
+Batch 185: 4 requests, 0.925s, 182.77 tok/s
+Batch 186: 4 requests, 3.375s, 114.67 tok/s
+Batch 187: 4 requests, 0.921s, 213.80 tok/s
+Batch 188: 4 requests, 3.420s, 108.18 tok/s
+Batch 189: 4 requests, 0.907s, 205.03 tok/s
+Batch 190: 4 requests, 0.875s, 212.55 tok/s
+Batch 191: 4 requests, 0.885s, 206.78 tok/s
+Batch 192: 4 requests, 0.798s, 190.48 tok/s
+Batch 193: 4 requests, 0.785s, 193.55 tok/s
+Batch 194: 4 requests, 0.844s, 200.32 tok/s
+Batch 195: 4 requests, 0.920s, 220.61 tok/s
+Batch 196: 4 requests, 3.389s, 119.22 tok/s
+Batch 197: 4 requests, 3.342s, 114.89 tok/s
+Batch 198: 4 requests, 0.919s, 199.23 tok/s
+Batch 199: 4 requests, 0.876s, 202.05 tok/s
+Batch 200: 4 requests, 0.871s, 194.12 tok/s
+Batch 201: 4 requests, 3.911s, 153.68 tok/s
+Batch 202: 4 requests, 3.811s, 213.59 tok/s
+Batch 203: 4 requests, 3.823s, 223.12 tok/s
+Batch 204: 4 requests, 4.242s, 202.72 tok/s
+Batch 205: 4 requests, 3.348s, 136.52 tok/s
+Batch 206: 4 requests, 4.031s, 147.61 tok/s
+Batch 207: 4 requests, 3.983s, 146.62 tok/s
+Batch 208: 4 requests, 3.986s, 151.02 tok/s
+Batch 209: 4 requests, 3.731s, 162.44 tok/s
+Batch 210: 4 requests, 3.972s, 173.95 tok/s
+Batch 211: 4 requests, 3.040s, 127.96 tok/s
+Batch 212: 4 requests, 3.998s, 204.36 tok/s
+Batch 213: 4 requests, 2.367s, 146.17 tok/s
+Batch 214: 4 requests, 3.821s, 135.83 tok/s
+Batch 215: 4 requests, 4.060s, 192.87 tok/s
+Batch 216: 4 requests, 3.361s, 158.60 tok/s
+Batch 217: 4 requests, 4.020s, 224.12 tok/s
+Batch 218: 4 requests, 3.313s, 187.46 tok/s
+Batch 219: 4 requests, 3.978s, 167.66 tok/s
+Batch 220: 4 requests, 4.001s, 153.73 tok/s
+{
+  "mode": "speculative",
+  "batch_size": 4,
+  "gamma": 3,
+  "num_prompts": 880,
+  "num_batches": 220,
+  "num_full_batches": 220,
+  "total_generated_tokens": 170999,
+  "total_elapsed_seconds": 793.6045950693078,
+  "throughput_tok_s": 215.4712826291866,
+  "requests_per_second": 1.1088645472411194,
+  "mean_batch_latency_seconds": 3.6072936139513994,
+  "full_batch_throughput_tok_s": 215.4712826291866
+}
+Saved: results/batch_sweep/full/b4/speculative_b4.json
+(MainProcess pid=482931) INFO 12-14 13:46:06 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=482978) INFO 12-14 13:46:06 [core.py:1454] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=482978) INFO 12-14 13:46:06 [core.py:1635] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=482978) INFO 12-14 13:46:06 [core.py:1666] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=482978) INFO 12-14 13:46:06 [core.py:1499] [shutdown] EngineCore: exiting busy loop
+Completed B=4 at Mon Dec 14 01:46:09 PM EST 2026
+Finished: Mon Dec 14 01:46:09 PM EST 2026
