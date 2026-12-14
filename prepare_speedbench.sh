@@ -23,6 +23,14 @@ test -f speed_bench_prepare.py || { echo "ERROR: submit from the repo root"; exi
 mkdir -p logs
 
 source ./setup_env.sh
+
+# HLE is gated; without access the build fails midway, so check first.
+"$PYTHON" -c "from huggingface_hub import HfApi; HfApi().auth_check('cais/hle', repo_type='dataset')" 2>/dev/null || {
+    echo "ERROR: your Hugging Face token has no access to cais/hle. Open https://huggingface.co/datasets/cais/hle," >&2
+    echo "       log in with the account of your token, accept the terms, wait for approval, then resubmit." >&2
+    exit 1
+}
+echo "cais/hle: access OK"
 mkdir -p "$SPEEDBENCH_DIR"
 export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$(dirname "$HF_HUB_CACHE")/datasets}"
 
