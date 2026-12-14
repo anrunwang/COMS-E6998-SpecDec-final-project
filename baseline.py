@@ -5,7 +5,7 @@ R1: draft alone             python baseline.py --model meta-llama/Llama-3.2-1B-I
 R2: draft -> target (HF)    python baseline.py --model meta-llama/Llama-3.1-8B-Instruct \
                                 --draft meta-llama/Llama-3.2-1B-Instruct --gamma 4
 
-All runs use BF16, batch size 1, greedy decoding and the chat template.
+All runs use FP16, batch size 1, greedy decoding and the chat template.
 """
 
 import argparse
@@ -21,7 +21,6 @@ from pathlib import Path
 
 import torch
 import transformers
-from datasets import load_dataset
 from tqdm import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -30,6 +29,9 @@ import specdec_metrics as sm
 DEFAULT_MODEL_ID = "meta-llama/Llama-3.1-8B-Instruct"
 
 NUM_TESTS_PER_CATEGORY = 5
+# SPEED-Bench revision prepare_speedbench.sh builds, and the Hub placeholder it replaces.
+SPEEDBENCH_REVISION = "v1.1"
+SPEEDBENCH_PLACEHOLDER = "FULL BENCHMARK DATA SHOULD BE FETCHED"
 
 # SPEED-Bench runs generate 256 new tokens
 MAX_NEW_TOKENS = 256
@@ -39,8 +41,7 @@ MEASURED_RUNS = 5
 
 RANDOM_SEED = 42
 
-# BF16 throughout: Llama 3.x ships in BF16, the W4A16 (tinygemm) target needs BF16
-# activations, and R0-R2 must match R3-R4's precision.
+# FP16 throughout: every run (and the quantized target) must share one precision.
 DTYPE = torch.float16
 
 # Llama 3.2 chat templates insert today's date (3.1 hard-codes this one); fix it so
@@ -121,27 +122,37 @@ def run_type(model_id, speculative):
     return "target-alone" if model_size(model_id) == model_size(DEFAULT_MODEL_ID) else "draft-alone"
 
 
+def load_speedbench(config="qualitative"):
+    """Rows of a SPEED-Bench config built by prepare_speedbench.sh, in Hub order.
+
+    The Hub copy replaces licensed prompts with a placeholder; the prepared JSONL has
+    the real text fetched from each source. Each row keeps the Hub fields, with
+    `messages` (the user turns) in place of `turns`.
+    """
+    path = Path(os.environ.get("SPEEDBENCH_DIR", "data/speed_bench")) / f"{config}.jsonl"
+    if not path.is_file():
+        raise FileNotFoundError(f"{path} is missing. Build it once: sbatch -A edu -p short prepare_speedbench.sh")
+    rows = [json.loads(line) for line in path.open(encoding="utf-8")]
+    if any(SPEEDBENCH_PLACEHOLDER in m["content"] for row in rows for m in row["messages"]):
+        raise ValueError(f"{path} still contains placeholder prompts; rebuild it with prepare_speedbench.sh")
+    return rows
+
+
 def load_prompts(mode, subset=None):
-    print("Loading SPEED-Bench qualitative split...", flush=True)
+    print(f"Loading SPEED-Bench qualitative ({SPEEDBENCH_REVISION}, full prompts)...", flush=True)
+    dataset = load_speedbench("qualitative")
 
-    dataset = load_dataset(                                                                                             # loads in test split of SpeedBench
-        "nvidia/SPEED-Bench",
-        "qualitative",
-        split="test",
-    )
+    counts = Counter(row["category"] for row in dataset)                                                                # counts how many records per category (80 each)
 
-    counts = Counter(row["category"] for row in dataset)                                                                # counts how many records per category (in test split it is 80)
-
-    print(f"Dataset examples: {len(dataset)}")                                                                          # length of records (in test split it is 880)
-    print("Category counts:", dict(counts))
-    print(f"Dataset columns: {dataset.column_names}", flush=True)
+    print(f"Dataset examples: {len(dataset)}")                                                                          # 880
+    print("Category counts:", dict(counts), flush=True)
 
     prompts = []
     selected_counts = Counter()
 
     for row in dataset:
         category = row["category"]
-        turns = row["turns"]
+        turns = [m["content"] for m in row["messages"]]                                                                 # multi-turn rows: only the first turn is used
 
         if mode == "smoke" and selected_counts[category] >= NUM_TESTS_PER_CATEGORY:
             continue
@@ -402,7 +413,7 @@ def main():
         "model": model_id,
         "draft": args.draft,
         "gamma": args.gamma if speculative else None,
-        "dataset": "nvidia/SPEED-Bench qualitative",
+        "dataset": f"nvidia/SPEED-Bench qualitative {SPEEDBENCH_REVISION}, full prompts",
         "mode": mode,
         "subset": args.subset,
         "measured_runs_per_prompt": args.measured_runs,

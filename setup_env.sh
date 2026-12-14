@@ -8,6 +8,12 @@
 #      A lock keeps two jobs that start together from building it twice.
 #   2. Models: each entry of MODELS is downloaded into HF_HUB_CACHE unless it
 #      is already there (a complete cached copy needs no network and no write access).
+#      Local directories (e.g. a quantized checkpoint) are used as they are.
+#   3. CUDA compiler: gptqmodel compiles its Marlin kernel with nvcc the first time a
+#      GPTQ model loads, so `module load cuda` runs when nvcc is not on PATH. The
+#      compiled kernel is kept in TORCH_EXTENSIONS_DIR, so only the first job pays for it.
+#      Build the environment inside a job: two gptqmodel dependencies (pypcre, tokenicer)
+#      compile C code, and pypcre fetches PCRE2 from GitHub and builds it with cmake.
 #
 # Optional settings (export before sbatch; sbatch passes them to the job):
 #   SHARED_DIR    a teammate's repo copy whose environment and models to reuse
@@ -17,8 +23,10 @@
 #   ENV_DIR       environment path (default: $SHARED_DIR or $WORK, + /.conda-env)
 #   HF_HUB_CACHE  model cache (default: $SHARED_DIR or $WORK, + /.hf_cache/hub)
 #   PYTHON        use this interpreter as-is and skip building the environment
+#   TORCH_EXTENSIONS_DIR  compiled-kernel cache (default: $WORK/.torch_extensions)
+#   SPEEDBENCH_DIR  SPEED-Bench JSONL from prepare_speedbench.sh (default: $SHARED_DIR or $WORK, + /data/speed_bench)
 #
-# Exports: PYTHON, HF_HUB_CACHE, TMPDIR.
+# Exports: PYTHON, HF_HUB_CACHE, TMPDIR, TORCH_EXTENSIONS_DIR, SPEEDBENCH_DIR.
 # One-time logins (on the login node; light): `hf auth login`, `wandb login`.
 
 WORK="${WORK:-$(pwd)}"
@@ -26,9 +34,14 @@ SHARED_DIR="${SHARED_DIR:-}"
 BASE="${SHARED_DIR:-$WORK}"
 ENV_DIR="${ENV_DIR:-$BASE/.conda-env}"
 export HF_HUB_CACHE="${HF_HUB_CACHE:-$BASE/.hf_cache/hub}"
+# SPEED-Bench with full prompts, built once by prepare_speedbench.sh (read by baseline.py)
+export SPEEDBENCH_DIR="${SPEEDBENCH_DIR:-$BASE/data/speed_bench}"
 export TMPDIR="$WORK/.tmp"   # pip unpacks multi-GB wheels here; keep it off small node /tmp
 export CONDA_PKGS_DIRS="${CONDA_PKGS_DIRS:-$WORK/.conda_pkgs}"
-mkdir -p "$HF_HUB_CACHE" "$TMPDIR" "$CONDA_PKGS_DIRS"
+# Per user: torch takes a lock inside this directory even when the kernel is already built.
+export TORCH_EXTENSIONS_DIR="${TORCH_EXTENSIONS_DIR:-$WORK/.torch_extensions}"
+export GPTQMODEL_TORCH_EXTENSIONS_DIR="$TORCH_EXTENSIONS_DIR"   # gptqmodel's own JIT cache (Marlin)
+mkdir -p "$HF_HUB_CACHE" "$TMPDIR" "$CONDA_PKGS_DIRS" "$TORCH_EXTENSIONS_DIR"
 
 _load_conda() {
     command -v conda >/dev/null 2>&1 && return 0
@@ -104,6 +117,17 @@ else
 fi
 export PYTHON
 
+# nvcc for gptqmodel's Marlin JIT build (GPU nodes provide it through the cuda module).
+if ! command -v nvcc >/dev/null 2>&1; then
+    set +u
+    type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh 2>/dev/null || source /usr/share/lmod/lmod/init/bash 2>/dev/null || true
+    module load cuda 2>/dev/null || true
+    set -u
+    command -v nvcc >/dev/null 2>&1 \
+        && echo "[setup] nvcc: $(nvcc --version | grep -o 'release [0-9.]*')" \
+        || echo "[setup] WARNING: no nvcc; loading a GPTQ checkpoint (Marlin) will fail" >&2
+fi
+
 # Models: a Hugging Face token with access to the gated Llama repos is required,
 # also when they are already cached, since loading them checks the Hub.
 if [[ -n "${MODELS+x}" && ${#MODELS[@]} -gt 0 ]]; then
@@ -116,6 +140,9 @@ if not get_token():
 # original/ holds Meta's duplicate .pth checkpoint, which transformers never reads
 IGNORE = ["original/*"]
 for repo in sys.argv[1:]:
+    if os.path.isdir(repo):
+        print(f"[setup] Model {repo}: local directory", flush=True)
+        continue
     try:
         snapshot_download(repo, ignore_patterns=IGNORE, local_files_only=True)
         print(f"[setup] Model {repo}: cached", flush=True)

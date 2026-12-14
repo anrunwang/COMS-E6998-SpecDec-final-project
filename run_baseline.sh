@@ -86,7 +86,7 @@ echo "Python: $PYTHON"
 echo "Model cache: $HF_HUB_CACHE"
 
 # PT change 1: Give each model and job its own output file
-MODEL_NAME="${MODEL##*/}"
+MODEL_NAME="${MODEL%/}"; MODEL_NAME="${MODEL_NAME##*/}"
 RUN_NAME="$MODEL_NAME"
 EXTRA_ARGS=()
 if [[ -n "$DRAFT" ]]; then

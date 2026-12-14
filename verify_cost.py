@@ -17,11 +17,10 @@ from pathlib import Path
 import numpy as np
 import torch
 import transformers
-from datasets import load_dataset
 from transformers import AutoTokenizer, DynamicCache
 
 import specdec_metrics as sm
-from baseline import DEFAULT_MODEL_ID, DTYPE, gpu_clocks, load_model
+from baseline import DEFAULT_MODEL_ID, DTYPE, gpu_clocks, load_model, load_speedbench
 
 
 def parse_args():
@@ -43,11 +42,9 @@ def build_context_ids(tokenizer, length, extra):
     context is real text and identical across runs. The `extra` tokens after the
     context are the M tokens fed to each pass.
     """
-    dataset = load_dataset("nvidia/SPEED-Bench", "qualitative", split="test")
     ids = [tokenizer.bos_token_id]
-    for turns in dataset["turns"]:
-        if turns and isinstance(turns[0], str):
-            ids += tokenizer(turns[0], add_special_tokens=False)["input_ids"]
+    for row in load_speedbench("qualitative"):
+        ids += tokenizer(row["messages"][0]["content"], add_special_tokens=False)["input_ids"]
         if len(ids) >= length + extra:
             break
     if len(ids) < length + extra:

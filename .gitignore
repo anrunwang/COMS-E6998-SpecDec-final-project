@@ -29,3 +29,6 @@ results/profiles/*
 .conda_pkgs/
 .hf_cache/
 .tmp/
+.torch_extensions/
+# SPEED-Bench prompts fetched from third-party sources (prepare_speedbench.sh)
+data/speed_bench/

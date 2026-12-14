@@ -51,6 +51,7 @@ Terms:
 | `eval_gsm8k.py` | GSM8K accuracy of a target model (lm-eval-harness `gsm8k_cot_llama`) |
 | `run_baseline.sh` | Slurm job: environment setup, model download, `baseline.py` |
 | `setup_env.sh` | Builds the environment from `requirements.txt` and downloads models (skips what exists) |
+| `prepare_speedbench.sh` | Slurm job: builds SPEED-Bench with the full prompts (`speed_bench_prepare.py`) |
 
 ## Setup
 Local (Python 3.11):
@@ -80,6 +81,15 @@ SHARED_DIR=/insomnia001/depts/edu/COMSE6998_006_2026_3/aw3813/COMS-E6998-SpecDec
   sbatch -A edu -p short run_baseline.sh meta-llama/Llama-3.2-1B-Instruct smoke
 ```
 The job fails at setup with an explanation if that copy is missing a model or is out of date with `requirements.txt`; its owner fixes it by submitting one job. Your results and logs stay in your own clone. You still need your own Hugging Face token and model access.
+
+This one environment (`requirements.txt`) runs every experiment, GPTQ included; don't install packages into it by hand. The first GPTQ load compiles the Marlin kernel with `nvcc` (`module load cuda`, done by `setup_env.sh`) into `.torch_extensions/`. Exception: E3's vLLM sweep builds its own environment in `run_batch_sweep.sh`.
+
+### Insomnia: SPEED-Bench data (once per shared copy)
+The Hub copy of SPEED-Bench replaces licensed prompts with a placeholder (494 of the 880 `qualitative` prompts). `prepare_speedbench.sh` runs NVIDIA's `speed_bench_prepare.py` (vendored from ai-dynamo/aiperf), which fetches them from their sources. First accept the terms of [cais/hle](https://huggingface.co/datasets/cais/hle) on Hugging Face, then:
+```
+sbatch -A edu -p short prepare_speedbench.sh
+```
+Output: `data/speed_bench/{qualitative,throughput_1k}.jsonl` (v1.1, not committed: each source's license applies). Every script that reads SPEED-Bench uses it and stops if it is missing or still has placeholders. Results from before this change used the placeholder prompts.
 
 ## Baseline runs (E0)
 ```
