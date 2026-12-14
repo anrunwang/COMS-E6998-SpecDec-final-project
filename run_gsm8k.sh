@@ -10,6 +10,10 @@
 
 set -euo pipefail
 
+# CUDA compiler for GPTQModel Marlin JIT extensions
+export CUDA_HOME="$PWD/.conda-env"
+export PATH="$CUDA_HOME/bin:$PATH"
+
 # GSM8K accuracy (eval_gsm8k.py) of a Hub model or a GPTQ checkpoint directory.
 # From the repo root:
 #   sbatch -A edu -p short run_gsm8k.sh [MODEL]

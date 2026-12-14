@@ -10,6 +10,10 @@
 
 set -euo pipefail
 
+# CUDA compiler for GPTQModel Marlin JIT extensions
+export CUDA_HOME="$PWD/.conda-env"
+export PATH="$CUDA_HOME/bin:$PATH"
+
 # Account and partition are not hard-coded so anyone on the team can submit.
 # Pass them on the command line from the repo root, e.g.:
 #   sbatch -A edu -p short run_baseline.sh [MODEL] [smoke|full]
