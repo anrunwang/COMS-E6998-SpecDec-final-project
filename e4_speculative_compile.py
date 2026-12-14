@@ -11,6 +11,7 @@ All runs use BF16, batch size 1, greedy decoding and the chat template.
 import argparse
 import contextlib
 import json
+import os
 import subprocess
 import time
 from collections import Counter
@@ -110,9 +111,14 @@ def parse_args():
 def load_prompts(mode, subset=None):
     print("Loading SPEED-Bench qualitative split...", flush=True)
 
-    dataset = load_dataset(                                                                                             # loads in test split of SpeedBench
-        "nvidia/SPEED-Bench",
-        "qualitative",
+    dataset_path = Path(
+        os.environ["SPEEDBENCH_DIR"]
+    ) / "qualitative.jsonl"
+    if not dataset_path.is_file():
+        raise FileNotFoundError(f"Corrected SPEED-Bench missing: {dataset_path}")
+    dataset = load_dataset(
+        "json",
+        data_files={"test": str(dataset_path)},
         split="test",
     )
 
@@ -127,7 +133,7 @@ def load_prompts(mode, subset=None):
 
     for row in dataset:
         category = row["category"]
-        turns = row["turns"]
+        turns = [m["content"] for m in row["messages"] if m.get("role") == "user"]
 
         if mode == "smoke" and selected_counts[category] >= NUM_TESTS_PER_CATEGORY:
             continue

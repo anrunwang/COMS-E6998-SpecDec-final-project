@@ -24,7 +24,7 @@ esac
 
 EDU_DIR="/insomnia001/depts/edu/COMSE6998_006_2026_3/$USER"
 PMG_DIR="/insomnia001/depts/pmg/users/$USER"
-PYTHON="$EDU_DIR/miniforge_envs/hpml-profiling/bin/python"
+PYTHON="${PYTHON:-$EDU_DIR/specdec-final-reruns/.conda-env/bin/python}"
 
 export HF_HUB_CACHE="$PMG_DIR/huggingface_cache/hub"
 export OMP_NUM_THREADS=4
