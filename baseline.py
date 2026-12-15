@@ -5,11 +5,16 @@ R1: draft alone             python baseline.py --model meta-llama/Llama-3.2-1B-I
 R2: draft -> target (HF)    python baseline.py --model meta-llama/Llama-3.1-8B-Instruct \
                                 --draft meta-llama/Llama-3.2-1B-Instruct --gamma 4
 
+--engine custom runs the same configurations with our own loop (specdec_engine.py),
+which also takes --cache static and, with it, --compile MODE (torch.compile of the
+decode steps).
+
 All runs use FP16, batch size 1, greedy decoding and the chat template.
 """
 
 import argparse
 import contextlib
+import functools
 import json
 import os
 import re
@@ -25,6 +30,7 @@ from tqdm import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 import specdec_metrics as sm
+from specdec_engine import CACHE_KINDS, COMPILE_MODES, SpecDecoder
 
 DEFAULT_MODEL_ID = "meta-llama/Llama-3.1-8B-Instruct"
 
@@ -59,13 +65,40 @@ def parse_args():
     parser.add_argument(
         "--draft",
         default=None,
-        help="Draft model for speculative decoding (HF assisted generation). Omit for a model-alone run.",
+        help="Draft model for speculative decoding (HF assisted generation or the custom engine). Omit for a model-alone run.",
     )
     parser.add_argument(
         "--gamma",
         type=int,
         default=4,
         help="Speculation length: draft tokens proposed per round (fixed every round). Used only with --draft.",
+    )
+    parser.add_argument(
+        "--engine",
+        choices=("hf", "custom"),
+        default="hf",
+        help="hf: transformers generate() (assisted generation with --draft). "
+        "custom: our loop in specdec_engine.py (same tokens; supports --cache static).",
+    )
+    parser.add_argument(
+        "--cache",
+        choices=CACHE_KINDS,
+        default="dynamic",
+        help="KV cache for --engine custom: dynamic (as HF) or static (preallocated, reused across requests).",
+    )
+    parser.add_argument(
+        "--max-cache-len",
+        type=int,
+        default=None,
+        help="Static cache size in tokens (default: longest selected prompt + max new tokens). "
+        "Every forward attends over the whole buffer, so this affects static-cache timings.",
+    )
+    parser.add_argument(
+        "--compile",
+        choices=COMPILE_MODES,
+        default=None,
+        help="torch.compile mode for the decode steps (--engine custom --cache static only); "
+        "all graphs are built before warm-up and the time is reported as compile_s.",
     )
     parser.add_argument(                                                                                                # smoke test of a per-category sample, or all usable prompts
         "--mode",
@@ -105,7 +138,34 @@ def parse_args():
     )
     parser.add_argument("--wandb-group", default="baselines", help="W&B group, a descriptive study name (e.g. gamma-sweep).")
     parser.add_argument("--wandb-tags", default="", help="Comma-separated W&B tags (e.g. variance-check,rerun).")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.engine == "hf" and (args.cache != "dynamic" or args.max_cache_len is not None):
+        parser.error("--cache static and --max-cache-len need --engine custom (HF assisted generation only supports a dynamic cache)")
+    if args.compile is not None and (args.engine != "custom" or args.cache != "static"):
+        parser.error("--compile needs --engine custom --cache static")
+    return args
+
+
+def engine_suffix(args):
+    """Run-name suffix for non-default engines, e.g. -custom, -custom-static or
+    -custom-static-creduce-overhead (empty for hf)."""
+    if args.engine == "hf":
+        return ""
+    suffix = f"-{args.engine}" + (f"-{args.cache}" if args.cache != "dynamic" else "")
+    return suffix + (f"-c{args.compile}" if args.compile else "")
+
+
+def tokenize_prompt(tokenizer, prompt, device):
+    """Chat-templated input_ids and attention_mask for one user prompt (SPEED-Bench formatting)."""
+    messages = [{"role": "user", "content": prompt}]
+    return tokenizer.apply_chat_template(
+        messages,
+        tokenize=True,
+        add_generation_prompt=True,
+        return_dict=True,
+        return_tensors="pt",
+        date_string=CHAT_TEMPLATE_DATE,
+    ).to(device)
 
 
 def model_size(model_id):
@@ -227,6 +287,7 @@ def main():
 
     model_name = model_id.split("/")[-1]
     run_name = f"{args.draft.split('/')[-1]}-to-{model_name}-g{args.gamma}" if speculative else model_name
+    run_name += engine_suffix(args)
     if args.profile != "none":
         run_name += f"-prof-{args.profile}"
     output_path = args.output or Path("results/baseline") / f"speedbench_{run_name}_{mode}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
@@ -237,12 +298,13 @@ def main():
     if args.wandb:
         import wandb
 
-        # Short descriptive name (e.g. 1B-to-8B-bf16-g6); the config carries the details
+        # Short descriptive name (e.g. 1B-to-8B-fp16-g6); the config carries the details
         quant = {torch.bfloat16: "bf16", torch.float16: "fp16"}.get(DTYPE, str(DTYPE))
         if speculative:
             wandb_name = f"{model_size(args.draft)}-to-{model_size(model_id)}-{quant}-g{args.gamma}"
         else:
             wandb_name = f"{model_size(model_id)}-{quant}"
+        wandb_name += engine_suffix(args)
         if args.subset is not None:
             wandb_name += f"-sub{args.subset}"
         tags = [t.strip() for t in args.wandb_tags.split(",") if t.strip()]
@@ -259,6 +321,10 @@ def main():
             tags=tags,
             config={
                 "run_type": job_type,
+                "engine": args.engine,
+                "cache": args.cache,
+                "max_cache_len": args.max_cache_len,
+                "compile_mode": args.compile,
                 "model": model_id,
                 "draft": args.draft,
                 "gamma": args.gamma if speculative else None,
@@ -296,6 +362,36 @@ def main():
         draft_model = load_model(args.draft, device)
         configure_draft(draft_model, args.gamma)
 
+    def tokenize(prompt):
+        return tokenize_prompt(tokenizer, prompt, device)
+
+    # Both engines take the same generate() call and recorder protocol; only these differ.
+    compile_s = None
+    if args.engine == "custom":
+        if args.cache == "static" and args.max_cache_len is None:
+            longest = max(tokenize(item["prompt"])["input_ids"].shape[1] for item in prompts)
+            args.max_cache_len = longest + args.max_new_tokens
+            if run is not None:
+                run.config.update({"max_cache_len": args.max_cache_len}, allow_val_change=True)
+        decoder = SpecDecoder(
+            model, draft_model, gamma=args.gamma, cache=args.cache, max_cache_len=args.max_cache_len,
+            compile_mode=args.compile,
+        )
+        generate = decoder.generate
+        make_recorder = decoder.recorder
+        print(f"Engine: custom ({args.cache} cache"
+              + (f", {args.max_cache_len} tokens" if args.cache == "static" else "")
+              + (f", compile {args.compile}" if args.compile else "") + ")", flush=True)
+        if args.compile:
+            compile_s = decoder.precompile()
+            print(f"Compiled {len(decoder.decode_shapes())} decode shapes in {compile_s:.1f} s", flush=True)
+            if run is not None:
+                run.config.update({"compile_s": compile_s}, allow_val_change=True)
+    else:
+        generate = functools.partial(model.generate, assistant_model=draft_model)
+        make_recorder = functools.partial(sm.SpecDecRecorder, model)
+        print("Engine: HF generate()", flush=True)
+
     # Bytes read per decode step, for achieved bandwidth (model-alone runs only;
     # a speculative step reads both models in an uneven mix).
     weight_bytes = sm.weight_bytes_per_step(model)
@@ -304,27 +400,18 @@ def main():
     streamer = sm.TokenTimingStreamer()
 
     def generate_and_measure(prompt, nvtx=False):
-        messages = [{"role": "user", "content": prompt}]                                                                # chat template, to match SPEED-Bench formatting
-        inputs = tokenizer.apply_chat_template(
-            messages,
-            tokenize=True,
-            add_generation_prompt=True,
-            return_dict=True,
-            return_tensors="pt",
-            date_string=CHAT_TEMPLATE_DATE,
-        ).to(device)
+        inputs = tokenize(prompt)
 
         streamer.reset()
-        recorder = sm.SpecDecRecorder(model, nvtx=nvtx) if speculative else contextlib.nullcontext()
+        recorder = make_recorder(nvtx=nvtx) if speculative else contextlib.nullcontext()
 
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
         start = time.perf_counter()
 
         with torch.inference_mode(), recorder:
-            output = model.generate(
+            output = generate(
                 **inputs,
-                assistant_model=draft_model,
                 max_new_tokens=args.max_new_tokens,
                 do_sample=False,
                 pad_token_id=tokenizer.eos_token_id,
@@ -413,6 +500,11 @@ def main():
         "model": model_id,
         "draft": args.draft,
         "gamma": args.gamma if speculative else None,
+        "engine": args.engine,
+        "cache": args.cache,
+        "max_cache_len": args.max_cache_len,
+        "compile_mode": args.compile,
+        "compile_s": compile_s,
         "dataset": f"nvidia/SPEED-Bench qualitative {SPEEDBENCH_REVISION}, full prompts",
         "mode": mode,
         "subset": args.subset,
@@ -469,6 +561,7 @@ def main():
     print(f"Model: {model_id}")
     if speculative:
         print(f"Draft: {args.draft} (gamma={args.gamma})")
+    print(f"Engine: {args.engine} ({args.cache} cache{', compile ' + args.compile if args.compile else ''})")
     print(f"Mode: {mode}")
     print(f"Prompts: {summary['num_prompts']}")
     print(f"Measured generations: {summary['num_generations']}")

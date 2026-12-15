@@ -1,8 +1,8 @@
 """Lossless check: compare a speculative run's tokens with its target running alone.
 
 With greedy decoding, speculative decoding should reproduce the target's tokens.
-Rare late mismatches from BF16 rounding at near-ties are expected; many early
-mismatches mean a bug.
+Rare late mismatches from FP16 rounding at near-ties are expected; many early
+mismatches mean a bug. The same check compares ENGINE=hf with ENGINE=custom runs.
 
     python compare_outputs.py results/baseline/<R0>.json results/baseline/<R2>.json
 """

@@ -1,8 +1,11 @@
 """Shared measurement helpers for the speculative decoding baselines (R0-R2).
 
-- TokenTimingStreamer: timestamps the first token burst from HF generate (TTFT, TPOT).
+- TokenTimingStreamer: timestamps the first token burst from generate() (HF or
+  specdec_engine.SpecDecoder; TTFT, TPOT).
 - SpecDecRecorder: per-round acceptance counts and CUDA-event timings for HF
   assisted generation (draft / verify / overhead), plus NVTX ranges for Nsight.
+  specdec_engine.EngineRecorder records the same rounds for our own loop;
+  summarize_rounds() turns either into per-request stats.
 - Byte-count helpers for achieved memory bandwidth.
 - Aggregation helpers (mean / median / p95, per category).
 """
@@ -68,10 +71,33 @@ def ttft_tpot(start, end, streamer, generated_tokens):
 # --------------------------------------------------------------------------- #
 # Speculative decoding round recorder
 # --------------------------------------------------------------------------- #
+class _HostEvent:
+    """CPU stand-in for torch.cuda.Event (same elapsed_time API, in ms)."""
+
+    def __init__(self):
+        self.time = time.perf_counter()
+
+    def elapsed_time(self, end):
+        return (end.time - self.time) * 1e3
+
+
 def _event():
+    """A recorded timing event: a CUDA event on GPU (no host sync), else a host timestamp."""
+    if not torch.cuda.is_available():
+        return _HostEvent()
     e = torch.cuda.Event(enable_timing=True)
     e.record()
     return e
+
+
+def _nvtx_push(name):
+    if torch.cuda.is_available():
+        torch.cuda.nvtx.range_push(name)
+
+
+def _nvtx_pop():
+    if torch.cuda.is_available():
+        torch.cuda.nvtx.range_pop()
 
 
 class SpecDecRecorder(contextlib.AbstractContextManager):
@@ -79,9 +105,9 @@ class SpecDecRecorder(contextlib.AbstractContextManager):
 
     Patches AssistedCandidateGenerator.get_candidates (draft phase) and
     update_candidate_strategy (end of round, receives the accepted count), and
-    hooks the target model's forward (verify phase). Timings use CUDA events, so
-    no extra host syncs are added. Read results with summarize() after the
-    generate() call returns (it synchronizes once).
+    hooks the target model's forward (verify phase). Timings use CUDA events on GPU
+    (host timestamps on CPU), so no extra host syncs are added. Read results with
+    summarize() after the generate() call returns (it synchronizes once).
 
     A round runs from one draft start to the next (the last round ends when
     generate() returns), so overhead = round - draft - verify includes HF's
@@ -109,7 +135,7 @@ class SpecDecRecorder(contextlib.AbstractContextManager):
 
         def get_candidates(gen, input_ids, **kwargs):
             if rec.nvtx:
-                torch.cuda.nvtx.range_push("draft")
+                _nvtx_push("draft")
             start = _event()
             # A round ends where the next begins, so the bookkeeping HF does after
             # update_candidate_strategy (kwargs update, stopping checks, host syncs)
@@ -118,7 +144,7 @@ class SpecDecRecorder(contextlib.AbstractContextManager):
             out = rec._orig_get(gen, input_ids, **kwargs)
             draft_end = _event()
             if rec.nvtx:
-                torch.cuda.nvtx.range_pop()
+                _nvtx_pop()
             rec._cur = {
                 "start": start,
                 "draft_end": draft_end,
@@ -137,14 +163,14 @@ class SpecDecRecorder(contextlib.AbstractContextManager):
         def pre_hook(module, args):
             if rec._cur is not None:
                 if rec.nvtx:
-                    torch.cuda.nvtx.range_push("verify")
+                    _nvtx_push("verify")
                 rec._cur["verify_start"] = _event()
 
         def post_hook(module, args, output):
             if rec._cur is not None and "verify_start" in rec._cur:
                 rec._cur["verify_end"] = _event()
                 if rec.nvtx:
-                    torch.cuda.nvtx.range_pop()
+                    _nvtx_pop()
 
         cls.get_candidates = get_candidates
         cls.update_candidate_strategy = update_candidate_strategy
@@ -174,40 +200,52 @@ class SpecDecRecorder(contextlib.AbstractContextManager):
                 "No speculative rounds were recorded: generate() did not use "
                 "AssistedCandidateGenerator (check that assistant_model was passed)."
             )
+        return summarize_rounds(self.rounds, generated_tokens)
+
+
+def summarize_rounds(rounds, generated_tokens):
+    """Per-request acceptance and timing stats (milliseconds) from recorded rounds.
+
+    Each round is a dict with timing events start, draft_end, verify_start, verify_end,
+    end and the counts proposed, accepted. Synchronizes once (CUDA) to read the events.
+    """
+    if not rounds:
+        raise RuntimeError("No speculative rounds were recorded.")
+    if torch.cuda.is_available():
         torch.cuda.synchronize()
-        proposed = [r["proposed"] for r in self.rounds]
-        accepted = [int(r["accepted"]) for r in self.rounds]
-        round_ms = [r["start"].elapsed_time(r["end"]) for r in self.rounds]
-        draft_ms = [r["start"].elapsed_time(r["draft_end"]) for r in self.rounds]
-        verify_ms = [r["verify_start"].elapsed_time(r["verify_end"]) for r in self.rounds]
-        overhead_ms = [t - d - v for t, d, v in zip(round_ms, draft_ms, verify_ms)]
+    proposed = [r["proposed"] for r in rounds]
+    accepted = [int(r["accepted"]) for r in rounds]
+    round_ms = [r["start"].elapsed_time(r["end"]) for r in rounds]
+    draft_ms = [r["start"].elapsed_time(r["draft_end"]) for r in rounds]
+    verify_ms = [r["verify_start"].elapsed_time(r["verify_end"]) for r in rounds]
+    overhead_ms = [t - d - v for t, d, v in zip(round_ms, draft_ms, verify_ms)]
 
-        steady = slice(1, None)  # round 1 includes both prefills
-        n_steady = len(self.rounds) - 1
-        steady_proposed = sum(proposed[steady])
+    steady = slice(1, None)  # round 1 includes both prefills
+    n_steady = len(rounds) - 1
+    steady_proposed = sum(proposed[steady])
 
-        def steady_mean(xs):
-            return float(np.mean(xs[steady])) if n_steady > 0 else float("nan")
+    def steady_mean(xs):
+        return float(np.mean(xs[steady])) if n_steady > 0 else float("nan")
 
-        draft_per_token = (sum(draft_ms[steady]) / steady_proposed) if steady_proposed else float("nan")
-        verify_per_round = steady_mean(verify_ms)
-        return {
-            "rounds": len(self.rounds),
-            "proposed_tokens": sum(proposed),
-            "accepted_tokens": sum(accepted),
-            "alpha": sum(accepted) / sum(proposed) if sum(proposed) else float("nan"),
-            "tau": generated_tokens / len(self.rounds),
-            "first_round_ms": round_ms[0],
-            "round_ms": steady_mean(round_ms),
-            "draft_ms_per_round": steady_mean(draft_ms),
-            "verify_ms_per_round": verify_per_round,
-            "overhead_ms_per_round": steady_mean(overhead_ms),
-            "draft_ms_per_token": draft_per_token,
-            # In-run cost ratio: one draft step vs one verify pass (gamma+1 tokens).
-            # The outline's c uses R1 and R0 step times; this is the in-run proxy.
-            "c_inrun": draft_per_token / verify_per_round if verify_per_round else float("nan"),
-            "accepted_per_round": accepted,
-        }
+    draft_per_token = (sum(draft_ms[steady]) / steady_proposed) if steady_proposed else float("nan")
+    verify_per_round = steady_mean(verify_ms)
+    return {
+        "rounds": len(rounds),
+        "proposed_tokens": sum(proposed),
+        "accepted_tokens": sum(accepted),
+        "alpha": sum(accepted) / sum(proposed) if sum(proposed) else float("nan"),
+        "tau": generated_tokens / len(rounds),
+        "first_round_ms": round_ms[0],
+        "round_ms": steady_mean(round_ms),
+        "draft_ms_per_round": steady_mean(draft_ms),
+        "verify_ms_per_round": verify_per_round,
+        "overhead_ms_per_round": steady_mean(overhead_ms),
+        "draft_ms_per_token": draft_per_token,
+        # In-run cost ratio: one draft step vs one verify pass (gamma+1 tokens).
+        # The outline's c uses R1 and R0 step times; this is the in-run proxy.
+        "c_inrun": draft_per_token / verify_per_round if verify_per_round else float("nan"),
+        "accepted_per_round": accepted,
+    }
 
 
 # --------------------------------------------------------------------------- #

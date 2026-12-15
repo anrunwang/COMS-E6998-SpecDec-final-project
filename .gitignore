@@ -30,5 +30,6 @@ results/profiles/*
 .hf_cache/
 .tmp/
 .torch_extensions/
+.inductor_cache/
 # SPEED-Bench prompts fetched from third-party sources (prepare_speedbench.sh)
 data/speed_bench/

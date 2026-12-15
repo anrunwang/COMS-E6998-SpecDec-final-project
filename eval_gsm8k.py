@@ -1,4 +1,4 @@
-"""GSM8K accuracy of a target model (BF16 reference for the later W4A16 comparison).
+"""GSM8K accuracy of a target model (FP16 reference for the later W4A16 comparison).
 
 Runs lm-eval-harness's `gsm8k_cot_llama` task: Meta's Llama 3.1 GSM8K setup, 8-shot
 chain of thought with the examples as chat turns, greedy decoding. Reports

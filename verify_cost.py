@@ -116,7 +116,7 @@ def main():
     output = {
         "model": args.model,
         "precision": str(DTYPE),
-        "kernel": "cuBLAS BF16",
+        "kernel": f"cuBLAS {str(DTYPE).removeprefix('torch.')}",
         "warmup": args.warmup,
         "repeats": args.repeats,
         "weight_bytes_per_step": weight_bytes,
