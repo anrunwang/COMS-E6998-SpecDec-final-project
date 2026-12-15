@@ -102,7 +102,19 @@ fi
 # Environment and models (skipped when already done)
 MODELS=("$MODEL")
 [[ -n "$DRAFT" ]] && MODELS+=("$DRAFT")
-source ./setup_env.sh
+# Reuse the working E0/E2 environment instead of reinstalling packages.
+EDU_DIR="/insomnia001/depts/edu/COMSE6998_006_2026_3/$USER"
+PMG_DIR="/insomnia001/depts/pmg/users/$USER"
+RERUN_REPO="$EDU_DIR/specdec-final-reruns"
+
+PYTHON="$RERUN_REPO/.conda-env/bin/python"
+export HF_HUB_CACHE="$PMG_DIR/huggingface_cache/hub"
+export SPEEDBENCH_DIR="$RERUN_REPO/data/speed_bench"
+export TOKENIZERS_PARALLELISM=false
+
+[[ -x "$PYTHON" ]] || { echo "ERROR: Existing Python environment missing" >&2; exit 1; }
+[[ -f "$SPEEDBENCH_DIR/qualitative.jsonl" ]] || { echo "ERROR: SPEED-Bench dataset missing" >&2; exit 1; }
+
 echo "Python: $PYTHON"
 echo "Model cache: $HF_HUB_CACHE"
 
