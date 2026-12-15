@@ -144,7 +144,36 @@ EXTRA_ARGS+=(--profile "$PROFILE")
 #add the arguments for e4
 EXTRA_ARGS+=(--draft-optimization "$E4_OPT")
 [[ "$WANDB" == "1" ]] && EXTRA_ARGS+=(--wandb)
-OUTPUT="results/baseline/${RUN_NAME}_${MODE}_${JOB_ID}.json"
+# Write benchmark results to compute-node-local storage first.
+OUTPUT="/tmp/e4_${USER}_${JOB_ID}_${RUN_NAME}_${MODE}.json"
+PERSIST="results/baseline/${RUN_NAME}_${MODE}_${JOB_ID}.json.gz"
+
+save_e4_results() {
+    local status=$?
+
+    if [[ -s "$OUTPUT" ]]; then
+        echo "Local benchmark JSON: $OUTPUT"
+
+        if gzip -c "$OUTPUT" > "$PERSIST" && gzip -t "$PERSIST"; then
+            echo "Saved compressed benchmark: $PERSIST"
+            rm -f "$OUTPUT"
+        else
+            rm -f "$PERSIST"
+            echo "WARNING: Could not copy results to shared storage." >&2
+            echo "RECOVERY NODE: $(hostname)" >&2
+            echo "RECOVERY FILE: $OUTPUT" >&2
+            echo "Do not delete the local file." >&2
+            status=1
+        fi
+    else
+        echo "WARNING: No nonempty benchmark JSON produced." >&2
+        status=1
+    fi
+
+    trap - EXIT
+    exit "$status"
+}
+trap save_e4_results EXIT
 
 # Nsight Systems: capture only the profiling pass (cudaProfilerApi range in baseline.py)
 LAUNCH=("$PYTHON")
