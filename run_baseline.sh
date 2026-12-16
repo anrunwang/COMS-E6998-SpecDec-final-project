@@ -18,6 +18,7 @@ set -euo pipefail
 # Optional environment variables (pass them before sbatch, e.g. DRAFT=... sbatch ...):
 #   DRAFT    draft model for speculative decoding (R2); unset = model alone (R0/R1)
 #   GAMMA    speculation length with DRAFT (default 4)
+#   DTYPE    fp16 (default) | bf16  (a GPTQ checkpoint directory as MODEL runs with Marlin)
 #   ENGINE   hf (default: transformers generate) | custom (specdec_engine.py, same tokens)
 #   CACHE    dynamic (default) | static  (ENGINE=custom only)
 #   MAX_CACHE_LEN  static cache size in tokens (default: longest prompt + max new tokens)
@@ -72,6 +73,7 @@ fi
 
 DRAFT="${DRAFT:-}"
 GAMMA="${GAMMA:-4}"
+DTYPE="${DTYPE:-fp16}"
 ENGINE="${ENGINE:-hf}"
 CACHE="${CACHE:-dynamic}"
 MAX_CACHE_LEN="${MAX_CACHE_LEN:-}"
@@ -92,6 +94,11 @@ MODELS=("$MODEL")
 [[ -n "$DRAFT" ]] && MODELS+=("$DRAFT")
 source ./setup_env.sh
 echo "Python: $PYTHON"
+# gptqmodel builds its Marlin kernel with torch's cpp_extension, which finds nvcc through
+# CUDA_HOME: use the environment's own CUDA toolkit when it has one (as gptq-native runs do)
+if [[ -z "${CUDA_HOME:-}" && -x "$(dirname "$PYTHON")/nvcc" ]]; then
+    export CUDA_HOME="$(dirname "$(dirname "$PYTHON")")"
+fi
 echo "Model cache: $HF_HUB_CACHE"
 
 # PT change 1: Give each model and job its own output file
@@ -103,7 +110,10 @@ if [[ -n "$DRAFT" ]]; then
     EXTRA_ARGS+=(--draft "$DRAFT" --gamma "$GAMMA")
 fi
 # Always passed, so baseline.py rejects CACHE=static with ENGINE=hf instead of ignoring it
-EXTRA_ARGS+=(--engine "$ENGINE" --cache "$CACHE")
+EXTRA_ARGS+=(--dtype "$DTYPE" --engine "$ENGINE" --cache "$CACHE")
+if [[ "$DTYPE" != "fp16" ]]; then
+    RUN_NAME="${RUN_NAME}-${DTYPE}"
+fi
 if [[ -n "$MAX_CACHE_LEN" ]]; then
     EXTRA_ARGS+=(--max-cache-len "$MAX_CACHE_LEN")
 fi
@@ -163,6 +173,7 @@ echo "Node: $(hostname)"
 echo "Start time: $(date)"
 echo "Model: $MODEL"
 echo "Draft: ${DRAFT:-none} (gamma=$GAMMA)"
+echo "Precision: $DTYPE"
 echo "Engine: $ENGINE (cache=$CACHE${MAX_CACHE_LEN:+, max_cache_len=$MAX_CACHE_LEN}${COMPILE:+, compile=$COMPILE})"
 echo "Subset: ${SUBSET:-all}"
 echo "Profile: $PROFILE"

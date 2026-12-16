@@ -7,6 +7,9 @@ and token agreement with the eager-dynamic reference.
 
     python bench_compile.py --model meta-llama/Llama-3.1-8B-Instruct --draft meta-llama/Llama-3.2-1B-Instruct --smoke
     python bench_compile.py --model meta-llama/Llama-3.1-8B-Instruct --draft meta-llama/Llama-3.2-1B-Instruct --target-alone
+    python bench_compile.py --model models/<gptq-dir> --draft meta-llama/Llama-3.2-1B-Instruct --gamma 3 --dtype bf16
+
+--model may be a GPTQ checkpoint directory (loaded with gptqmodel's Marlin kernel).
 
 Configurations (--configs, comma-separated):
   hf                                  HF generate() (assisted generation with a draft)
@@ -42,12 +45,14 @@ from transformers import AutoTokenizer
 import specdec_metrics as sm
 from baseline import (
     DEFAULT_MODEL_ID,
-    DTYPE,
+    DTYPES,
     configure_draft,
     gpu_clocks,
     load_model,
+    linear_kernel,
     load_prompts,
     model_size,
+    precision_label,
     tokenize_prompt,
 )
 from compare_outputs import first_mismatch
@@ -74,6 +79,7 @@ def parse_args():
     parser.add_argument("--model", default=DEFAULT_MODEL_ID, help="Target model.")
     parser.add_argument("--draft", default=None, help="Draft model; omit to benchmark the target alone only.")
     parser.add_argument("--gamma", type=int, default=4, help="Draft tokens per round.")
+    parser.add_argument("--dtype", choices=tuple(DTYPES), default="fp16", help="Precision of the models (default fp16).")
     parser.add_argument("--per-category", type=int, default=2, help="Prompts per SPEED-Bench category (11 categories).")
     parser.add_argument("--max-new-tokens", type=int, default=256)
     parser.add_argument("--runs", type=int, default=3, help="Measured runs per prompt.")
@@ -300,25 +306,27 @@ def main():
     transformers.set_seed(42)
 
     name = f"{model_size(args.draft)}-to-{model_size(args.model)}-g{args.gamma}" if args.draft else model_size(args.model)
-    name += "-smoke" if args.smoke else ""
+    name += f"-{precision_label(args.model, DTYPES[args.dtype])}" + ("-smoke" if args.smoke else "")
     job = os.environ.get("SLURM_JOB_ID") or datetime.now().strftime("%Y%m%d_%H%M%S")
     output_path = args.output or Path("results/compile") / f"compile_{name}_{job}.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     prompts = select_prompts(args.per_category, limit=3 if args.smoke else None)
     tokenizer = AutoTokenizer.from_pretrained(args.model)
-    print(f"Loading {args.model} in {DTYPE}...", flush=True)
-    target = load_model(args.model, device)
+    dtype = DTYPES[args.dtype]
+    print(f"Loading {args.model} ({precision_label(args.model, dtype)}, {dtype})...", flush=True)
+    target = load_model(args.model, device, dtype)
     draft = None
     if args.draft:
-        print(f"Loading draft {args.draft} in {DTYPE}...", flush=True)
-        draft = load_model(args.draft, device)
+        print(f"Loading draft {args.draft} ({precision_label(args.draft, dtype)})...", flush=True)
+        draft = load_model(args.draft, device, dtype)
     for item in prompts:
         item["inputs"] = tokenize_prompt(tokenizer, item["prompt"], device)
     max_cache_len = max(item["inputs"]["input_ids"].shape[1] for item in prompts) + args.max_new_tokens
 
     settings = {
-        "model": args.model, "draft": args.draft, "gamma": args.gamma, "precision": str(DTYPE),
+        "model": args.model, "draft": args.draft, "gamma": args.gamma, "precision": str(dtype),
+        "target_precision": precision_label(args.model, dtype), "target_linear_kernel": linear_kernel(target),
         "prompts": len(prompts), "per_category": args.per_category, "max_new_tokens": args.max_new_tokens,
         "runs": args.runs, "configs": args.configs, "fullgraph": args.fullgraph, "max_cache_len": max_cache_len,
         "smoke": args.smoke,

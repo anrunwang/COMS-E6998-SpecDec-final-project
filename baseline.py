@@ -9,7 +9,11 @@ R2: draft -> target (HF)    python baseline.py --model meta-llama/Llama-3.1-8B-I
 which also takes --cache static and, with it, --compile MODE (torch.compile of the
 decode steps).
 
-All runs use FP16, batch size 1, greedy decoding and the chat template.
+GPTQ target: pass the checkpoint directory from quantize_gptq.py (gptq-native branch)
+as --model; it is loaded with gptqmodel's Marlin kernel.
+
+Precision: FP16 by default, --dtype bf16 for BF16 (activations of a GPTQ model too).
+Batch size 1, greedy decoding and the chat template.
 """
 
 import argparse
@@ -47,8 +51,10 @@ MEASURED_RUNS = 5
 
 RANDOM_SEED = 42
 
-# FP16 throughout: every run (and the quantized target) must share one precision.
+# Default precision (--dtype): every model in a run, the quantized target's activations
+# included, shares one precision.
 DTYPE = torch.float16
+DTYPES = {"fp16": torch.float16, "bf16": torch.bfloat16}
 
 # Llama 3.2 chat templates insert today's date (3.1 hard-codes this one); fix it so
 # prompts do not change from day to day.
@@ -72,6 +78,12 @@ def parse_args():
         type=int,
         default=4,
         help="Speculation length: draft tokens proposed per round (fixed every round). Used only with --draft.",
+    )
+    parser.add_argument(
+        "--dtype",
+        choices=tuple(DTYPES),
+        default="fp16",
+        help="Precision of the models (a GPTQ model's activations); default fp16.",
     )
     parser.add_argument(
         "--engine",
@@ -243,12 +255,43 @@ def load_prompts(mode, subset=None):
     return prompts
 
 
-def load_model(model_id, device):
+def is_gptq_checkpoint(model_id):
+    """A local checkpoint written by quantize_gptq.py."""
+    return model_id is not None and (Path(model_id) / "gptq_manifest.json").is_file()
+
+
+def dtype_label(dtype):
+    return {torch.bfloat16: "bf16", torch.float16: "fp16"}.get(dtype, str(dtype))
+
+
+def precision_label(model_id, dtype=DTYPE):
+    """Short precision tag for names and configs: gptq-w4a16, fp16 or bf16."""
+    return "gptq-w4a16" if is_gptq_checkpoint(model_id) else dtype_label(dtype)
+
+
+def load_model(model_id, device, dtype=DTYPE):
+    if is_gptq_checkpoint(model_id):
+        # gptqmodel's own loader: transformers' GPTQ path would need optimum. Marlin is
+        # requested explicitly; any other kernel makes the timings meaningless, so fail.
+        from gptqmodel import BACKEND, GPTQModel
+
+        model = GPTQModel.load(model_id, device=f"cuda:{device.index or 0}", backend=BACKEND.MARLIN, dtype=dtype).model
+        kernel = linear_kernel(model)
+        print(f"GPTQ kernel: {kernel}", flush=True)
+        if "Marlin" not in kernel:
+            raise RuntimeError(f"Expected a Marlin kernel, got {kernel}")
+        return model.eval()
+
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
-        dtype=DTYPE,
+        dtype=dtype,
     ).to(device)
     return model
+
+
+def linear_kernel(model):
+    """Class of the first attention projection: Linear, or the GPTQ kernel (MarlinLinear)."""
+    return type(model.model.layers[0].self_attn.q_proj).__name__
 
 
 def configure_draft(draft_model, gamma):
@@ -285,8 +328,11 @@ def main():
         raise RuntimeError("CUDA is unavailable. Check the GPU allocation.")
     device = torch.device("cuda")
 
-    model_name = model_id.split("/")[-1]
+    dtype = DTYPES[args.dtype]
+    model_name = model_id.rstrip("/").split("/")[-1]
     run_name = f"{args.draft.split('/')[-1]}-to-{model_name}-g{args.gamma}" if speculative else model_name
+    if dtype != DTYPE:
+        run_name += f"-{args.dtype}"
     run_name += engine_suffix(args)
     if args.profile != "none":
         run_name += f"-prof-{args.profile}"
@@ -299,7 +345,7 @@ def main():
         import wandb
 
         # Short descriptive name (e.g. 1B-to-8B-fp16-g6); the config carries the details
-        quant = {torch.bfloat16: "bf16", torch.float16: "fp16"}.get(DTYPE, str(DTYPE))
+        quant = precision_label(model_id, dtype)
         if speculative:
             wandb_name = f"{model_size(args.draft)}-to-{model_size(model_id)}-{quant}-g{args.gamma}"
         else:
@@ -329,7 +375,7 @@ def main():
                 "draft": args.draft,
                 "gamma": args.gamma if speculative else None,
                 "target_quant": quant,
-                "draft_quant": quant if speculative else None,
+                "draft_quant": precision_label(args.draft, dtype) if speculative else None,
                 "temperature": 0.0,  # 0 = greedy decoding
                 "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
                 "mode": mode,
@@ -339,7 +385,7 @@ def main():
                 "measured_runs": args.measured_runs,
                 "seed": args.seed,
                 "profile": args.profile,
-                "precision": str(DTYPE),
+                "precision": str(dtype),
                 "batch_size": 1,
                 "decoding": "greedy",
                 "git_commit": git_commit,
@@ -352,14 +398,14 @@ def main():
     if not prompts:
         raise RuntimeError("No eligible prompts found.")
 
-    print(f"Loading {model_id} in {DTYPE}...", flush=True)
+    print(f"Loading {model_id} ({precision_label(model_id, dtype)}, {dtype})...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(model_id)
-    model = load_model(model_id, device)
+    model = load_model(model_id, device, dtype)
 
     draft_model = None
     if speculative:
-        print(f"Loading draft {args.draft} in {DTYPE} (gamma={args.gamma})...", flush=True)
-        draft_model = load_model(args.draft, device)
+        print(f"Loading draft {args.draft} ({precision_label(args.draft, dtype)}, gamma={args.gamma})...", flush=True)
+        draft_model = load_model(args.draft, device, dtype)
         configure_draft(draft_model, args.gamma)
 
     def tokenize(prompt):
@@ -393,8 +439,9 @@ def main():
         print("Engine: HF generate()", flush=True)
 
     # Bytes read per decode step, for achieved bandwidth (model-alone runs only;
-    # a speculative step reads both models in an uneven mix).
-    weight_bytes = sm.weight_bytes_per_step(model)
+    # a speculative step reads both models in an uneven mix). Not for GPTQ: packed
+    # INT4 weights are not counted by numel() * element_size().
+    weight_bytes = None if is_gptq_checkpoint(model_id) else sm.weight_bytes_per_step(model)
     kv_per_token = sm.kv_bytes_per_token(model)
 
     streamer = sm.TokenTimingStreamer()
@@ -440,7 +487,7 @@ def main():
         }
         if speculative:
             metrics.update(recorder.summarize(generated_tokens))
-        else:
+        elif weight_bytes is not None:
             metrics["achieved_bw_gbps"] = sm.achieved_bandwidth_gbps(
                 weight_bytes, kv_per_token, prompt_tokens, generated_tokens, tpot
             )
@@ -513,6 +560,9 @@ def main():
         "max_new_tokens": args.max_new_tokens,
         "seed": args.seed,
         "profile": args.profile,
+        "precision": str(dtype),
+        "target_precision": precision_label(model_id, dtype),
+        "draft_precision": precision_label(args.draft, dtype) if speculative else None,
         "weight_bytes_per_step": weight_bytes,
         "kv_bytes_per_token": kv_per_token,
         **sm.aggregate(results),
@@ -528,6 +578,7 @@ def main():
         "pytorch_ver": torch.__version__,
         "transformers_ver": transformers.__version__,
         "cuda_ver": torch.version.cuda,
+        "target_linear_kernel": linear_kernel(model),
         "git_commit": git_commit,
     }
 
@@ -558,7 +609,7 @@ def main():
         return format(value, spec) if value is not None else "n/a"
 
     print("\n===== SPEED-Bench Baseline Summary =====")
-    print(f"Model: {model_id}")
+    print(f"Model: {model_id} ({precision_label(model_id, dtype)}, {dtype})")
     if speculative:
         print(f"Draft: {args.draft} (gamma={args.gamma})")
     print(f"Engine: {args.engine} ({args.cache} cache{', compile ' + args.compile if args.compile else ''})")

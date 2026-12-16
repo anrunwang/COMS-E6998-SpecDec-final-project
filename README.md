@@ -1,6 +1,6 @@
 # Speculative decoding on one A6000
 
-Speculative decoding with Hugging Face assisted generation (`generate(assistant_model=...)`), or our equivalent loop (`specdec_engine.py`, `ENGINE=custom`). All runs: FP16, batch size 1, greedy decoding, chat template.
+Speculative decoding with Hugging Face assisted generation (`generate(assistant_model=...)`), or our equivalent loop (`specdec_engine.py`, `ENGINE=custom`). All runs: FP16 by default (`DTYPE=bf16` for BF16), batch size 1, greedy decoding, chat template.
 
 ## Glossary
 Experiments:
@@ -44,7 +44,7 @@ Terms:
 
 | File | Purpose |
 |---|---|
-| `baseline.py` | SPEED-Bench runs: model alone (R0, R1) or draft → target (R2) |
+| `baseline.py` | SPEED-Bench runs: model alone (R0, R1) or draft → target (R2); the model may be a GPTQ checkpoint directory (loaded with gptqmodel's Marlin kernel) |
 | `specdec_metrics.py` | Timing, acceptance, bandwidth and aggregation helpers |
 | `specdec_engine.py` | Own speculative decoding loop: drop-in for HF `generate()` (same tokens), dynamic or static KV cache, optional `torch.compile` / CUDA graphs, built-in per-round timing |
 | `test_specdec_engine.py` | Tests: engine vs HF `generate()` (tokens, streamer, acceptance), caches, compilation, profiling, `bench_compile.py` (CPU or GPU, no downloads) |
@@ -112,6 +112,7 @@ Arguments: `run_baseline.sh [MODEL] [smoke|full]`. `smoke`: 5 prompts per catego
 |---|---|
 | `DRAFT` | Draft model; enables speculative decoding |
 | `GAMMA` | Draft tokens per round (default 4) |
+| `DTYPE` | `fp16` (default) or `bf16`; for a GPTQ model, the activation precision |
 | `ENGINE` | `hf` (default) or `custom` (`specdec_engine.py`) |
 | `CACHE` | `dynamic` (default) or `static`; `ENGINE=custom` only |
 | `MAX_CACHE_LEN` | Static cache size in tokens (default: longest prompt + max new tokens) |
@@ -153,7 +154,10 @@ Runs:
 DRAFT=meta-llama/Llama-3.2-1B-Instruct ENGINE=custom sbatch -A edu -p short run_baseline.sh meta-llama/Llama-3.1-8B-Instruct smoke
 DRAFT=meta-llama/Llama-3.2-1B-Instruct ENGINE=custom CACHE=static COMPILE=reduce-overhead sbatch -A edu -p short run_baseline.sh meta-llama/Llama-3.1-8B-Instruct smoke
 python compare_outputs.py results/baseline/<hf run>.json results/baseline/<custom run>.json
+# GPTQ target (a quantize_gptq.py directory from the gptq-native branch), BF16, gamma 3, static cache, CUDA graphs
+RUNS=1 DTYPE=bf16 DRAFT=meta-llama/Llama-3.2-1B-Instruct GAMMA=3 ENGINE=custom CACHE=static COMPILE=reduce-overhead sbatch -A edu -p short run_baseline.sh <path>/models/Llama-3.1-8B-Instruct-GPTQ-4bit-<job> full
 ```
+- A GPTQ model prints `GPTQ kernel: MarlinLinear` and fails on any other kernel; `summary.target_precision` is `gptq-w4a16`, and achieved bandwidth is not reported.
 - Same outputs, metrics and profiling options as `ENGINE=hf`; run names get `-custom`, `-custom-static`, `-custom-static-c<mode>`.
 - Without `DRAFT`: plain greedy decoding with the same caches (R0/R1).
 - `COMPILE`: decode steps run through `torch.compile` (one static graph per input length: draft 1 and 2 tokens, target 1 to γ + 1); prefill stays eager. All graphs are built before warm-up; the time is `compile_s` in `summary`.
@@ -169,6 +173,7 @@ Configs (`CONFIGS`, comma-separated; default the first five): `hf`, `eager-dynam
 | Variable | Meaning |
 |---|---|
 | `DRAFT`, `GAMMA` | Draft model (unset: target alone only) and draft tokens per round (default 4) |
+| `DTYPE` | `fp16` (default) or `bf16`; the model may be a GPTQ checkpoint directory |
 | `PER_CATEGORY` | Prompts per SPEED-Bench category (default 2: 22 prompts) |
 | `MAX_NEW_TOKENS`, `RUNS` | New tokens (default 256) and measured runs per prompt (default 3) |
 | `CONFIGS` | Configs to run |

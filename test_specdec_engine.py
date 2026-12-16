@@ -10,8 +10,12 @@ with baseline.py smoke runs, compare_outputs.py and bench_compile.py.
 """
 
 import copy
+import json
 import sys
+import tempfile
+import types
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import torch
@@ -21,6 +25,7 @@ from transformers.generation.streamers import BaseStreamer
 
 import bench_compile
 import specdec_metrics as sm
+import baseline
 from baseline import configure_draft, parse_args
 from specdec_engine import SpecDecoder, make_cache, rollback
 
@@ -627,6 +632,110 @@ class TestBenchCompile(CompileTestCase):
 
 
 # --------------------------------------------------------------------------- #
+# BF16 and model loading (GPTQ)
+# --------------------------------------------------------------------------- #
+class TestBF16(unittest.TestCase):
+    """--dtype bf16: the engine still reproduces HF in BF16."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.target = copy.deepcopy(Models.target).to(torch.bfloat16)
+        cls.draft = copy.deepcopy(Models.drafts["perturbed"]).to(torch.bfloat16)
+
+    def test_matches_hf(self):
+        for gamma in (3, 4):
+            for i, inputs in enumerate(Models.prompts):
+                ref, hf_rec = hf_rounds(self.target, self.draft, gamma, inputs, 30)
+                greedy = hf_generate(self.target, None, 0, inputs, 30)
+                for cache in ("dynamic", "static"):
+                    with self.subTest(gamma=gamma, prompt=i, cache=cache):
+                        dec = SpecDecoder(self.target, self.draft, gamma=gamma, cache=cache, max_cache_len=128)
+                        out, rec = custom_rounds(dec, inputs, 30)
+                        self.assertTrue(torch.equal(out, ref))
+                        self.assertEqual([r["accepted"] for r in rec.rounds], [int(r["accepted"]) for r in hf_rec.rounds])
+                        alone = SpecDecoder(self.target, None, cache=cache, max_cache_len=128).generate(**inputs, max_new_tokens=30)
+                        self.assertTrue(torch.equal(alone, greedy))
+
+    def test_compiled(self):
+        torch.compiler.reset()
+        backend, mode = COMPILE_CASES[0]
+        dec = SpecDecoder(self.target, self.draft, gamma=3, cache="static", max_cache_len=128,
+                          compile_mode=mode, compile_backend=backend, fullgraph=True)
+        dec.precompile()
+        try:
+            with torch.compiler.set_stance("fail_on_recompile"):
+                for inputs in Models.prompts:
+                    out = dec.generate(**inputs, max_new_tokens=30)
+                    self.assertTrue(torch.equal(out, hf_generate(self.target, self.draft, 3, inputs, 30)))
+        finally:
+            torch.compiler.reset()
+
+
+class MarlinLinear(torch.nn.Module):
+    """Stand-in for gptqmodel's Marlin layer (only its class name is checked)."""
+
+
+class TestLoadModel(unittest.TestCase):
+    """baseline.load_model: GPTQ directories go to gptqmodel with the Marlin backend."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.gptq_dir = Path(self.tmp.name) / "Llama-3.1-8B-Instruct-GPTQ-4bit-1"
+        self.gptq_dir.mkdir()
+        (self.gptq_dir / "gptq_manifest.json").write_text(json.dumps({"bits": 4}))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def fake_gptqmodel(self, kernel_cls):
+        """A gptqmodel module whose GPTQModel.load records its call and returns a tiny model."""
+        model = copy.deepcopy(Models.drafts["random"])
+        model.model.layers[0].self_attn.q_proj = kernel_cls()
+        calls = []
+
+        def load(path, **kwargs):
+            calls.append((path, kwargs))
+            return types.SimpleNamespace(model=model)
+
+        module = types.SimpleNamespace(
+            BACKEND=types.SimpleNamespace(MARLIN="marlin"),
+            GPTQModel=types.SimpleNamespace(load=load),
+        )
+        return module, model, calls
+
+    def test_detects_checkpoint(self):
+        self.assertTrue(baseline.is_gptq_checkpoint(str(self.gptq_dir)))
+        self.assertFalse(baseline.is_gptq_checkpoint("meta-llama/Llama-3.1-8B-Instruct"))
+        self.assertFalse(baseline.is_gptq_checkpoint(None))
+        self.assertEqual(baseline.precision_label(str(self.gptq_dir), torch.bfloat16), "gptq-w4a16")
+        self.assertEqual(baseline.precision_label("meta-llama/Llama-3.2-1B-Instruct", torch.bfloat16), "bf16")
+        self.assertEqual(baseline.precision_label("meta-llama/Llama-3.2-1B-Instruct"), "fp16")
+        self.assertEqual(baseline.model_size(str(self.gptq_dir)), "8B")
+
+    def test_gptq_uses_marlin_and_dtype(self):
+        module, model, calls = self.fake_gptqmodel(MarlinLinear)
+        with mock.patch.dict(sys.modules, {"gptqmodel": module}), mock.patch("sys.stdout"):
+            loaded = baseline.load_model(str(self.gptq_dir), torch.device("cuda", 0), torch.bfloat16)
+        self.assertIs(loaded, model)
+        self.assertFalse(loaded.training)
+        self.assertEqual(calls, [(str(self.gptq_dir), {"device": "cuda:0", "backend": "marlin", "dtype": torch.bfloat16})])
+        self.assertEqual(baseline.linear_kernel(loaded), "MarlinLinear")
+
+    def test_gptq_rejects_other_kernels(self):
+        module, _, _ = self.fake_gptqmodel(torch.nn.Identity)
+        with mock.patch.dict(sys.modules, {"gptqmodel": module}), mock.patch("sys.stdout"), \
+             self.assertRaisesRegex(RuntimeError, "Expected a Marlin kernel"):
+            baseline.load_model(str(self.gptq_dir), torch.device("cuda", 0), torch.bfloat16)
+
+    def test_hf_model_gets_dtype(self):
+        fake = mock.MagicMock()
+        with mock.patch.object(baseline.AutoModelForCausalLM, "from_pretrained", return_value=fake) as fp:
+            baseline.load_model("meta-llama/Llama-3.2-1B-Instruct", torch.device("cpu"), torch.bfloat16)
+        fp.assert_called_once_with("meta-llama/Llama-3.2-1B-Instruct", dtype=torch.bfloat16)
+        fake.to.assert_called_once_with(torch.device("cpu"))
+
+
+# --------------------------------------------------------------------------- #
 # baseline.py arguments
 # --------------------------------------------------------------------------- #
 class TestBaselineArgs(unittest.TestCase):
@@ -648,6 +757,14 @@ class TestBaselineArgs(unittest.TestCase):
         for argv in (("--compile", "default"), ("--engine", "custom", "--compile", "default")):
             with self.subTest(argv=argv), mock.patch("sys.stderr"), self.assertRaises(SystemExit):
                 self.parse(*argv)
+
+    def test_dtype(self):
+        self.assertEqual(self.parse().dtype, "fp16")
+        self.assertEqual(self.parse("--dtype", "bf16").dtype, "bf16")
+        with mock.patch.object(sys, "argv", ["bench_compile.py", "--dtype", "bf16"]):
+            self.assertEqual(bench_compile.parse_args().dtype, "bf16")
+        with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+            self.parse("--dtype", "fp8")
 
     def test_hf_rejects_static(self):
         with mock.patch("sys.stderr"), self.assertRaises(SystemExit):

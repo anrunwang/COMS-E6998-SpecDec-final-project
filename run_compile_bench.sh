@@ -19,6 +19,7 @@ set -euo pipefail
 # Optional environment variables:
 #   DRAFT          draft model; unset = target alone only
 #   GAMMA          draft tokens per round (default 4)
+#   DTYPE          fp16 (default) | bf16  (MODEL may be a GPTQ checkpoint directory)
 #   PER_CATEGORY   prompts per SPEED-Bench category (default 2 -> 22 prompts)
 #   MAX_NEW_TOKENS new tokens per generation (default 256)
 #   RUNS           measured runs per prompt (default 3)
@@ -49,8 +50,13 @@ MODELS=("$MODEL")
 source ./setup_env.sh
 # Inductor's compile cache defaults to node-local /tmp; keep it with the job's other caches
 export TORCHINDUCTOR_CACHE_DIR="${TORCHINDUCTOR_CACHE_DIR:-$WORK/.inductor_cache}"
+# gptqmodel builds its Marlin kernel with torch's cpp_extension, which finds nvcc through
+# CUDA_HOME: use the environment's own CUDA toolkit when it has one (as gptq-native runs do)
+if [[ -z "${CUDA_HOME:-}" && -x "$(dirname "$PYTHON")/nvcc" ]]; then
+    export CUDA_HOME="$(dirname "$(dirname "$PYTHON")")"
+fi
 
-ARGS=(--model "$MODEL" --gamma "${GAMMA:-4}")
+ARGS=(--model "$MODEL" --gamma "${GAMMA:-4}" --dtype "${DTYPE:-fp16}")
 [[ -n "$DRAFT" ]] && ARGS+=(--draft "$DRAFT")
 [[ -n "${PER_CATEGORY:-}" ]] && ARGS+=(--per-category "$PER_CATEGORY")
 [[ -n "${MAX_NEW_TOKENS:-}" ]] && ARGS+=(--max-new-tokens "$MAX_NEW_TOKENS")
