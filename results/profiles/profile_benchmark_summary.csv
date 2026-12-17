@@ -1,0 +1,2 @@
+file,model,draft,gamma,profile,num_generations,mean_tokens_per_sec,median_latency_s,p95_latency_s,mean_peak_memory_gib,alpha,tau,mean_round_ms,mean_draft_ms_per_round,mean_verify_ms_per_round,mean_overhead_ms_per_round
+results/baseline/Llama-3.1-8B-Instruct-GPTQ-4bit-14408045-sub8-r1-prof-nsys_full_14411595.json,models/Llama-3.1-8B-Instruct-GPTQ-4bit-14408045,,,nsys,8,31.76160667467137,8.045635296264663,8.244784053601325,5.369543790817261,,,,,,
