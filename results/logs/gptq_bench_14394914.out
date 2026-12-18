@@ -1,0 +1,71 @@
+GPU: ins091; mode=alone; target=/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834; Python=/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-gptq/bin/python
+Sun Dec 13 10:50:50 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:C1:00.0 Off |                  Off |
+| 30%   44C    P8             22W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Dependencies OK 2.11.0+cu128 4.57.6
+GPU: NVIDIA RTX A6000
+Loading SPEED-Bench qualitative split...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+Dataset columns: ['question_id', 'category', 'sub_category', 'turns', 'source', 'src_id', 'difficulty', 'multiturn']
+
+Selected 880 prompts
+  coding: 80
+  humanities: 80
+  math: 80
+  multilingual: 80
+  qa: 80
+  rag: 80
+  reasoning: 80
+  roleplay: 80
+  stem: 80
+  summarization: 80
+  writing: 80
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+
+[coding] 37f349607a3d46b8bc5aafcefb5fd518
+/*You are given a word. Your task is to find the closest vowel that stands between    two consonants from the right side of the word (case sensitive).      Vowels in the beginning and ending doesn't c
+Loading /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834 (GPTQ INT4)...
+
+Running warm-up...
+
+Running 880 measured generations (880 prompts x 1 trials)...
+
+===== SPEED-Bench Baseline Summary =====
+Model: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834
+Mode: full
+Prompts: 880
+Measured generations: 880
+Latency median / p95: 4.824 / 5.593 s
+TTFT median / p95: 0.0232 / 0.1329 s
+TPOT median / p95: 0.0214 / 0.0217 s
+Mean throughput: 46.25 tokens/sec
+Mean peak memory: 5.40 GiB
+Mean achieved bandwidth: n/a GB/s (n/a of A6000 peak)
+
+Detailed results saved to: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/results/baseline/GPTQ4_8B_alone_full_14394914.json
+Finished benchmark: results/baseline/GPTQ4_8B_alone_full_14394914.json

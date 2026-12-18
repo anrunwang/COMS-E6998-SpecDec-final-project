@@ -1,0 +1,25 @@
+lm-eval available: 0.4.13
+Starting full GSM8K evaluation: mode=alone target=/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834
+{
+  "model": "/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/models/Llama-3.1-8B-Instruct-GPTQ-4bit-14375834",
+  "precision": "GPTQ INT4 target (FP16 calibration)",
+  "draft_model": null,
+  "gamma": null,
+  "task": "gsm8k_cot_llama",
+  "num_problems": 1319,
+  "accuracy_strict": 0.8013646702047005,
+  "accuracy_strict_stderr": 0.01098969497825276,
+  "accuracy_flexible": 0.8036391205458681,
+  "accuracy_flexible_stderr": 0.010942090791564744,
+  "num_fewshot": 8,
+  "prompting": "8-shot CoT, chat template, few-shot as multi-turn",
+  "max_gen_toks": 1024,
+  "batch_size": 1,
+  "limit": null,
+  "pytorch_ver": "2.11.0+cu128",
+  "transformers_ver": "4.57.6",
+  "lm_eval_ver": "0.4.13",
+  "git_commit": "0f6b9880500ebb4a94f7e505216fad05bd055a8d"
+}
+Saved: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-quantization/results/gsm8k/GPTQ4_8B_alone_gsm8k_14395037.json
+Completed GSM8K: mode=alone

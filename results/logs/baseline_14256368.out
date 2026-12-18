@@ -1,0 +1,117 @@
+Working directory: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/COMS-E6998-SpecDec-final-project
+[setup] Using PYTHON=/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-profiling/bin/python (environment build skipped)
+[setup] Model meta-llama/Llama-3.1-8B-Instruct: cached
+[setup] Model meta-llama/Llama-3.2-1B-Instruct: cached
+Python: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/miniforge_envs/hpml-profiling/bin/python
+Model cache: /insomnia001/depts/pmg/users/pmt2117/huggingface_cache/hub
+========================================
+Speculative Decoding Baseline
+Job ID: 14256368
+Node: ins092
+Start time: Fri Dec  4 04:06:45 PM EST 2026
+Model: meta-llama/Llama-3.1-8B-Instruct
+Draft: meta-llama/Llama-3.2-1B-Instruct (gamma=4)
+Subset: 2
+Profile: torch
+Mode: full
+Maximum new tokens: 256
+Warmup runs: 5
+Measured runs: 1
+========================================
+Fri Dec  4 16:06:45 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:E1:00.0 Off |                  Off |
+| 30%   29C    P8             23W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PyTorch: 2.11.0+cu128
+GPU: NVIDIA RTX A6000
+GPU memory (GiB): 47.4
+GPU: NVIDIA RTX A6000
+Loading SPEED-Bench qualitative split...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+Dataset columns: ['question_id', 'category', 'sub_category', 'turns', 'source', 'src_id', 'difficulty', 'multiturn']
+
+Selected 2 prompts
+  coding: 2
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+Loading meta-llama/Llama-3.1-8B-Instruct in torch.bfloat16...
+Loading draft meta-llama/Llama-3.2-1B-Instruct in torch.bfloat16 (gamma=4)...
+
+Running warm-up...
+
+Profiling 2 prompts (torch)...
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                prompt/0daf539b787c4dccbb547330a8b4c3d7         0.00%       0.000us         0.00%       0.000us       0.000us        9.113s       143.09%        9.113s        9.113s             1  
+                prompt/135c7fe91faa48fd83ca5eac94c09f00         0.00%       0.000us         0.00%       0.000us       0.000us        7.185s       112.82%        7.185s        7.185s             1  
+                                           aten::matmul         2.11%     343.471ms        17.78%        2.899s      32.578us       0.000us         0.00%        5.075s      57.018us         89000  
+                                           aten::linear         1.02%     166.049ms        20.85%        3.399s      38.473us       0.000us         0.00%        5.074s      57.427us         88348  
+                                               aten::mm         9.71%        1.583s        14.53%        2.369s      26.818us        5.073s        79.65%        5.074s      57.427us         88348  
+                prompt/0daf539b787c4dccbb547330a8b4c3d7        16.18%        2.638s        55.92%        9.118s        9.118s       0.000us         0.00%        3.537s        3.537s             1  
+                prompt/135c7fe91faa48fd83ca5eac94c09f00        12.55%        2.046s        44.08%        7.187s        7.187s       0.000us         0.00%        2.835s        2.835s             1  
+ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f...         0.00%       0.000us         0.00%       0.000us       0.000us        2.584s        40.57%        2.584s     125.187us         20640  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_...         0.00%       0.000us         0.00%       0.000us       0.000us     848.601ms        13.32%     848.601ms      51.096us         16608  
+ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64...         0.00%       0.000us         0.00%       0.000us       0.000us     524.995ms         8.24%     524.995ms      81.992us          6403  
+void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us     387.430ms         6.08%     387.430ms     743.628us           521  
+                                              aten::mul         4.92%     802.512ms         8.45%        1.378s      11.836us     258.347ms         4.06%     258.373ms       2.220us        116402  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us     251.893ms         3.96%     251.893ms      10.092us         24960  
+                     aten::scaled_dot_product_attention         0.79%     128.966ms         7.56%        1.233s      98.394us       0.000us         0.00%     245.272ms      19.578us         12528  
+                                            aten::copy_         2.64%     430.809ms         5.92%     964.668ms      12.327us     197.597ms         3.10%     197.631ms       2.525us         78259  
+                                              aten::cat         2.35%     383.909ms         4.12%     672.218ms      12.595us     179.035ms         2.81%     179.053ms       3.355us         53371  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     161.055ms         2.53%     161.055ms       2.558us         62950  
+ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64...         0.00%       0.000us         0.00%       0.000us       0.000us     152.316ms         2.39%     152.316ms      18.449us          8256  
+void at::native::(anonymous namespace)::CatArrayBatc...         0.00%       0.000us         0.00%       0.000us       0.000us     142.131ms         2.23%     142.131ms       3.777us         37632  
+                                              aten::add         3.43%     559.269ms         5.93%     966.084ms      12.238us     126.089ms         1.98%     126.102ms       1.597us         78943  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 16.305s
+Self CUDA time total: 6.369s
+
+Torch profiler trace: results/profiles/Llama-3.2-1B-Instruct-to-Llama-3.1-8B-Instruct-g4-sub2-r1-prof-torch_full_14256368_torch_trace.json
+
+Running 2 measured generations (2 prompts x 1 trials)...
+
+===== SPEED-Bench Baseline Summary =====
+Model: meta-llama/Llama-3.1-8B-Instruct
+Draft: meta-llama/Llama-3.2-1B-Instruct (gamma=4)
+Mode: full
+Prompts: 2
+Measured generations: 2
+Latency median / p95: 6.201 / 6.963 s
+TTFT median / p95: 0.2180 / 0.3006 s
+TPOT median / p95: 0.0237 / 0.0265 s
+Mean throughput: 42.07 tokens/sec
+Mean peak memory: 17.36 GiB
+Acceptance rate alpha: 0.731
+Mean accepted length tau: 3.91
+Per round (ms): draft 60.33, verify 31.34, overhead 1.14
+
+Detailed results saved to: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/COMS-E6998-SpecDec-final-project/results/baseline/Llama-3.2-1B-Instruct-to-Llama-3.1-8B-Instruct-g4-sub2-r1-prof-torch_full_14256368.json
+========================================
+Baseline completed successfully
+End time: Fri Dec  4 04:14:56 PM EST 2026
+Results: results/baseline/Llama-3.2-1B-Instruct-to-Llama-3.1-8B-Instruct-g4-sub2-r1-prof-torch_full_14256368.json
+========================================

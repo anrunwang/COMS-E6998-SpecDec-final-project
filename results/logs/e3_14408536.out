@@ -1,0 +1,330 @@
+Node: ins080
+Started: Mon Dec 14 01:18:58 PM EST 2026
+Shared model cache: /insomnia001/depts/edu/COMSE6998_006_2026_3/aw3813/COMS-E6998-SpecDec-final-project/.hf_cache/hub
+Mon Dec 14 13:18:58 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:A1:00.0 Off |                  Off |
+| 34%   60C    P0            100W /  300W |       1MiB /  49140MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Filesystem      Size  Used Avail Use% Mounted on
+insomnia         15T   15T   32G 100% /insomnia001
+No broken requirements found.
+PyTorch: 2.13.0+cu129
+Transformers: 5.19.0
+vLLM: 0.32.0
+CUDA available: True
+========================================
+Full SPEED-Bench sweep: batch size 16
+Output directory: results/batch_sweep/full/b16
+Started: Mon Dec 14 01:19:09 PM EST 2026
+========================================
+Running baseline B=16
+Mode: baseline
+Batch size: 16
+Loading SPEED-Bench qualitative split...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+Dataset columns: ['question_id', 'category', 'sub_category', 'turns', 'source', 'src_id', 'difficulty', 'multiturn']
+
+Selected 880 prompts
+  coding: 80
+  humanities: 80
+  math: 80
+  multilingual: 80
+  qa: 80
+  rag: 80
+  reasoning: 80
+  roleplay: 80
+  stem: 80
+  summarization: 80
+  writing: 80
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+
+[coding] 37f349607a3d46b8bc5aafcefb5fd518
+/*You are given a word. Your task is to find the closest vowel that stands between    two consonants from the right side of the word (case sensitive).      Vowels in the beginning and ending doesn't c
+Eligible prompts: 880
+(MainProcess pid=3286608) INFO 12-14 13:19:20 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'seed': 42, 'max_model_len': 4096, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'max_num_seqs': 16, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'meta-llama/Llama-3.1-8B-Instruct'}
+(MainProcess pid=3286608) INFO 12-14 13:19:20 [model.py:733] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=3286608) INFO 12-14 13:19:20 [model.py:2152] Using max model len 4096
+(MainProcess pid=3286608) INFO 12-14 13:19:20 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=3286608) WARNING 12-14 13:19:20 [vllm.py:1703] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=3286608) WARNING 12-14 13:19:20 [vllm.py:1727] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=3286608) INFO 12-14 13:19:20 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=3286608) WARNING 12-14 13:19:20 [flashinfer.py:99] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=3286608) INFO 12-14 13:19:20 [vllm.py:1929] Cudagraph is disabled under eager mode
+(MainProcess pid=3286608) INFO 12-14 13:19:20 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(EngineCore pid=3287539) INFO 12-14 13:19:23 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='meta-llama/Llama-3.1-8B-Instruct', speculative_config=None, tokenizer='meta-llama/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=meta-llama/Llama-3.1-8B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=3287539) INFO 12-14 13:19:24 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///local/slurm-job-14408536/vllm_dist_ca55717f156e48fda4823128fce0ffa5 backend=nccl
+(EngineCore pid=3287539) INFO 12-14 13:19:24 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3287539) INFO 12-14 13:19:24 [gpu_worker.py:518] Using V2 Model Runner
+(EngineCore pid=3287539) INFO 12-14 13:19:26 [model_runner.py:392] Loading model from scratch...
+(EngineCore pid=3287539) INFO 12-14 13:19:27 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=3287539) INFO 12-14 13:19:27 [flash_attn.py:1117] Using FlashAttention version 2
+(EngineCore pid=3287539) INFO 12-14 13:19:27 [base_loader.py:82] Initializing model took 1.532656 seconds
+(EngineCore pid=3287539) INFO 12-14 13:19:27 [weight_utils.py:1108] Filesystem type for checkpoints: GPFS. Checkpoint size: 14.96 GiB. Available RAM: 787.17 GiB.
+(EngineCore pid=3287539) INFO 12-14 13:19:27 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (GPFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=3287539) INFO 12-14 13:19:32 [default_loader.py:501] Loading weights took 5.25 seconds
+(EngineCore pid=3287539) INFO 12-14 13:19:34 [model_runner.py:424] Model loading took 15.0 GiB memory and 8.797742 seconds
+(EngineCore pid=3287539) INFO 12-14 13:19:34 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=3287539) WARNING 12-14 13:19:34 [torch_utils.py:283] OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=3287539) INFO 12-14 13:19:34 [utils.py:347] Using LBNHC KV cache layout.
+(EngineCore pid=3287539) INFO 12-14 13:19:37 [gpu_worker.py:759] Available KV cache memory: 24.34 GiB
+(EngineCore pid=3287539) INFO 12-14 13:19:37 [kv_cache_utils.py:2327] GPU KV cache size: 199,424 tokens, Maximum concurrency for 4,096 tokens per request: 48.69x
+(EngineCore pid=3287539) INFO 12-14 13:19:37 [gpu_worker.py:1034] Free memory on device (47.14/47.4 GiB) on startup. Desired GPU memory utilization is (0.85, 40.29 GiB). Actual usage is 15.1 GiB for consumed memory (weights + non-torch), 0.84 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=25982161306` (24.2 GiB) to fit into requested memory, or `--kv-cache-memory=33333966848` (31.04 GiB) to fully utilize gpu memory. Current kv cache memory in use is 24.34 GiB.
+(EngineCore pid=3287539) INFO 12-14 13:19:37 [core.py:402] init engine (profile, create kv cache, warmup model) took 3.17 s
+(EngineCore pid=3287539) INFO 12-14 13:19:37 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=3286608) INFO 12-14 13:19:38 [hf.py:648] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+Running warmup...
+Batch 1: 16 requests, 6.953s, 589.07 tok/s
+Batch 2: 16 requests, 6.911s, 541.61 tok/s
+Batch 3: 16 requests, 6.871s, 564.13 tok/s
+Batch 4: 16 requests, 6.955s, 549.40 tok/s
+Batch 5: 16 requests, 6.898s, 577.88 tok/s
+Batch 6: 16 requests, 6.556s, 624.80 tok/s
+Batch 7: 16 requests, 6.564s, 624.01 tok/s
+Batch 8: 16 requests, 6.543s, 626.03 tok/s
+Batch 9: 16 requests, 6.562s, 624.19 tok/s
+Batch 10: 16 requests, 6.542s, 626.13 tok/s
+Batch 11: 16 requests, 6.559s, 588.08 tok/s
+Batch 12: 16 requests, 6.560s, 538.91 tok/s
+Batch 13: 16 requests, 6.601s, 589.15 tok/s
+Batch 14: 16 requests, 6.581s, 557.68 tok/s
+Batch 15: 16 requests, 6.572s, 582.61 tok/s
+Batch 16: 16 requests, 6.299s, 233.36 tok/s
+Batch 17: 16 requests, 6.340s, 299.52 tok/s
+Batch 18: 16 requests, 6.340s, 306.63 tok/s
+Batch 19: 16 requests, 6.415s, 387.20 tok/s
+Batch 20: 16 requests, 6.392s, 368.60 tok/s
+Batch 21: 16 requests, 7.464s, 209.95 tok/s
+Batch 22: 16 requests, 7.542s, 231.76 tok/s
+Batch 23: 16 requests, 7.583s, 293.43 tok/s
+Batch 24: 16 requests, 7.484s, 243.05 tok/s
+Batch 25: 16 requests, 7.405s, 410.12 tok/s
+Batch 26: 16 requests, 6.556s, 624.77 tok/s
+Batch 27: 16 requests, 6.549s, 625.49 tok/s
+Batch 28: 16 requests, 6.544s, 590.95 tok/s
+Batch 29: 16 requests, 6.547s, 618.29 tok/s
+Batch 30: 16 requests, 6.548s, 585.20 tok/s
+Batch 31: 16 requests, 6.570s, 623.41 tok/s
+Batch 32: 16 requests, 6.574s, 623.08 tok/s
+Batch 33: 16 requests, 6.571s, 623.35 tok/s
+Batch 34: 16 requests, 6.568s, 623.65 tok/s
+Batch 35: 16 requests, 6.575s, 622.97 tok/s
+Batch 36: 16 requests, 8.267s, 468.85 tok/s
+Batch 37: 16 requests, 8.306s, 463.18 tok/s
+Batch 38: 16 requests, 8.582s, 477.26 tok/s
+Batch 39: 16 requests, 8.566s, 478.15 tok/s
+Batch 40: 16 requests, 8.008s, 488.64 tok/s
+Batch 41: 16 requests, 6.630s, 453.40 tok/s
+Batch 42: 16 requests, 6.560s, 430.94 tok/s
+Batch 43: 16 requests, 6.708s, 423.09 tok/s
+Batch 44: 16 requests, 6.574s, 411.79 tok/s
+Batch 45: 16 requests, 6.718s, 388.83 tok/s
+Batch 46: 16 requests, 6.176s, 144.76 tok/s
+Batch 47: 16 requests, 6.314s, 175.16 tok/s
+Batch 48: 16 requests, 1.497s, 458.91 tok/s
+Batch 49: 16 requests, 6.170s, 146.67 tok/s
+Batch 50: 16 requests, 6.155s, 135.83 tok/s
+Batch 51: 16 requests, 6.625s, 502.15 tok/s
+Batch 52: 16 requests, 6.513s, 371.39 tok/s
+Batch 53: 16 requests, 6.522s, 400.31 tok/s
+Batch 54: 16 requests, 6.497s, 353.22 tok/s
+Batch 55: 16 requests, 6.552s, 425.24 tok/s
+{
+  "mode": "baseline",
+  "batch_size": 16,
+  "gamma": null,
+  "num_prompts": 880,
+  "num_batches": 55,
+  "num_full_batches": 55,
+  "total_generated_tokens": 171434,
+  "total_elapsed_seconds": 369.0322884595953,
+  "throughput_tok_s": 464.5501365628336,
+  "requests_per_second": 2.3846151882082527,
+  "mean_batch_latency_seconds": 6.709677971992642,
+  "full_batch_throughput_tok_s": 464.5501365628336
+}
+Saved: results/batch_sweep/full/b16/baseline_b16.json
+(MainProcess pid=3286608) INFO 12-14 13:25:55 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=3287539) INFO 12-14 13:25:55 [core.py:1454] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3287539) INFO 12-14 13:25:55 [core.py:1635] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3287539) INFO 12-14 13:25:55 [core.py:1666] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3287539) INFO 12-14 13:25:55 [core.py:1499] [shutdown] EngineCore: exiting busy loop
+Running speculative B=16
+Mode: speculative
+Batch size: 16
+Loading SPEED-Bench qualitative split...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+Dataset columns: ['question_id', 'category', 'sub_category', 'turns', 'source', 'src_id', 'difficulty', 'multiturn']
+
+Selected 880 prompts
+  coding: 80
+  humanities: 80
+  math: 80
+  multilingual: 80
+  qa: 80
+  rag: 80
+  reasoning: 80
+  roleplay: 80
+  stem: 80
+  summarization: 80
+  writing: 80
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+
+[coding] 37f349607a3d46b8bc5aafcefb5fd518
+/*You are given a word. Your task is to find the closest vowel that stands between    two consonants from the right side of the word (case sensitive).      Vowels in the beginning and ending doesn't c
+Eligible prompts: 880
+(MainProcess pid=3301067) INFO 12-14 13:26:09 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'seed': 42, 'max_model_len': 4096, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'max_num_seqs': 16, 'disable_log_stats': True, 'enforce_eager': True, 'speculative_config': {'model': 'meta-llama/Llama-3.2-1B-Instruct', 'num_speculative_tokens': 3}, 'model': 'meta-llama/Llama-3.1-8B-Instruct'}
+(MainProcess pid=3301067) INFO 12-14 13:26:10 [model.py:733] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=3301067) INFO 12-14 13:26:10 [model.py:2152] Using max model len 4096
+(MainProcess pid=3301067) INFO 12-14 13:26:10 [model.py:733] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=3301067) INFO 12-14 13:26:10 [model.py:2152] Using max model len 131072
+(MainProcess pid=3301067) INFO 12-14 13:26:10 [speculative.py:1669] Overriding draft model max model len from 131072 to 4096
+(MainProcess pid=3301067) INFO 12-14 13:26:10 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=3301067) WARNING 12-14 13:26:10 [vllm.py:1703] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=3301067) WARNING 12-14 13:26:10 [vllm.py:1727] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=3301067) INFO 12-14 13:26:10 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=3301067) WARNING 12-14 13:26:10 [flashinfer.py:99] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=3301067) INFO 12-14 13:26:10 [vllm.py:1929] Cudagraph is disabled under eager mode
+(MainProcess pid=3301067) INFO 12-14 13:26:10 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(EngineCore pid=3302497) INFO 12-14 13:26:14 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='meta-llama/Llama-3.1-8B-Instruct', speculative_config=SpeculativeConfig(method='draft_model', model='meta-llama/Llama-3.2-1B-Instruct', num_spec_tokens=3), tokenizer='meta-llama/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=meta-llama/Llama-3.1-8B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=3302497) INFO 12-14 13:26:16 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///local/slurm-job-14408536/vllm_dist_23b784300dce4159b9c494fa31962ff0 backend=nccl
+(EngineCore pid=3302497) INFO 12-14 13:26:16 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3302497) INFO 12-14 13:26:16 [gpu_worker.py:518] Using V2 Model Runner
+(EngineCore pid=3302497) INFO 12-14 13:26:18 [model_runner.py:392] Loading model from scratch...
+(EngineCore pid=3302497) INFO 12-14 13:26:19 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=3302497) INFO 12-14 13:26:19 [flash_attn.py:1117] Using FlashAttention version 2
+(EngineCore pid=3302497) INFO 12-14 13:26:19 [base_loader.py:82] Initializing model took 0.515138 seconds
+(EngineCore pid=3302497) INFO 12-14 13:26:19 [weight_utils.py:1108] Filesystem type for checkpoints: GPFS. Checkpoint size: 14.96 GiB. Available RAM: 805.04 GiB.
+(EngineCore pid=3302497) INFO 12-14 13:26:19 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (GPFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=3302497) INFO 12-14 13:26:25 [default_loader.py:501] Loading weights took 5.64 seconds
+(EngineCore pid=3302497) ERROR 12-14 13:26:26 [repo_utils.py:126] Error retrieving safetensors: 401 Client Error. (Request ID: Root=1-6b2034d2-6c22ccd020fbc26561c38d53;8ad80e38-1f63-4799-a76b-e3c80ed8bf1e)
+(EngineCore pid=3302497) ERROR 12-14 13:26:26 [repo_utils.py:126] 
+(EngineCore pid=3302497) ERROR 12-14 13:26:26 [repo_utils.py:126] Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/model.safetensors.
+(EngineCore pid=3302497) ERROR 12-14 13:26:26 [repo_utils.py:126] Access to model meta-llama/Llama-3.2-1B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in., retrying 1 of 2
+(EngineCore pid=3302497) ERROR 12-14 13:26:28 [repo_utils.py:124] Error retrieving safetensors: 401 Client Error. (Request ID: Root=1-6b2034d4-1b7ebc237c8b9d6f5827e2d6;c70fda66-d214-4103-8baa-ad5124946886)
+(EngineCore pid=3302497) ERROR 12-14 13:26:28 [repo_utils.py:124] 
+(EngineCore pid=3302497) ERROR 12-14 13:26:28 [repo_utils.py:124] Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/model.safetensors.
+(EngineCore pid=3302497) ERROR 12-14 13:26:28 [repo_utils.py:124] Access to model meta-llama/Llama-3.2-1B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in.
+(EngineCore pid=3302497) INFO 12-14 13:26:28 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=3302497) INFO 12-14 13:26:28 [base_loader.py:82] Initializing model took 0.047122 seconds
+(EngineCore pid=3302497) INFO 12-14 13:26:28 [weight_utils.py:1108] Filesystem type for checkpoints: GPFS. Checkpoint size: 2.30 GiB. Available RAM: 799.28 GiB.
+(EngineCore pid=3302497) INFO 12-14 13:26:30 [default_loader.py:501] Loading weights took 2.36 seconds
+(EngineCore pid=3302497) INFO 12-14 13:26:32 [model_runner.py:424] Model loading took 17.32 GiB memory and 13.888955 seconds
+(EngineCore pid=3302497) INFO 12-14 13:26:32 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=3302497) WARNING 12-14 13:26:32 [torch_utils.py:283] OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=3302497) INFO 12-14 13:26:32 [utils.py:347] Using LBNHC KV cache layout.
+(EngineCore pid=3302497) INFO 12-14 13:26:35 [gpu_worker.py:759] Available KV cache memory: 22.01 GiB
+(EngineCore pid=3302497) INFO 12-14 13:26:35 [kv_cache_utils.py:2327] GPU KV cache size: 144,224 tokens, Maximum concurrency for 4,096 tokens per request: 35.21x
+(EngineCore pid=3302497) INFO 12-14 13:26:35 [gpu_worker.py:1034] Free memory on device (47.14/47.4 GiB) on startup. Desired GPU memory utilization is (0.85, 40.29 GiB). Actual usage is 17.44 GiB for consumed memory (weights + non-torch), 0.84 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=23473967514` (21.86 GiB) to fit into requested memory, or `--kv-cache-memory=30825773056` (28.71 GiB) to fully utilize gpu memory. Current kv cache memory in use is 22.01 GiB.
+(EngineCore pid=3302497) INFO 12-14 13:26:35 [core.py:402] init engine (profile, create kv cache, warmup model) took 3.33 s
+(EngineCore pid=3302497) INFO 12-14 13:26:35 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=3301067) INFO 12-14 13:26:36 [hf.py:648] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+Running warmup...
+Batch 1: 16 requests, 3.930s, 1042.28 tok/s
+Batch 2: 16 requests, 4.289s, 876.52 tok/s
+Batch 3: 16 requests, 5.215s, 743.24 tok/s
+Batch 4: 16 requests, 4.999s, 774.02 tok/s
+Batch 5: 16 requests, 4.370s, 912.21 tok/s
+Batch 6: 16 requests, 4.675s, 876.24 tok/s
+Batch 7: 16 requests, 4.884s, 838.59 tok/s
+Batch 8: 16 requests, 4.625s, 885.55 tok/s
+Batch 9: 16 requests, 4.704s, 870.79 tok/s
+Batch 10: 16 requests, 5.293s, 773.87 tok/s
+Batch 11: 16 requests, 5.296s, 728.31 tok/s
+Batch 12: 16 requests, 4.637s, 765.09 tok/s
+Batch 13: 16 requests, 4.773s, 818.98 tok/s
+Batch 14: 16 requests, 4.650s, 788.86 tok/s
+Batch 15: 16 requests, 4.565s, 847.32 tok/s
+Batch 16: 16 requests, 4.334s, 356.23 tok/s
+Batch 17: 16 requests, 4.465s, 395.53 tok/s
+Batch 18: 16 requests, 4.196s, 484.52 tok/s
+Batch 19: 16 requests, 4.583s, 535.50 tok/s
+Batch 20: 16 requests, 4.769s, 505.10 tok/s
+Batch 21: 16 requests, 6.008s, 260.83 tok/s
+Batch 22: 16 requests, 5.727s, 310.13 tok/s
+Batch 23: 16 requests, 5.666s, 397.10 tok/s
+Batch 24: 16 requests, 5.644s, 310.57 tok/s
+Batch 25: 16 requests, 5.420s, 560.38 tok/s
+Batch 26: 16 requests, 4.553s, 899.63 tok/s
+Batch 27: 16 requests, 4.439s, 922.70 tok/s
+Batch 28: 16 requests, 4.418s, 875.24 tok/s
+Batch 29: 16 requests, 4.381s, 895.66 tok/s
+Batch 30: 16 requests, 4.297s, 897.43 tok/s
+Batch 31: 16 requests, 4.375s, 936.17 tok/s
+Batch 32: 16 requests, 4.439s, 922.75 tok/s
+Batch 33: 16 requests, 4.587s, 892.91 tok/s
+Batch 34: 16 requests, 4.436s, 923.35 tok/s
+Batch 35: 16 requests, 4.671s, 876.99 tok/s
+Batch 36: 16 requests, 6.244s, 620.42 tok/s
+Batch 37: 16 requests, 6.384s, 602.61 tok/s
+Batch 38: 16 requests, 6.643s, 616.60 tok/s
+Batch 39: 16 requests, 6.626s, 618.13 tok/s
+Batch 40: 16 requests, 6.062s, 645.49 tok/s
+Batch 41: 16 requests, 4.603s, 635.73 tok/s
+Batch 42: 16 requests, 4.307s, 646.11 tok/s
+Batch 43: 16 requests, 4.903s, 571.84 tok/s
+Batch 44: 16 requests, 4.854s, 557.67 tok/s
+Batch 45: 16 requests, 4.489s, 572.68 tok/s
+Batch 46: 16 requests, 3.868s, 231.12 tok/s
+Batch 47: 16 requests, 4.174s, 264.97 tok/s
+Batch 48: 16 requests, 1.191s, 576.87 tok/s
+Batch 49: 16 requests, 4.062s, 231.42 tok/s
+Batch 50: 16 requests, 3.656s, 229.50 tok/s
+Batch 51: 16 requests, 4.833s, 659.38 tok/s
+Batch 52: 16 requests, 4.523s, 466.26 tok/s
+Batch 53: 16 requests, 4.901s, 476.84 tok/s
+Batch 54: 16 requests, 4.900s, 540.83 tok/s
+Batch 55: 16 requests, 4.511s, 627.83 tok/s
+{
+  "mode": "speculative",
+  "batch_size": 16,
+  "gamma": 3,
+  "num_prompts": 880,
+  "num_batches": 55,
+  "num_full_batches": 55,
+  "total_generated_tokens": 171022,
+  "total_elapsed_seconds": 262.04634571494535,
+  "throughput_tok_s": 652.6402783194624,
+  "requests_per_second": 3.358184589825443,
+  "mean_batch_latency_seconds": 4.764479012999006,
+  "full_batch_throughput_tok_s": 652.6402783194624
+}
+Saved: results/batch_sweep/full/b16/speculative_b16.json
+(MainProcess pid=3301067) INFO 12-14 13:31:03 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=3302497) INFO 12-14 13:31:03 [core.py:1454] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3302497) INFO 12-14 13:31:03 [core.py:1635] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3302497) INFO 12-14 13:31:03 [core.py:1666] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3302497) INFO 12-14 13:31:03 [core.py:1499] [shutdown] EngineCore: exiting busy loop
+Completed B=16 at Mon Dec 14 01:31:06 PM EST 2026
+Finished: Mon Dec 14 01:31:06 PM EST 2026
