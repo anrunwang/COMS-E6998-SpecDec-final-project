@@ -1,0 +1,11 @@
+# Thin wrapper: requirements.txt is the single source of packages.
+#   conda env create -f environment.yml            (named env "hpml-llm")
+#   conda env create -f environment.yml -p <path>  (env at a path, e.g. on scratch)
+name: hpml-llm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt

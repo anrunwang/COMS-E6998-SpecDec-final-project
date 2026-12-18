@@ -1,0 +1,14 @@
+Third-party code in this repository
+
+src/specdec/third_party/speed_bench_prepare.py
+  Source:    ai-dynamo/aiperf, src/aiperf/dataset/loader/vendor/speed_bench_prepare.py,
+             commit 68c966d0e4559a0187d8074b9770d2527eb51df0 (vendored unchanged).
+             Its source resolution is adapted from NVIDIA-NeMo/Skills,
+             nemo_skills/dataset/speed-bench/prepare.py at bcf059af55c20a89f797724598f9908d126153e6.
+  Copyright: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+  License:   Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+             The full license header is kept at the top of the file.
+
+Data
+  SPEED-Bench (nvidia/SPEED-Bench) and the source datasets its prompts are rebuilt from keep
+  their own licenses. scripts/prepare_speedbench.sh downloads them; they are not committed.

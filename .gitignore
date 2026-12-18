@@ -1,0 +1,40 @@
+# W&B local run files
+wandb/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets / local env
+.env
+.netrc
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Virtual environments
+.venv/
+venv/
+
+# Raw profiler output (torch Chrome traces, Nsight reports): too large for git. The summaries
+# and screenshots in results/profiles/ are kept.
+results/profiles/*.json
+results/profiles/*.nsys-rep
+results/profiles/*.sqlite
+
+# Model checkpoints (scripts/run_quantize.sh) and smoke-test output (scripts/smoke_all.sh)
+models/
+results/smoke/
+
+# Job-built environment, model cache and temp files (setup_env.sh)
+.conda-env/
+.conda-env.lock
+.conda_pkgs/
+.hf_cache/
+.tmp/
+.torch_extensions/
+# SPEED-Bench prompts fetched from third-party sources (prepare_speedbench.sh)
+data/speed_bench/

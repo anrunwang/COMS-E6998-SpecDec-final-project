@@ -1,0 +1,24 @@
+lm-eval: 0.4.13
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "draft": "meta-llama/Llama-3.2-1B-Instruct",
+  "gamma": 3,
+  "draft_optimization": "eager",
+  "precision": "torch.bfloat16",
+  "task": "gsm8k_cot_llama",
+  "num_problems": 1319,
+  "accuracy_strict": 0.844579226686884,
+  "accuracy_strict_stderr": 0.009979689409499146,
+  "accuracy_flexible": 0.8612585291887794,
+  "accuracy_flexible_stderr": 0.00952164992079814,
+  "num_fewshot": 8,
+  "prompting": "8-shot CoT, chat template, few-shot as multi-turn",
+  "max_gen_toks": 1024,
+  "batch_size": 1,
+  "limit": null,
+  "pytorch_ver": "2.11.0+cu128",
+  "transformers_ver": "5.13.0",
+  "lm_eval_ver": "0.4.13",
+  "git_commit": "334c9831dc7e5771acf9beef34622fefe1ed0334"
+}
+Saved: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-e4-reruns/results/gsm8k/E4_1B_g3_eager_14407988.json

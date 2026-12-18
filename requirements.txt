@@ -1,0 +1,30 @@
+# Single source of Python packages for every experiment except E3 (Python 3.11).
+#   pip install -r requirements.txt
+# E3's vLLM sweep keeps its own environment (scripts/run_batch_sweep.sh): vLLM needs a newer torch.
+# PyTorch CUDA 12.8 wheels come from the PyTorch index.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+# Pinned: src/specdec/metrics.py hooks transformers' assisted-generation internals.
+transformers==5.13.0
+# GSM8K (src/specdec/eval_gsm8k.py): gsm8k_cot_llama task; pinned so the prompt and scoring stay fixed.
+lm-eval==0.4.13
+# GPTQ quantization and Marlin inference. 7.3.4 is the newest release that supports
+# transformers 5.13 (7.3.5+ needs 5.14). It compiles Marlin with nvcc on first use.
+gptqmodel==7.3.4
+# TorchAO INT4 (tinygemm); also required by gptqmodel.
+torchao==0.17.0
+# gptqmodel pins numpy to 2.2.6.
+numpy==2.2.6
+accelerate==1.16.0
+huggingface_hub==1.33.0
+safetensors==0.8.0
+datasets==5.2.0
+tqdm==4.70.1
+wandb==0.31.3
+# third_party/speed_bench_prepare.py (fills in SPEED-Bench's placeholder prompts)
+tiktoken==0.14.0
+# Analysis and plots
+matplotlib==3.11.2
+pandas==3.1.2
+tokenicer==0.0.14
+torchvision==0.26.0+cu128

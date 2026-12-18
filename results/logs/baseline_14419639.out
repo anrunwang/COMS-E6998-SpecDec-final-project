@@ -1,0 +1,121 @@
+Working directory: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns
+[setup] Environment up to date (/insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env)
+[setup] Model models/Llama-3.1-8B-Instruct-GPTQ-4bit-14408045: local directory
+[setup] Model meta-llama/Llama-3.2-3B-Instruct: cached
+Python: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.conda-env/bin/python
+Model cache: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/.hf_cache/hub
+========================================
+Speculative Decoding Baseline
+Job ID: 14419639
+Node: ins083
+Start time: Tue Dec 15 12:09:39 AM EST 2026
+Model: models/Llama-3.1-8B-Instruct-GPTQ-4bit-14408045
+Draft: meta-llama/Llama-3.2-3B-Instruct (gamma=2)
+Subset: all
+Profile: none
+Mode: full
+Maximum new tokens: 256
+Warmup runs: 5
+Measured runs: 1
+========================================
+Tue Dec 15 00:09:39 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A6000               On  |   00000000:A1:00.0 Off |                  Off |
+| 30%   39C    P8             30W /  300W |       1MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PyTorch: 2.11.0+cu128
+GPU: NVIDIA RTX A6000
+GPU memory (GiB): 47.4
+GPU: NVIDIA RTX A6000
+Loading SPEED-Bench qualitative (v1.1, full prompts)...
+Dataset examples: 880
+Category counts: {'coding': 80, 'humanities': 80, 'math': 80, 'qa': 80, 'rag': 80, 'reasoning': 80, 'stem': 80, 'writing': 80, 'multilingual': 80, 'summarization': 80, 'roleplay': 80}
+
+Selected 880 prompts
+  coding: 80
+  humanities: 80
+  math: 80
+  multilingual: 80
+  qa: 80
+  rag: 80
+  reasoning: 80
+  roleplay: 80
+  stem: 80
+  summarization: 80
+  writing: 80
+
+Prompt preview:
+
+[coding] 0daf539b787c4dccbb547330a8b4c3d7
+import (     "strings" )  // For a given string, flip lowercase characters to uppercase and uppercase to lowercase. // >>> FlipCase('Hello') // 'hELLO' func FlipCase(str string) string { 
+
+[coding] 135c7fe91faa48fd83ca5eac94c09f00
+ def valid_date(date):     """You have to write a function which validates a given date string and     returns True if the date is valid otherwise False.     The date is valid if all of the following 
+
+[coding] 37f349607a3d46b8bc5aafcefb5fd518
+/*You are given a word. Your task is to find the closest vowel that stands between    two consonants from the right side of the word (case sensitive).      Vowels in the beginning and ending doesn't c
+Loading models/Llama-3.1-8B-Instruct-GPTQ-4bit-14408045 (gptq-w4a16)...
+
+WARN  Python GIL is enabled: Multi-gpu quant acceleration for MoE models is sub-optimal and multi-core accelerated cpu packing is also disabled. We recommend Python >= 3.13.3t with Pytorch > 2.8 for mult-gpu quantization and multi-cpu packing with env `PYTHON_GIL=0`.
+INFO  ENV: Auto setting PYTORCH_ALLOC_CONF='expandable_segments:True,max_split_size_mb:256,garbage_collection_threshold:0.7' for memory saving.
+INFO  ENV: Auto setting CUDA_DEVICE_ORDER=PCI_BUS_ID for correctness.           
+INFO    ┌─────────────┐    ┌────────────────────────┐    ┌────────────┐    ┌─────────┐ │ GPT-QModel  │ -> │ ▓▓▓▓▓▓▓▓▓▓▓▓ 16bit     │ -> │ ▒▒▒▒ 8bit  │ -> │ ░░ 4bit │ └─────────────┘    └────────────────────────┘    └────────────┘    └─────────┘ GPT-QModel   : 7.3.4+800906e Transformers : 5.13.0 Torch        : 2.11.0+cu128 Triton       : 3.6.0
+from_quantized: adapter: None
+INFO  Estimated Quantization BPW (bits per weight): 4.2875 bpw, based on [bits: 4, group_size: 128]
+INFO  The layer model.embed_tokens is not quantized.                            
+INFO  Kernel: selected: `MarlinLinear`                                          
+INFO  Kernel: candidates -> `[MarlinLinear]`                                    
+INFO  Kernel: per-module selections -> `[MarlinLinear=224]`                     
+INFO  Kernel: selected -> `MarlinLinear`.                                       
+INFO  Loader: device = DEVICE.CUDA                                              
+INFO  Loader: honoring explicit device_map request: {'': 'cuda:0'}              
+INFO  Loader: device_map = {'': 'cuda:0'}                                       
+INFO  Kernel: selected: `MarlinLinear`                                          
+INFO  gc.collect() reclaimed 0 objects in 0.247s                                
+INFO  Model: Loaded `generation_config`: GenerationConfig {   "bos_token_id": 128000,   "eos_token_id": [     128001,     128008,     128009   ],   "output_attentions": false,   "output_hidden_states": false,   "pad_token_id": 128004,   "use_cache": true } 
+INFO  Model: Auto-fixed `generation_config` mismatch between model and `generation_config.json`.
+INFO  Model: Updated `generation_config`: GenerationConfig {   "bos_token_id": 128000,   "do_sample": true,   "eos_token_id": [     128001,     128008,     128009   ],   "pad_token_id": 128004,   "temperature": 0.6,   "top_p": 0.9 } 
+INFO  Kernel: loaded -> `[MarlinLinear]`                                        
+GPTQ kernel: MarlinLinear
+Loading draft meta-llama/Llama-3.2-3B-Instruct in torch.bfloat16 (gamma=2)...
+
+Running warm-up...
+
+Running 880 measured generations (880 prompts x 1 trials)...
+
+===== SPEED-Bench Baseline Summary =====
+Model: models/Llama-3.1-8B-Instruct-GPTQ-4bit-14408045
+Draft: meta-llama/Llama-3.2-3B-Instruct (gamma=2)
+Mode: full
+Prompts: 880
+Measured generations: 880
+Latency median / p95: 8.020 / 9.555 s
+TTFT median / p95: 0.0901 / 0.3321 s
+TPOT median / p95: 0.0343 / 0.0403 s
+Mean throughput: 28.56 tokens/sec
+Mean peak memory: 11.45 GiB
+Acceptance rate alpha: 0.796
+Mean accepted length tau: 2.58
+Per round (ms): draft 51.41, verify 36.72, overhead 0.98
+
+Detailed results saved to: /insomnia001/depts/edu/COMSE6998_006_2026_3/pmt2117/specdec-final-reruns/results/baseline/Llama-3.2-3B-Instruct-to-Llama-3.1-8B-Instruct-GPTQ-4bit-14408045-g2-r1_full_14419639.json
+========================================
+Baseline completed successfully
+End time: Tue Dec 15 01:47:23 AM EST 2026
+Results: results/baseline/Llama-3.2-3B-Instruct-to-Llama-3.1-8B-Instruct-GPTQ-4bit-14408045-g2-r1_full_14419639.json
+========================================
