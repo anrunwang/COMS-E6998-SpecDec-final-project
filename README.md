@@ -192,7 +192,7 @@ PROFILE=nsys  DRAFT=meta-llama/Llama-3.2-1B-Instruct GAMMA=3 sbatch -A <account>
 # open results/profiles/*_torch_trace.json in https://ui.perfetto.dev, *.nsys-rep in Nsight Systems
 ```
 
-Raw profiler output is not committed because of its size; `results/profiles/` holds the summaries and screenshots used in Section 3.
+Raw profiler traces and quantized-model artifacts are available in the [external artifact folder](https://drive.google.com/drive/folders/1wDsMYG2kv1YhWCQMJlFFSLPBntk4Nr-9?usp=sharing). These files are not committed to GitHub because of their size; `results/profiles/` holds the summaries and screenshots used in Section 3.
 
 ### 6.6 Quickstart: Headline Result
 
@@ -206,7 +206,7 @@ sbatch -A <account> -p <partition> scripts/run_optimized.sh
 
 Compare `mean_tokens_per_sec` in the three `results/baseline/*.json` summaries.
 
-**Checkpoints:** not shared. `scripts/run_quantize.sh` rebuilds the GPTQ checkpoint (`results/gptq_checkpoint_14408045/` has the configuration and log of the one used).
+**Checkpoints:** not shared. `scripts/run_quantize.sh` rebuilds the GPTQ checkpoint (`results/gptq_checkpoint_14408045/` has the configuration and log of the one used). Quantized-model artifacts are available in the [external artifact folder](https://drive.google.com/drive/folders/1wDsMYG2kv1YhWCQMJlFFSLPBntk4Nr-9?usp=sharing).
 
 **Check everything at once:** `sbatch -A <account> -p <partition> scripts/smoke_all.sh` runs a short version of every experiment in one GPU job and prints which steps pass. Local, without a GPU: `pip install pytest && PYTHONPATH=src pytest tests`.
 
