@@ -30,7 +30,7 @@ Workflow steps: 01 Baseline, 02 Measure, 03 Bottleneck, 04 Hypothesis, 05 Optimi
 
 | Item | Link |
 | --- | --- |
-| GitHub repository | https://github.com/anrunwang/COMS-E6998-SpecDec-final-project-public |
+| GitHub repository | https://github.com/anrunwang/COMS-E6998-SpecDec-final-project |
 | Experiment-tracking dashboard | https://forge.coreweave.com/wandb/specdec-columbia |
 | Final report | [`deliverables/Team30_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/Team30_HPML_Final_Presentation.pptx`](deliverables/) |
@@ -148,8 +148,8 @@ All jobs are Slurm batch scripts submitted from the repo root (`-A <account> -p 
 ### 6.1 Environment
 
 ```bash
-git clone https://github.com/anrunwang/COMS-E6998-SpecDec-final-project-public.git
-cd COMS-E6998-SpecDec-final-project-public
+git clone https://github.com/anrunwang/COMS-E6998-SpecDec-final-project.git
+cd COMS-E6998-SpecDec-final-project
 hf auth login        # access to the gated Llama 3.x models and cais/hle
 wandb login          # or submit jobs with WANDB=0
 ```
@@ -265,7 +265,7 @@ Released under the MIT License. See [`LICENSE`](LICENSE). `src/specdec/third_par
   author = {Wang, Anthony and Tzelios, Peter and Zhang, Susan and Subramanian, Rajan},
   year   = {2026},
   note   = {HPML Fall 2026 Final Project, Columbia University},
-  url    = {https://github.com/anrunwang/COMS-E6998-SpecDec-final-project-public}
+  url    = {https://github.com/anrunwang/COMS-E6998-SpecDec-final-project}
 }
 ```
 
