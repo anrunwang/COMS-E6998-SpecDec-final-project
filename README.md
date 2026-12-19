@@ -250,6 +250,7 @@ Compare `mean_tokens_per_sec` in the three `results/baseline/*.json` summaries.
 | Tool | What we used it for | Files or sections affected | How we checked the result |
 | --- | --- | --- | --- |
 | Claude | Implementation, refactoring, and for HPML concepts review | src, scripts | unit tests and code review |
+| ChatGPT | Used to assist with visualization of results and preparation and formatting of the report | Report and figures | Graphs were validated against jsons containing actual results |
 
 By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
 
