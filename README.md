@@ -10,16 +10,16 @@
 
 - **Team ID:** 30
 - **Members:**
-  - Anthony Wang (aw3813, GitHub: @anrunwang): Implemented speculative decoding token generation; contributed to GPTQ quantization; developed W&B logging and visualization; project slides
-  - Peter Tzelios (pmt2117, GitHub: @petertzelios): Co-developed baseline implementation; contributed to GPTQ quantization; implemented compilation of draft; ran and evaluated baseline experiments; Nsight profiling; project slides
+  - Anthony Wang (aw3813, GitHub: @anrunwang): Implemented speculative decoding token generation; contributed to GPTQ quantization; developed W&B logging and visualization; project slides; finalized GitHub repo and documentation
+  - Peter Tzelios (pmt2117, GitHub: @petertzelios): Co-developed baseline implementation; contributed to GPTQ quantization; implemented compilation of draft; ran and evaluated baseline experiments; Nsight profiling; project slides; co-authored final report
   - Rajan Subramanian (rs3166, GitHub: @mrajancsr): Implemented vLLM integration and conducted batch-size sweeps
-  - Susan Zhang (sz3467, GitHub: @20szha): Co-developed baseline implementation; investigated MagicDec; contributed to GPTQ quantization and integration; project slides
+  - Susan Zhang (sz3467, GitHub: @20szha): Co-developed baseline implementation; investigated MagicDec; contributed to GPTQ quantization and integration; project slides; co-authored final report
 
 ### Contribution Statements
 
 | Team Member | Contribution | Files or artifacts | Workflow steps |
 | --- | --- | --- | --- |
-| Anthony Wang | Implemented speculative decoding token generation; contributed to GPTQ quantization; developed W&B logging and visualization; project slides; Finalized GitHub repo and documentation | `baseline.py`, `quantize_gptq.py` | 01, 02, 04, 05, 08 |
+| Anthony Wang | Implemented speculative decoding token generation; contributed to GPTQ quantization; developed W&B logging and visualization; project slides; finalized GitHub repo and documentation | `baseline.py`, `quantize_gptq.py` | 01, 02, 04, 05, 08 |
 | Peter Tzelios | Co-developed baseline implementation; contributed to GPTQ quantization; implemented compilation of draft; ran and evaluated baseline experiments; Nsight profiling; project slides; co-authored final report | `baseline.py`, `quantize_gptq.py` | 01, 02, 03, 04, 05, 06, 07 |
 | Rajan Subramanian | Implemented vLLM integration and conducted batch-size sweeps | `batch_sweep.py`, `run_batch_sweep.sh`, `analyze_batch_sweep.py` | 02 |
 | Susan Zhang | Co-developed baseline implementation; investigated MagicDec; contributed to GPTQ quantization and integration; project slides ; co-authored final report | `baseline.py`, `quantize_gptq.py` | 01, 04, 05, 08 |
@@ -35,6 +35,7 @@ Workflow steps: 01 Baseline, 02 Measure, 03 Bottleneck, 04 Hypothesis, 05 Optimi
 | Final report | [`deliverables/Team30_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/Team30_HPML_Final_Presentation.pptx`](deliverables/) |
 | Demo | https://anrunwang.github.io/specdec-demo/ ([`deliverables/demo/index.html`](deliverables/demo/index.html)) |
+| Profiling Traces and Quantized Models | https://drive.google.com/drive/folders/1wDsMYG2kv1YhWCQMJlFFSLPBntk4Nr-9?usp=sharing |
 
 The report and presentation in `deliverables/` are the same files uploaded to CourseWorks.
 
