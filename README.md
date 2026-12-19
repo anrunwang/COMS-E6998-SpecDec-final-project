@@ -32,8 +32,8 @@ Workflow steps: 01 Baseline, 02 Measure, 03 Bottleneck, 04 Hypothesis, 05 Optimi
 | --- | --- |
 | GitHub repository | https://github.com/anrunwang/COMS-E6998-SpecDec-final-project |
 | Experiment-tracking dashboard | https://forge.coreweave.com/wandb/specdec-columbia |
-| Final report | [`deliverables/Team30_HPML_Final_Report.pdf`](deliverables/) |
-| Final presentation | [`deliverables/Team30_HPML_Final_Presentation.pptx`](deliverables/) |
+| Final report | [Team30_HPML_Final_Report.pdf](deliverables/Team30_HPML_Final_Report.pdf) |
+| Final presentation | [Team30_HPML_Final_Presentation.pptx](deliverables/Team30_HPML_Final_Presentation.pptx) |
 | Demo | https://anrunwang.github.io/specdec-demo/ ([`deliverables/demo/index.html`](deliverables/demo/index.html)) |
 | Profiling Traces and Quantized Models | https://drive.google.com/drive/folders/1wDsMYG2kv1YhWCQMJlFFSLPBntk4Nr-9?usp=sharing |
 
